@@ -1,0 +1,19 @@
+{
+ "race": "Qatar Grand Prix 2026",
+ "stage": "post-quali",
+ "frozen_at_utc": "20261128T204701Z",
+ "note": "Freeze ufficiale post-qualifiche",
+ "files": {
+  "Qatar_Grand_Prix_2026_grid.csv": "e79657567ec2e82185333830f4a8c1ece9f655a4958656741a463b43cb5eee48",
+  "Qatar_Grand_Prix_2026_h2h.csv": "5e3b8ef96ff77214a52103b4e7f82c867338c84ab33d022db0355fe7e967282e",
+  "Qatar_Grand_Prix_2026_probabilities.csv": "6fe6e8dc283d8cad6edace58fece02962e8b0655993312dc74443bc902efc8c0",
+  "Qatar_Grand_Prix_2026_quali_grid.csv": "2de5bd53a6e572d0cfc3fa6f6f27ccc398c10ff3c8e2a5fa04ef4c394d11ea25",
+  "Qatar_Grand_Prix_2026_quali_probabilities.csv": "9619a8628df433908e774f0d947b2990044636af6de3e8177224c67a25795ad4",
+  "Qatar_Grand_Prix_2026_summary.txt": "d0086abee81124a0893852da8d7acb251cc9ed4840e05ac0afb3458276807a46",
+  "Qatar_Grand_Prix_2026_team_points.csv": "b305ca5ff01c03ae12530242e790a459738edb44f3b4f77c9c2efa196ccc5a22"
+ },
+ "results_db_sha256": "47415c0b2ca9b727a7684b7b14ded3294f9fdc72e0fad3bd2d823adb0360c33d",
+ "results_db_races": 27,
+ "git_commit": "021088db0a3a3cb13dbd3ba3f3d47e7a98dc53aa",
+ "market_files": {}
+}
