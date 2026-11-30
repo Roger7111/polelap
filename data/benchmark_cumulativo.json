@@ -1,5 +1,5 @@
 {
- "generato_utc": "2026-11-23T14:52:55Z",
+ "generato_utc": "2026-11-30T00:51:25Z",
  "aggregato": {
   "n_gare": 2,
   "brier_delta_medio": -0.0169,
@@ -69,6 +69,11 @@
   },
   {
    "race": "Mexico City Grand Prix",
+   "stage": "post-quali",
+   "reason": "quote non congelate (freeze pre-feature)"
+  },
+  {
+   "race": "Qatar Grand Prix",
    "stage": "post-quali",
    "reason": "quote non congelate (freeze pre-feature)"
   },
