@@ -152,15 +152,17 @@ const D = {};        // i dati della pagina, caricati all'avvio
       h += '</div>';
     }
 
-    var bottoni = [['gara', 'Gara'], ['quali', 'Qualifica']];
+    var bottoni = [['gara', 'Gara']];      // 30/11, richiesta dell'owner: la qualifica ha la sua scheda, sempre in vista
     if (D.formato === 'sprint' && (D.sprint_prediction || []).length) bottoni.push(['sprint', 'Sprint']);
     if (D.formato === 'sprint' && (D.sq_griglia || []).length) bottoni.push(['sq', 'Qualifica sprint']);
     h += '<div class="block"><div class="block-head"><div><h2>' + (finita ? 'Previsione e risultato' : 'Le probabilità') + '</h2><p class="lead" id="pred-lead"></p></div>';
-    h += '<div class="seg" role="group" aria-label="Sessione" id="seg-sess">' + bottoni.map(function (b) { return '<button type="button" data-k="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div></div>';
+    h += (bottoni.length > 1 ? '<div class="seg" role="group" aria-label="Sessione" id="seg-sess">' + bottoni.map(function (b) { return '<button type="button" data-k="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div>' : '') + '</div>';
     h += '<div class="chips" id="scen" role="group" aria-label="Scenario della gara"></div>';
     h += '<div class="chips" id="ord" role="group" aria-label="Ordine della tabella" hidden><span class="note" style="align-self:center">Ordina per</span>'
       + '<button type="button" class="chip" data-k="arrivo">Arrivo medio</button><button type="button" class="chip" data-k="vittoria">Vittoria</button></div>';
     h += '<div class="tbl"><table class="t" id="tpred"></table></div><p class="note" id="pred-note"></p></div>';
+    h += '<div class="block" id="b-quali"><div class="block-head"><div><h2>La qualifica</h2><p class="lead" id="quali-lead"></p></div></div>'
+      + '<div class="tbl"><table class="t" id="tquali"></table></div><p class="note" id="quali-note"></p></div>';
 
     var lr = D.long_run || {};
     if ((lr.piloti || []).length) {
@@ -216,6 +218,36 @@ const D = {};        // i dati della pagina, caricati all'avvio
       conto(); setInterval(conto, 30000);
     }
     tabellaWeekend();
+    tabellaQuali();
+  }
+
+  function tabellaQuali() {      // 30/11, richiesta dell'owner: la previsione della qualifica sempre in vista, come prima
+    var t = $('tquali'), lead = $('quali-lead'), nota = $('quali-note');
+    var parte = {}; (D.griglia_partenza || []).forEach(function (r) { parte[r.driver] = r.pos; });
+    var haParte = Object.keys(parte).length > 0;
+    $('b-quali').hidden = !(D.griglia || []).length && !(D.quali_reale && (D.griglia_reale || []).length);
+    var prev = {}; (D.griglia || []).forEach(function (r) { prev[r.driver] = r; });
+    if (D.quali_reale && (D.griglia_reale || []).length) {
+      lead.textContent = 'Classifica vera della qualifica, accanto alla previsione fatta prima.';
+      t.innerHTML = '<thead><tr><th class="rk">Pos.</th><th>Pilota</th>' + (haParte ? '<th class="num">Parte</th>' : '') + '<th class="num">Prevista</th><th class="num">Pole data</th></tr></thead><tbody>'
+        + D.griglia_reale.map(function (r) {
+          var p = prev[r.driver] || {}, pp = parte[r.driver];
+          return '<tr><td class="rk"><span class="pos-v">' + r.pos + '</span></td><td>' + drv(r.driver, r.team || p.team) + '</td>'
+            + (haParte ? '<td class="num">' + (pp ? (pp !== r.pos ? '<b>P' + pp + '</b>' : 'P' + pp) : '–') + '</td>' : '')
+            + '<td class="num">' + (p.pos ? 'P' + p.pos : '–') + '</td><td>' + pcell(p.p_pole) + '</td></tr>';
+        }).join('') + '</tbody>';
+      nota.textContent = haParte ? 'Parte: la casella di partenza dopo le penalità, in grassetto quando è diversa dalla posizione in qualifica.' : 'La griglia di partenza può cambiare per le penalità.';
+    } else {
+      var g = (D.griglia || []).slice().sort(function (a, b) { return a.pos - b.pos; }), ng = g.length;
+      lead.textContent = 'Griglia prevista per la qualifica, in ordine di posizione attesa.';
+      t.innerHTML = '<thead><tr><th class="rk">Griglia</th><th>Pilota</th><th class="num">Pole</th><th class="num">Prime 3</th><th class="num hide-s">In Q3</th><th>Fascia 80%</th></tr></thead><tbody>'
+        + g.map(function (r) {
+          var f = fascia(r.fascia);
+          return '<tr><td class="rk">P' + r.pos + '</td><td>' + drv(r.driver, r.team) + '</td><td>' + pcell(r.p_pole) + '</td><td>' + pcell(r.p_top3) + '</td><td class="hide-s">' + pcell(r.p_q3) + '</td><td>'
+            + rcell(f[0] || r.pos, f[1] || r.pos, r.pos_exp, ng) + '</td></tr>';
+        }).join('') + '</tbody>';
+      nota.textContent = 'Fascia 80%: in 8 qualifiche simulate su 10 il pilota finisce dentro questa fascia; il punto è la posizione media.';
+    }
   }
 
   function tabellaWeekend() {
@@ -270,29 +302,6 @@ const D = {};        // i dati della pagina, caricati all'avvio
             return '<tr><td>' + drv(r.driver, r.team || b.team) + '</td><td>' + pcell(r.p_win, r.delta_win) + '</td><td>' + pcell(r.p_podio, r.delta_podio) + '</td><td class="num hide-s">' + pct(r.p_points) + '</td></tr>';
           }).join('') + '</tbody>';
         nota.textContent = 'Sotto ogni probabilità, la differenza rispetto alla gara asciutta, in punti percentuali.';
-      }
-    } else if (stato.s === 'quali') {
-      var prev = {}; (D.griglia || []).forEach(function (r) { prev[r.driver] = r; });
-      if (D.quali_reale && (D.griglia_reale || []).length) {
-        lead.textContent = 'Classifica vera della qualifica, accanto alla previsione fatta prima.';
-        t.innerHTML = '<thead><tr><th class="rk">Pos.</th><th>Pilota</th>' + (haParte ? '<th class="num">Parte</th>' : '') + '<th class="num">Prevista</th><th class="num">Pole data</th></tr></thead><tbody>'
-          + D.griglia_reale.map(function (r) {
-            var p = prev[r.driver] || {}, pp = parte[r.driver];
-            return '<tr><td class="rk"><span class="pos-v">' + r.pos + '</span></td><td>' + drv(r.driver, r.team || p.team) + '</td>'
-              + (haParte ? '<td class="num">' + (pp ? (pp !== r.pos ? '<b>P' + pp + '</b>' : 'P' + pp) : '–') + '</td>' : '')
-              + '<td class="num">' + (p.pos ? 'P' + p.pos : '–') + '</td><td>' + pcell(p.p_pole) + '</td></tr>';
-          }).join('') + '</tbody>';
-        nota.textContent = haParte ? 'Parte: la casella di partenza dopo le penalità, in grassetto quando è diversa dalla posizione in qualifica.' : 'La griglia di partenza può cambiare per le penalità.';
-      } else {
-        var g = (D.griglia || []).slice().sort(function (a, b) { return a.pos - b.pos; }), ng = g.length;
-        lead.textContent = 'Griglia prevista per la qualifica, in ordine di posizione attesa.';
-        t.innerHTML = '<thead><tr><th class="rk">Griglia</th><th>Pilota</th><th class="num">Pole</th><th class="num">Prime 3</th><th class="num hide-s">In Q3</th><th>Fascia 80%</th></tr></thead><tbody>'
-          + g.map(function (r) {
-            var f = fascia(r.fascia);
-            return '<tr><td class="rk">P' + r.pos + '</td><td>' + drv(r.driver, r.team) + '</td><td>' + pcell(r.p_pole) + '</td><td>' + pcell(r.p_top3) + '</td><td class="hide-s">' + pcell(r.p_q3) + '</td><td>'
-              + rcell(f[0] || r.pos, f[1] || r.pos, r.pos_exp, ng) + '</td></tr>';
-          }).join('') + '</tbody>';
-        nota.textContent = 'Fascia 80%: in 8 qualifiche simulate su 10 il pilota finisce dentro questa fascia; il punto è la posizione media.';
       }
     } else if (stato.s === 'sprint') {
       var sp = (D.sprint_prediction || []).slice().sort(function (a, b) { return (a.pos || 99) - (b.pos || 99); });
