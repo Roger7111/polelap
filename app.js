@@ -108,7 +108,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
   var cal = [], corsa = null, anno = '2026';
 
   /* ── Weekend ─────────────────────────────────────────────────────────────── */
-  var stato = { s: 'gara', sc: 'asciutto' };
+  var stato = { s: 'gara', sc: 'asciutto', ord: 'arrivo' };
   function renderWeekend() {
     var wi = D.weather_info || {}, tz = wi.tz || TZ;
     var sess = (wi.sessions || []).map(function (s) { return { name: s.name, d: zonedToUtc(s.dt, tz) }; });
@@ -158,6 +158,8 @@ const D = {};        // i dati della pagina, caricati all'avvio
     h += '<div class="block"><div class="block-head"><div><h2>' + (finita ? 'Previsione e risultato' : 'Le probabilità') + '</h2><p class="lead" id="pred-lead"></p></div>';
     h += '<div class="seg" role="group" aria-label="Sessione" id="seg-sess">' + bottoni.map(function (b) { return '<button type="button" data-k="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div></div>';
     h += '<div class="chips" id="scen" role="group" aria-label="Scenario della gara"></div>';
+    h += '<div class="chips" id="ord" role="group" aria-label="Ordine della tabella" hidden><span class="note" style="align-self:center">Ordina per</span>'
+      + '<button type="button" class="chip" data-k="arrivo">Arrivo medio</button><button type="button" class="chip" data-k="vittoria">Vittoria</button></div>';
     h += '<div class="tbl"><table class="t" id="tpred"></table></div><p class="note" id="pred-note"></p></div>';
 
     var lr = D.long_run || {};
@@ -202,6 +204,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
 
     stato.s = 'gara';
     suClic('seg-sess', function (k) { stato.s = k; tabellaWeekend(); });
+    suClic('ord', function (k) { stato.ord = k; tabellaWeekend(); });
     var cd = $('cd');
     if (cd) {
       var conto = function () {
@@ -217,13 +220,13 @@ const D = {};        // i dati della pagina, caricati all'avvio
 
   function tabellaWeekend() {
     premuto('seg-sess', stato.s);
-    var scen = $('scen'), t = $('tpred'), lead = $('pred-lead'), nota = $('pred-note');
+    var scen = $('scen'), ord = $('ord'), t = $('tpred'), lead = $('pred-lead'), nota = $('pred-note');
     var rpred = D.race_prediction || [], n = rpred.length || 20;
     var base = {}; rpred.forEach(function (r) { base[r.driver] = r; });
     var parte = {}; (D.griglia_partenza || []).forEach(function (r) { parte[r.driver] = r.pos; });
     var haParte = Object.keys(parte).length > 0;
     var finita = !!(D.gara_reale && (D.arrivo_reale || []).length);
-    scen.hidden = true;
+    scen.hidden = ord.hidden = true;
     if (stato.s === 'gara' && finita) {
       lead.textContent = 'Arrivo vero accanto alla previsione congelata prima del via.';
       t.innerHTML = '<thead><tr><th class="rk">Arrivo</th><th>Pilota</th>' + (haParte ? '<th class="num hide-s">Partenza</th>' : '') + '<th class="num">Vittoria</th><th class="num">Podio</th><th class="hide-m">Fascia 80%</th></tr></thead><tbody>'
@@ -243,15 +246,20 @@ const D = {};        // i dati della pagina, caricati all'avvio
         suClic('scen', function (k) { stato.sc = k; tabellaWeekend(); });
       }
       if (stato.sc === 'asciutto' || !D.scenarios || !D.scenarios[stato.sc]) {
-        var rows = rpred.slice().sort(function (a, b) { return b.p_win - a.p_win || b.p_podio - a.p_podio; });
-        lead.textContent = 'Previsione per la gara con pista asciutta, in ordine di probabilità di vittoria.' + (haParte ? ' Con la griglia di partenza ' + (D.griglia_partenza_fonte === 'reale' || D.griglia_partenza_fonte === 'ufficiale FIA' ? 'ufficiale.' : 'prevista.') : '');
-        t.innerHTML = '<thead><tr><th>Pilota</th>' + (haParte ? '<th class="num hide-s">Partenza</th>' : '') + '<th class="num">Vittoria</th><th class="num">Podio</th><th class="num hide-s">A punti</th><th>Fascia 80%</th><th class="num hide-m">Ritiro</th></tr></thead><tbody>'
+        ord.hidden = false;
+        premuto('ord', stato.ord);
+        var perArrivo = stato.ord === 'arrivo';     // 29/11, richiesta dell'owner: due ordinamenti, arrivo medio e vittoria
+        var rows = rpred.slice().sort(perArrivo ? function (a, b) { return (a.pos_exp || 99) - (b.pos_exp || 99) || b.p_win - a.p_win; }
+          : function (a, b) { return b.p_win - a.p_win || b.p_podio - a.p_podio; });
+        lead.textContent = 'Previsione per la gara con pista asciutta, in ordine di ' + (perArrivo ? 'arrivo medio' : 'probabilità di vittoria') + '.' + (haParte ? ' Con la griglia di partenza ' + (D.griglia_partenza_fonte === 'reale' || D.griglia_partenza_fonte === 'ufficiale FIA' ? 'ufficiale.' : 'prevista.') : '');
+        t.innerHTML = '<thead><tr><th>Pilota</th>' + (haParte ? '<th class="num hide-s">Partenza</th>' : '') + '<th class="num hide-s">Arrivo medio</th><th class="num">Vittoria</th><th class="num">Podio</th><th class="num hide-s">A punti</th><th>Fascia 80%</th><th class="num hide-m">Ritiro</th></tr></thead><tbody>'
           + rows.map(function (r) {
             return '<tr><td>' + drv(r.driver, r.team) + '</td>' + (haParte ? '<td class="num hide-s">' + (parte[r.driver] ? 'P' + parte[r.driver] : '–') + '</td>' : '')
+              + '<td class="num hide-s">' + (r.pos_exp ? nf1.format(r.pos_exp) : '–') + '</td>'
               + '<td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="num hide-s">' + pct(r.p_points) + '</td><td>'
               + rcell(r.pos_p10, r.pos_p90, r.pos_exp, n) + '</td><td class="num hide-m">' + pct(r.p_dnf) + '</td></tr>';
           }).join('') + '</tbody>';
-        nota.textContent = 'Fascia 80%: in 8 simulazioni su 10 il pilota arriva dentro questa fascia; il punto è la posizione media. Chi si ritira conta in fondo.';
+        nota.textContent = 'Arrivo medio: la posizione media nelle gare simulate. Fascia 80%: in 8 simulazioni su 10 il pilota arriva dentro questa fascia; il punto è la posizione media. Chi si ritira conta in fondo.';
       } else {
         var sc = D.scenarios[stato.sc];
         var rs = (sc.prediction || []).slice().sort(function (a, b) { return b.p_win - a.p_win || b.p_podio - a.p_podio; });
