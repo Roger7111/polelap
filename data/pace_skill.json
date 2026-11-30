@@ -1,10 +1,10 @@
 {
- "generato_utc": "2026-11-23T14:53:33Z",
+ "generato_utc": "2026-11-30T00:52:02Z",
  "metodo": "previsione leakage-free vs passo gara fuel-corrected (DNF-immune), 2026",
  "season": {
-  "n_gare": 20,
-  "spearman_pace": 0.879,
-  "spearman_finish": 0.671
+  "n_gare": 21,
+  "spearman_pace": 0.88,
+  "spearman_finish": 0.681
  },
  "gare": [
   {
@@ -126,6 +126,12 @@
    "circuit": "power",
    "spearman_pace": 0.726,
    "spearman_finish": 0.57
+  },
+  {
+   "race": "Qatar Grand Prix",
+   "circuit": "aero",
+   "spearman_pace": 0.884,
+   "spearman_finish": 0.879
   }
  ]
 }
