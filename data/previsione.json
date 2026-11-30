@@ -8,25 +8,25 @@
   "sq_griglia_reale": null,
   "sq_reale": false,
   "sprint_prediction": null,
-  "aggiornato": "2026-11-29",
-  "generato_at": "2026-11-29T12:01:37",
+  "aggiornato": "2026-11-30",
+  "generato_at": "2026-11-30T01:52:04",
   "n_sim": 30000,
   "standings_top3": [
     {
       "driver": "ANT",
-      "punti": 402
+      "punti": 427
     },
     {
       "driver": "VER",
-      "punti": 304
+      "punti": 316
     },
     {
-      "driver": "HAM",
-      "punti": 267
+      "driver": "RUS",
+      "punti": 282
     }
   ],
   "gare_disputate": {
-    "gp": 21,
+    "gp": 22,
     "sprint": 6
   },
   "griglia": [
@@ -36,9 +36,9 @@
       "team": "Mercedes",
       "pos_exp": 2.4,
       "fascia": "P1–P5",
-      "p_pole": 0.3906,
-      "p_top3": 0.7997,
-      "p_q3": 0.9976
+      "p_pole": 0.3876,
+      "p_top3": 0.7979,
+      "p_q3": 0.9977
     },
     {
       "pos": 2,
@@ -46,19 +46,19 @@
       "team": "Mercedes",
       "pos_exp": 2.5,
       "fascia": "P1–P5",
-      "p_pole": 0.3768,
-      "p_top3": 0.7875,
-      "p_q3": 0.9983
+      "p_pole": 0.3741,
+      "p_top3": 0.7844,
+      "p_q3": 0.998
     },
     {
       "pos": 3,
       "driver": "VER",
       "team": "Red Bull Racing",
-      "pos_exp": 4.8,
-      "fascia": "P2–P9",
-      "p_pole": 0.0772,
-      "p_top3": 0.3753,
-      "p_q3": 0.9658
+      "pos_exp": 4.7,
+      "fascia": "P2–P8",
+      "p_pole": 0.0785,
+      "p_top3": 0.3825,
+      "p_q3": 0.9674
     },
     {
       "pos": 4,
@@ -66,29 +66,29 @@
       "team": "McLaren",
       "pos_exp": 5.5,
       "fascia": "P2–P9",
-      "p_pole": 0.0484,
-      "p_top3": 0.2741,
-      "p_q3": 0.9425
+      "p_pole": 0.0491,
+      "p_top3": 0.2732,
+      "p_q3": 0.9445
     },
     {
       "pos": 5,
       "driver": "HAD",
       "team": "Red Bull Racing",
-      "pos_exp": 5.7,
+      "pos_exp": 5.8,
       "fascia": "P2–P10",
-      "p_pole": 0.041,
-      "p_top3": 0.2443,
-      "p_q3": 0.9311
+      "p_pole": 0.0412,
+      "p_top3": 0.244,
+      "p_q3": 0.9304
     },
     {
       "pos": 6,
       "driver": "LEC",
       "team": "Ferrari",
       "pos_exp": 6.1,
-      "fascia": "P3–P10",
-      "p_pole": 0.0315,
-      "p_top3": 0.2077,
-      "p_q3": 0.9175
+      "fascia": "P2–P10",
+      "p_pole": 0.0336,
+      "p_top3": 0.2111,
+      "p_q3": 0.9206
     },
     {
       "pos": 7,
@@ -96,9 +96,9 @@
       "team": "McLaren",
       "pos_exp": 6.6,
       "fascia": "P3–P11",
-      "p_pole": 0.0218,
-      "p_top3": 0.1655,
-      "p_q3": 0.8924
+      "p_pole": 0.0233,
+      "p_top3": 0.1626,
+      "p_q3": 0.888
     },
     {
       "pos": 8,
@@ -106,9 +106,9 @@
       "team": "Audi",
       "pos_exp": 8.9,
       "fascia": "P5–P13",
-      "p_pole": 0.0044,
-      "p_top3": 0.0457,
-      "p_q3": 0.6968
+      "p_pole": 0.0047,
+      "p_top3": 0.0449,
+      "p_q3": 0.6938
     },
     {
       "pos": 9,
@@ -116,19 +116,19 @@
       "team": "Racing Bulls",
       "pos_exp": 9.1,
       "fascia": "P5–P13",
-      "p_pole": 0.0034,
-      "p_top3": 0.0405,
-      "p_q3": 0.6638
+      "p_pole": 0.0033,
+      "p_top3": 0.0396,
+      "p_q3": 0.6684
     },
     {
       "pos": 10,
       "driver": "HAM",
       "team": "Ferrari",
-      "pos_exp": 9.1,
+      "pos_exp": 9.2,
       "fascia": "P5–P13",
-      "p_pole": 0.004,
-      "p_top3": 0.0408,
-      "p_q3": 0.6605
+      "p_pole": 0.0038,
+      "p_top3": 0.0394,
+      "p_q3": 0.6612
     },
     {
       "pos": 11,
@@ -136,29 +136,29 @@
       "team": "Racing Bulls",
       "pos_exp": 10.9,
       "fascia": "P7–P15",
-      "p_pole": 0.0006,
-      "p_top3": 0.0115,
-      "p_q3": 0.438
+      "p_pole": 0.0007,
+      "p_top3": 0.0117,
+      "p_q3": 0.4378
     },
     {
       "pos": 12,
       "driver": "HUL",
       "team": "Audi",
-      "pos_exp": 12.5,
+      "pos_exp": 12.6,
       "fascia": "P8–P17",
       "p_pole": 0.0001,
-      "p_top3": 0.0027,
-      "p_q3": 0.2549
+      "p_top3": 0.0034,
+      "p_q3": 0.2478
     },
     {
       "pos": 13,
       "driver": "GAS",
       "team": "Alpine",
-      "pos_exp": 12.9,
+      "pos_exp": 13.0,
       "fascia": "P9–P17",
       "p_pole": 0.0001,
-      "p_top3": 0.0022,
-      "p_q3": 0.2149
+      "p_top3": 0.002,
+      "p_q3": 0.2099
     },
     {
       "pos": 14,
@@ -166,9 +166,9 @@
       "team": "Haas F1 Team",
       "pos_exp": 13.1,
       "fascia": "P9–P17",
-      "p_pole": 0.0001,
-      "p_top3": 0.0017,
-      "p_q3": 0.1961
+      "p_pole": 0.0,
+      "p_top3": 0.0022,
+      "p_q3": 0.201
     },
     {
       "pos": 15,
@@ -177,8 +177,8 @@
       "pos_exp": 13.9,
       "fascia": "P10–P18",
       "p_pole": 0.0,
-      "p_top3": 0.0006,
-      "p_q3": 0.1341
+      "p_top3": 0.0009,
+      "p_q3": 0.1356
     },
     {
       "pos": 16,
@@ -188,7 +188,7 @@
       "fascia": "P11–P18",
       "p_pole": 0.0,
       "p_top3": 0.0002,
-      "p_q3": 0.0655
+      "p_q3": 0.0671
     },
     {
       "pos": 17,
@@ -198,7 +198,7 @@
       "fascia": "P14–P20",
       "p_pole": 0.0,
       "p_top3": 0.0,
-      "p_q3": 0.0144
+      "p_q3": 0.014
     },
     {
       "pos": 18,
@@ -208,17 +208,17 @@
       "fascia": "P14–P20",
       "p_pole": 0.0,
       "p_top3": 0.0,
-      "p_q3": 0.009
+      "p_q3": 0.008
     },
     {
       "pos": 19,
       "driver": "ALB",
       "team": "Williams",
-      "pos_exp": 17.6,
-      "fascia": "P15–P20",
+      "pos_exp": 17.5,
+      "fascia": "P14–P20",
       "p_pole": 0.0,
       "p_top3": 0.0,
-      "p_q3": 0.0068
+      "p_q3": 0.0085
     },
     {
       "pos": 20,
@@ -228,7 +228,7 @@
       "fascia": "P18–P22",
       "p_pole": 0.0,
       "p_top3": 0.0,
-      "p_q3": 0.0001
+      "p_q3": 0.0003
     },
     {
       "pos": 21,
@@ -238,7 +238,7 @@
       "fascia": "P19–P22",
       "p_pole": 0.0,
       "p_top3": 0.0,
-      "p_q3": 0.0001
+      "p_q3": 0.0
     },
     {
       "pos": 22,
@@ -498,17 +498,150 @@
       "team": "Cadillac"
     }
   ],
-  "griglia_partenza_fonte": "ufficiale FIA",
-  "arrivo_reale": null,
-  "gara_reale": false,
+  "griglia_partenza_fonte": "reale",
+  "arrivo_reale": [
+    {
+      "pos": 1,
+      "driver": "ANT",
+      "team": "Mercedes",
+      "dnf": false
+    },
+    {
+      "pos": 2,
+      "driver": "RUS",
+      "team": "Mercedes",
+      "dnf": false
+    },
+    {
+      "pos": 3,
+      "driver": "PIA",
+      "team": "McLaren",
+      "dnf": false
+    },
+    {
+      "pos": 4,
+      "driver": "VER",
+      "team": "Red Bull Racing",
+      "dnf": false
+    },
+    {
+      "pos": 5,
+      "driver": "NOR",
+      "team": "McLaren",
+      "dnf": false
+    },
+    {
+      "pos": 6,
+      "driver": "HAM",
+      "team": "Ferrari",
+      "dnf": false
+    },
+    {
+      "pos": 7,
+      "driver": "LEC",
+      "team": "Ferrari",
+      "dnf": false
+    },
+    {
+      "pos": 8,
+      "driver": "HAD",
+      "team": "Red Bull Racing",
+      "dnf": false
+    },
+    {
+      "pos": 9,
+      "driver": "LAW",
+      "team": "Racing Bulls",
+      "dnf": false
+    },
+    {
+      "pos": 10,
+      "driver": "BOR",
+      "team": "Audi",
+      "dnf": false
+    },
+    {
+      "pos": 11,
+      "driver": "BEA",
+      "team": "Haas F1 Team",
+      "dnf": false
+    },
+    {
+      "pos": 12,
+      "driver": "HUL",
+      "team": "Audi",
+      "dnf": false
+    },
+    {
+      "pos": 13,
+      "driver": "COL",
+      "team": "Alpine",
+      "dnf": false
+    },
+    {
+      "pos": 14,
+      "driver": "GAS",
+      "team": "Alpine",
+      "dnf": false
+    },
+    {
+      "pos": 15,
+      "driver": "SAI",
+      "team": "Williams",
+      "dnf": false
+    },
+    {
+      "pos": 16,
+      "driver": "CAM",
+      "team": "Haas F1 Team",
+      "dnf": false
+    },
+    {
+      "pos": 17,
+      "driver": "ALB",
+      "team": "Williams",
+      "dnf": false
+    },
+    {
+      "pos": 18,
+      "driver": "PER",
+      "team": "Cadillac",
+      "dnf": false
+    },
+    {
+      "pos": 19,
+      "driver": "BOT",
+      "team": "Cadillac",
+      "dnf": false
+    },
+    {
+      "pos": 20,
+      "driver": "ALO",
+      "team": "Aston Martin",
+      "dnf": true
+    },
+    {
+      "pos": 21,
+      "driver": "STR",
+      "team": "Aston Martin",
+      "dnf": true
+    },
+    {
+      "pos": 22,
+      "driver": "LIN",
+      "team": "Racing Bulls",
+      "dnf": true
+    }
+  ],
+  "gara_reale": true,
   "driver_standings": [
     {
       "pos": 1,
       "driver": "ANT",
       "team": "Mercedes",
-      "points": 402,
-      "wins": 9,
-      "podiums": 16,
+      "points": 427,
+      "wins": 10,
+      "podiums": 17,
       "sprint_wins": 1,
       "dnfs": 1
     },
@@ -516,7 +649,7 @@
       "pos": 2,
       "driver": "VER",
       "team": "Red Bull Racing",
-      "points": 304,
+      "points": 316,
       "wins": 4,
       "podiums": 13,
       "sprint_wins": 1,
@@ -524,39 +657,39 @@
     },
     {
       "pos": 3,
+      "driver": "RUS",
+      "team": "Mercedes",
+      "points": 282,
+      "wins": 3,
+      "podiums": 9,
+      "sprint_wins": 3,
+      "dnfs": 4
+    },
+    {
+      "pos": 4,
       "driver": "HAM",
       "team": "Ferrari",
-      "points": 267,
+      "points": 275,
       "wins": 1,
       "podiums": 7,
       "sprint_wins": 0,
       "dnfs": 1
     },
     {
-      "pos": 4,
+      "pos": 5,
       "driver": "NOR",
       "team": "McLaren",
-      "points": 264,
+      "points": 274,
       "wins": 3,
       "podiums": 7,
       "sprint_wins": 1,
       "dnfs": 3
     },
     {
-      "pos": 5,
-      "driver": "RUS",
-      "team": "Mercedes",
-      "points": 264,
-      "wins": 3,
-      "podiums": 8,
-      "sprint_wins": 3,
-      "dnfs": 4
-    },
-    {
       "pos": 6,
       "driver": "LEC",
       "team": "Ferrari",
-      "points": 250,
+      "points": 256,
       "wins": 1,
       "podiums": 6,
       "sprint_wins": 0,
@@ -566,9 +699,9 @@
       "pos": 7,
       "driver": "PIA",
       "team": "McLaren",
-      "points": 167,
+      "points": 182,
       "wins": 0,
-      "podiums": 3,
+      "podiums": 4,
       "sprint_wins": 0,
       "dnfs": 2
     },
@@ -576,7 +709,7 @@
       "pos": 8,
       "driver": "HAD",
       "team": "Red Bull Racing",
-      "points": 122,
+      "points": 126,
       "wins": 0,
       "podiums": 3,
       "sprint_wins": 0,
@@ -586,7 +719,7 @@
       "pos": 9,
       "driver": "LAW",
       "team": "Racing Bulls",
-      "points": 89,
+      "points": 91,
       "wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
@@ -610,7 +743,7 @@
       "wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
-      "dnfs": 3
+      "dnfs": 4
     },
     {
       "pos": 12,
@@ -634,6 +767,16 @@
     },
     {
       "pos": 14,
+      "driver": "BOR",
+      "team": "Audi",
+      "points": 15,
+      "wins": 0,
+      "podiums": 0,
+      "sprint_wins": 0,
+      "dnfs": 2
+    },
+    {
+      "pos": 15,
       "driver": "HUL",
       "team": "Audi",
       "points": 14,
@@ -641,16 +784,6 @@
       "podiums": 0,
       "sprint_wins": 0,
       "dnfs": 4
-    },
-    {
-      "pos": 15,
-      "driver": "BOR",
-      "team": "Audi",
-      "points": 14,
-      "wins": 0,
-      "podiums": 0,
-      "sprint_wins": 0,
-      "dnfs": 2
     },
     {
       "pos": 16,
@@ -670,7 +803,7 @@
       "wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
-      "dnfs": 9
+      "dnfs": 10
     },
     {
       "pos": 18,
@@ -720,7 +853,7 @@
       "wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
-      "dnfs": 14
+      "dnfs": 15
     },
     {
       "pos": 23,
@@ -757,31 +890,31 @@
     {
       "pos": 1,
       "team": "Mercedes",
-      "points": 666,
-      "wins": 12
+      "points": 709,
+      "wins": 13
     },
     {
       "pos": 2,
       "team": "Ferrari",
-      "points": 517,
+      "points": 531,
       "wins": 2
     },
     {
       "pos": 3,
       "team": "Red Bull Racing",
-      "points": 440,
+      "points": 456,
       "wins": 4
     },
     {
       "pos": 4,
       "team": "McLaren",
-      "points": 431,
+      "points": 456,
       "wins": 3
     },
     {
       "pos": 5,
       "team": "Racing Bulls",
-      "points": 114,
+      "points": 116,
       "wins": 0
     },
     {
@@ -799,7 +932,7 @@
     {
       "pos": 8,
       "team": "Audi",
-      "points": 28,
+      "points": 29,
       "wins": 0
     },
     {
@@ -1414,26 +1547,47 @@
       ],
       "fastest_lap": null,
       "winner_laptime_s": 97.026
+    },
+    {
+      "race": "Qatar Grand Prix",
+      "date": "2026-11-29",
+      "circuit": "aero",
+      "circuit_label": "Aerodinamica",
+      "type": "race",
+      "winner": "ANT",
+      "top3": [
+        "ANT",
+        "RUS",
+        "PIA"
+      ],
+      "dnf_mech": [
+        "ALO",
+        "STR",
+        "LIN"
+      ],
+      "dnf_incident": [],
+      "fastest_lap": null,
+      "winner_laptime_s": 87.033
     }
   ],
   "model_accuracy": {
     "scorecard": {
-      "races": 16,
-      "mae_avg": 3.52,
-      "mae_clean_avg": 3.02,
-      "spearman_avg": 0.812,
-      "frozen_count": 8,
+      "races": 17,
+      "mae_avg": 3.41,
+      "mae_clean_avg": 2.92,
+      "spearman_avg": 0.821,
+      "frozen_count": 9,
       "verify_url": "https://github.com/Roger7111/polelap/tree/main/track_record"
     },
     "race": {
-      "total": 16,
-      "win_hits": 6,
-      "podium_hits": 13,
-      "win_pct": 38,
-      "podium_pct": 81,
-      "brier_score": 0.7001,
+      "total": 17,
+      "win_hits": 7,
+      "podium_hits": 14,
+      "win_pct": 41,
+      "podium_pct": 82,
+      "brier_score": 0.6946,
       "brier_naive": 0.9545,
-      "brier_skill": 0.267,
+      "brier_skill": 0.272,
       "races": [
         {
           "race": "Chinese Grand Prix",
@@ -1802,15 +1956,38 @@
           "mae": 4.45,
           "mae_clean": 4.26,
           "spearman": 0.628
+        },
+        {
+          "race": "Qatar Grand Prix",
+          "date": "2026-11-29",
+          "pred_winner": "ANT",
+          "actual_winner": "ANT",
+          "pred_top3": [
+            "ANT",
+            "RUS",
+            "NOR"
+          ],
+          "actual_top3": [
+            "ANT",
+            "RUS",
+            "PIA"
+          ],
+          "win_hit": true,
+          "podium_hit": true,
+          "top3_overlap": 2,
+          "source": "frozen",
+          "mae": 1.64,
+          "mae_clean": 1.21,
+          "spearman": 0.961
         }
       ]
     },
     "quali": {
-      "total": 15,
-      "pole_hits": 4,
-      "top3_hits": 10,
-      "pole_pct": 27,
-      "top3_pct": 67,
+      "total": 16,
+      "pole_hits": 5,
+      "top3_hits": 11,
+      "pole_pct": 31,
+      "top3_pct": 69,
       "races": [
         {
           "race": "Japanese Grand Prix",
@@ -1929,6 +2106,14 @@
           "pred_pole": "RUS",
           "actual_pole": "ANT",
           "pole_hit": false,
+          "top3_hit": true,
+          "source": "frozen"
+        },
+        {
+          "race": "Qatar Grand Prix",
+          "pred_pole": "RUS",
+          "actual_pole": "RUS",
+          "pole_hit": true,
           "top3_hit": true,
           "source": "frozen"
         }
@@ -2236,7 +2421,7 @@
         "p_title": 100.0
       }
     ],
-    "gare_rimanenti": 2,
+    "gare_rimanenti": 1,
     "sprint_rimanenti": 0
   },
   "h2h": {
@@ -2819,6 +3004,14 @@
         "cum": 264,
         "pos": 9,
         "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 18,
+        "cum": 282,
+        "pos": 2,
+        "dnf": false
       }
     ],
     "ANT": [
@@ -3036,6 +3229,14 @@
         "pts": 12,
         "cum": 402,
         "pos": 4,
+        "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 25,
+        "cum": 427,
+        "pos": 1,
         "dnf": false
       }
     ],
@@ -3255,6 +3456,14 @@
         "cum": 250,
         "pos": 10,
         "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 6,
+        "cum": 256,
+        "pos": 7,
+        "dnf": false
       }
     ],
     "HAM": [
@@ -3472,6 +3681,14 @@
         "pts": 6,
         "cum": 267,
         "pos": 7,
+        "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 8,
+        "cum": 275,
+        "pos": 6,
         "dnf": false
       }
     ],
@@ -3691,6 +3908,14 @@
         "cum": 264,
         "pos": 2,
         "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 10,
+        "cum": 274,
+        "pos": 5,
+        "dnf": false
       }
     ],
     "VER": [
@@ -3908,6 +4133,14 @@
         "pts": 25,
         "cum": 304,
         "pos": 1,
+        "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 12,
+        "cum": 316,
+        "pos": 4,
         "dnf": false
       }
     ],
@@ -4127,6 +4360,14 @@
         "cum": 23,
         "pos": 13,
         "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 0,
+        "cum": 23,
+        "pos": 11,
+        "dnf": false
       }
     ],
     "LIN": [
@@ -4344,6 +4585,14 @@
         "pts": 0,
         "cum": 38,
         "pos": 20,
+        "dnf": true
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 0,
+        "cum": 38,
+        "pos": 22,
         "dnf": true
       }
     ],
@@ -4563,6 +4812,14 @@
         "cum": 14,
         "pos": 12,
         "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 1,
+        "cum": 15,
+        "pos": 10,
+        "dnf": false
       }
     ],
     "GAS": [
@@ -4780,6 +5037,14 @@
         "pts": 10,
         "cum": 52,
         "pos": 5,
+        "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 0,
+        "cum": 52,
+        "pos": 14,
         "dnf": false
       }
     ],
@@ -5193,6 +5458,14 @@
         "cum": 5,
         "pos": 22,
         "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 0,
+        "cum": 5,
+        "pos": 17,
+        "dnf": false
       }
     ],
     "LAW": [
@@ -5410,6 +5683,14 @@
         "pts": 0,
         "cum": 89,
         "pos": 14,
+        "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 2,
+        "cum": 91,
+        "pos": 9,
         "dnf": false
       }
     ],
@@ -5629,6 +5910,14 @@
         "cum": 35,
         "pos": 6,
         "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 0,
+        "cum": 35,
+        "pos": 13,
+        "dnf": false
       }
     ],
     "SAI": [
@@ -5846,6 +6135,14 @@
         "pts": 4,
         "cum": 11,
         "pos": 8,
+        "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 0,
+        "cum": 11,
+        "pos": 15,
         "dnf": false
       }
     ],
@@ -6065,6 +6362,14 @@
         "cum": 0,
         "pos": 21,
         "dnf": true
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 0,
+        "cum": 0,
+        "pos": 18,
+        "dnf": false
       }
     ],
     "STR": [
@@ -6283,6 +6588,14 @@
         "cum": 0,
         "pos": 17,
         "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 0,
+        "cum": 0,
+        "pos": 21,
+        "dnf": true
       }
     ],
     "ALO": [
@@ -6500,6 +6813,14 @@
         "pts": 0,
         "cum": 7,
         "pos": 19,
+        "dnf": true
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 0,
+        "cum": 7,
+        "pos": 20,
         "dnf": true
       }
     ],
@@ -6719,6 +7040,14 @@
         "cum": 0,
         "pos": 18,
         "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 0,
+        "cum": 0,
+        "pos": 19,
+        "dnf": false
       }
     ],
     "HAD": [
@@ -6904,6 +7233,14 @@
         "pts": 0,
         "cum": 122,
         "pos": 15,
+        "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 4,
+        "cum": 126,
+        "pos": 8,
         "dnf": false
       }
     ],
@@ -7121,6 +7458,14 @@
         "race": "Las Vegas Grand Prix",
         "pts": 15,
         "cum": 167,
+        "pos": 3,
+        "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 15,
+        "cum": 182,
         "pos": 3,
         "dnf": false
       }
@@ -7341,6 +7686,14 @@
         "cum": 14,
         "pos": 11,
         "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
+        "pts": 0,
+        "cum": 14,
+        "pos": 12,
+        "dnf": false
       }
     ],
     "TSU": [
@@ -7399,6 +7752,14 @@
       {
         "round": 27,
         "race": "Las Vegas Grand Prix",
+        "pts": 0,
+        "cum": 0,
+        "pos": 16,
+        "dnf": false
+      },
+      {
+        "round": 28,
+        "race": "Qatar Grand Prix",
         "pts": 0,
         "cum": 0,
         "pos": 16,
@@ -7647,7 +8008,7 @@
         "circuit_label": "Aerodinamica",
         "date": "2026-11-29",
         "sprint": false,
-        "status": "current",
+        "status": "past",
         "tz": "Asia/Qatar"
       },
       {
@@ -7663,10 +8024,10 @@
       }
     ],
     "next_session": {
-      "name": "Gara",
-      "gp": "Qatar GP",
-      "tz": "Asia/Qatar",
-      "dt": "2026-11-29T16:00:00Z"
+      "name": "FP1",
+      "gp": "Abu Dhabi GP",
+      "tz": "Asia/Dubai",
+      "dt": "2026-12-04T09:30:00Z"
     }
   },
   "prediction_delta": [
@@ -7966,13 +8327,6 @@
           "delta": -0.0
         },
         {
-          "driver": "ALO",
-          "team": "Aston Martin",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
-        },
-        {
           "driver": "BOT",
           "team": "Cadillac",
           "p_pre": 0.0,
@@ -7981,6 +8335,13 @@
         },
         {
           "driver": "STR",
+          "team": "Aston Martin",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": 0.0
+        },
+        {
+          "driver": "ALO",
           "team": "Aston Martin",
           "p_pre": 0.0,
           "p_post": 0.0,
@@ -8041,15 +8402,36 @@
           "delta": -0.1937
         },
         {
-          "driver": "BEA",
-          "team": "Haas F1 Team",
+          "driver": "PER",
+          "team": "Cadillac",
           "p_pre": 0.0,
           "p_post": 0.0,
           "delta": 0.0
         },
         {
-          "driver": "ALO",
-          "team": "Aston Martin",
+          "driver": "ALB",
+          "team": "Williams",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": 0.0
+        },
+        {
+          "driver": "BOR",
+          "team": "Audi",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": 0.0
+        },
+        {
+          "driver": "BOT",
+          "team": "Cadillac",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": 0.0
+        },
+        {
+          "driver": "BEA",
+          "team": "Haas F1 Team",
           "p_pre": 0.0,
           "p_post": 0.0,
           "delta": 0.0
@@ -8069,43 +8451,15 @@
           "delta": 0.0
         },
         {
-          "driver": "HAD",
-          "team": "Red Bull Racing",
-          "p_pre": 0.0005,
-          "p_post": 0.0,
-          "delta": -0.0004
-        },
-        {
-          "driver": "COL",
+          "driver": "GAS",
           "team": "Alpine",
-          "p_pre": 0.0002,
+          "p_pre": 0.0003,
           "p_post": 0.0,
-          "delta": -0.0002
-        },
-        {
-          "driver": "BOR",
-          "team": "Audi",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
-        },
-        {
-          "driver": "PER",
-          "team": "Cadillac",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
+          "delta": -0.0003
         },
         {
           "driver": "LAW",
           "team": "Racing Bulls",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
-        },
-        {
-          "driver": "ALB",
-          "team": "Williams",
           "p_pre": 0.0,
           "p_post": 0.0,
           "delta": 0.0
@@ -8118,15 +8472,15 @@
           "delta": 0.0
         },
         {
-          "driver": "SAI",
-          "team": "Williams",
-          "p_pre": 0.0,
+          "driver": "COL",
+          "team": "Alpine",
+          "p_pre": 0.0002,
           "p_post": 0.0,
-          "delta": 0.0
+          "delta": -0.0002
         },
         {
-          "driver": "BOT",
-          "team": "Cadillac",
+          "driver": "SAI",
+          "team": "Williams",
           "p_pre": 0.0,
           "p_post": 0.0,
           "delta": 0.0
@@ -8139,11 +8493,18 @@
           "delta": 0.0
         },
         {
-          "driver": "GAS",
-          "team": "Alpine",
-          "p_pre": 0.0003,
+          "driver": "ALO",
+          "team": "Aston Martin",
+          "p_pre": 0.0,
           "p_post": 0.0,
-          "delta": -0.0003
+          "delta": 0.0
+        },
+        {
+          "driver": "HAD",
+          "team": "Red Bull Racing",
+          "p_pre": 0.0005,
+          "p_post": 0.0,
+          "delta": -0.0004
         }
       ]
     },
@@ -8228,18 +8589,18 @@
           "delta": 0.0011
         },
         {
-          "driver": "OCO",
-          "team": "?",
-          "p_pre": 0.0,
-          "p_post": 0.0004,
-          "delta": 0.0003
-        },
-        {
           "driver": "BOR",
           "team": "Audi",
           "p_pre": 0.0,
           "p_post": 0.0004,
           "delta": 0.0004
+        },
+        {
+          "driver": "OCO",
+          "team": "?",
+          "p_pre": 0.0,
+          "p_post": 0.0004,
+          "delta": 0.0003
         },
         {
           "driver": "BEA",
@@ -8256,20 +8617,6 @@
           "delta": -0.0002
         },
         {
-          "driver": "ALO",
-          "team": "Aston Martin",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
-        },
-        {
-          "driver": "COL",
-          "team": "Alpine",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
-        },
-        {
           "driver": "PER",
           "team": "Cadillac",
           "p_pre": 0.0,
@@ -8284,11 +8631,11 @@
           "delta": 0.0
         },
         {
-          "driver": "SAI",
-          "team": "Williams",
+          "driver": "CRA",
+          "team": "?",
           "p_pre": 0.0,
           "p_post": 0.0,
-          "delta": -0.0
+          "delta": 0.0
         },
         {
           "driver": "BOT",
@@ -8298,6 +8645,20 @@
           "delta": 0.0
         },
         {
+          "driver": "COL",
+          "team": "Alpine",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": 0.0
+        },
+        {
+          "driver": "SAI",
+          "team": "Williams",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": -0.0
+        },
+        {
           "driver": "STR",
           "team": "Aston Martin",
           "p_pre": 0.0,
@@ -8305,8 +8666,8 @@
           "delta": 0.0
         },
         {
-          "driver": "CRA",
-          "team": "?",
+          "driver": "ALO",
+          "team": "Aston Martin",
           "p_pre": 0.0,
           "p_post": 0.0,
           "delta": 0.0
@@ -8366,13 +8727,6 @@
           "delta": -0.1238
         },
         {
-          "driver": "COL",
-          "team": "Alpine",
-          "p_pre": 0.0,
-          "p_post": 0.0001,
-          "delta": 0.0001
-        },
-        {
           "driver": "GAS",
           "team": "Alpine",
           "p_pre": 0.0,
@@ -8380,15 +8734,43 @@
           "delta": 0.0001
         },
         {
-          "driver": "BEA",
-          "team": "Haas F1 Team",
+          "driver": "COL",
+          "team": "Alpine",
+          "p_pre": 0.0,
+          "p_post": 0.0001,
+          "delta": 0.0001
+        },
+        {
+          "driver": "PER",
+          "team": "Cadillac",
           "p_pre": 0.0,
           "p_post": 0.0,
           "delta": 0.0
         },
         {
-          "driver": "ALO",
-          "team": "Aston Martin",
+          "driver": "ALB",
+          "team": "Williams",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": 0.0
+        },
+        {
+          "driver": "BOR",
+          "team": "Audi",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": 0.0
+        },
+        {
+          "driver": "BOT",
+          "team": "Cadillac",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": 0.0
+        },
+        {
+          "driver": "BEA",
+          "team": "Haas F1 Team",
           "p_pre": 0.0,
           "p_post": 0.0,
           "delta": 0.0
@@ -8408,36 +8790,8 @@
           "delta": 0.0
         },
         {
-          "driver": "HAD",
-          "team": "Red Bull Racing",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
-        },
-        {
-          "driver": "BOR",
-          "team": "Audi",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
-        },
-        {
-          "driver": "PER",
-          "team": "Cadillac",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
-        },
-        {
           "driver": "LAW",
           "team": "Racing Bulls",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
-        },
-        {
-          "driver": "ALB",
-          "team": "Williams",
           "p_pre": 0.0,
           "p_post": 0.0,
           "delta": 0.0
@@ -8457,15 +8811,22 @@
           "delta": 0.0
         },
         {
-          "driver": "BOT",
-          "team": "Cadillac",
+          "driver": "STR",
+          "team": "Aston Martin",
           "p_pre": 0.0,
           "p_post": 0.0,
           "delta": 0.0
         },
         {
-          "driver": "STR",
+          "driver": "ALO",
           "team": "Aston Martin",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": 0.0
+        },
+        {
+          "driver": "HAD",
+          "team": "Red Bull Racing",
           "p_pre": 0.0,
           "p_post": 0.0,
           "delta": 0.0
@@ -8560,18 +8921,32 @@
           "delta": -0.0002
         },
         {
+          "driver": "PER",
+          "team": "Cadillac",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": 0.0
+        },
+        {
+          "driver": "BOR",
+          "team": "Audi",
+          "p_pre": 0.0077,
+          "p_post": 0.0,
+          "delta": -0.0077
+        },
+        {
+          "driver": "BOT",
+          "team": "Cadillac",
+          "p_pre": 0.0,
+          "p_post": 0.0,
+          "delta": 0.0
+        },
+        {
           "driver": "BEA",
           "team": "Haas F1 Team",
           "p_pre": 0.0007,
           "p_post": 0.0,
           "delta": -0.0007
-        },
-        {
-          "driver": "ALO",
-          "team": "Aston Martin",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
         },
         {
           "driver": "OCO",
@@ -8588,27 +8963,6 @@
           "delta": -0.001
         },
         {
-          "driver": "COL",
-          "team": "Alpine",
-          "p_pre": 0.0003,
-          "p_post": 0.0,
-          "delta": -0.0003
-        },
-        {
-          "driver": "BOR",
-          "team": "Audi",
-          "p_pre": 0.0077,
-          "p_post": 0.0,
-          "delta": -0.0077
-        },
-        {
-          "driver": "PER",
-          "team": "Cadillac",
-          "p_pre": 0.0,
-          "p_post": 0.0,
-          "delta": 0.0
-        },
-        {
           "driver": "HUL",
           "team": "Audi",
           "p_pre": 0.0057,
@@ -8616,14 +8970,21 @@
           "delta": -0.0056
         },
         {
-          "driver": "BOT",
-          "team": "Cadillac",
+          "driver": "COL",
+          "team": "Alpine",
+          "p_pre": 0.0003,
+          "p_post": 0.0,
+          "delta": -0.0003
+        },
+        {
+          "driver": "STR",
+          "team": "Aston Martin",
           "p_pre": 0.0,
           "p_post": 0.0,
           "delta": 0.0
         },
         {
-          "driver": "STR",
+          "driver": "ALO",
           "team": "Aston Martin",
           "p_pre": 0.0,
           "p_post": 0.0,
@@ -9653,457 +10014,1084 @@
     }
   },
   "race_pace": {
-    "race": "Las Vegas Grand Prix 2026",
-    "reference_lap": 96.229,
+    "race": "Qatar Grand Prix 2026",
+    "reference_lap": 85.492,
     "drivers": [
       {
-        "driver": "HAD",
-        "team": "Red Bull Racing",
-        "pace": 96.229,
-        "pace_best": 95.603,
+        "driver": "ANT",
+        "team": "Mercedes",
+        "pace": 85.492,
+        "pace_best": 84.252,
         "gap": 0.0,
-        "traffic_effect": 0.626,
-        "laps": 37,
+        "traffic_effect": 1.24,
+        "laps": 52,
         "pochi_giri": false,
         "stints": [
           {
-            "compound": "SOFT",
-            "laps": 19
-          },
-          {
             "compound": "MEDIUM",
-            "laps": 7
+            "laps": 11
           },
           {
-            "compound": "SOFT",
+            "compound": "HARD",
             "laps": 24
+          },
+          {
+            "compound": "HARD",
+            "laps": 22
           }
         ]
       },
       {
         "driver": "PIA",
         "team": "McLaren",
-        "pace": 96.439,
-        "pace_best": 95.353,
-        "gap": 0.21,
-        "traffic_effect": 1.086,
-        "laps": 40,
-        "pochi_giri": false,
-        "stints": [
-          {
-            "compound": "SOFT",
-            "laps": 19
-          },
-          {
-            "compound": "MEDIUM",
-            "laps": 31
-          }
-        ]
-      },
-      {
-        "driver": "GAS",
-        "team": "Alpine",
-        "pace": 96.464,
-        "pace_best": 95.788,
-        "gap": 0.235,
-        "traffic_effect": 0.676,
-        "laps": 40,
-        "pochi_giri": false,
-        "stints": [
-          {
-            "compound": "SOFT",
-            "laps": 19
-          },
-          {
-            "compound": "MEDIUM",
-            "laps": 31
-          }
-        ]
-      },
-      {
-        "driver": "HAM",
-        "team": "Ferrari",
-        "pace": 96.509,
-        "pace_best": 95.452,
-        "gap": 0.28,
-        "traffic_effect": 1.057,
-        "laps": 40,
-        "pochi_giri": false,
-        "stints": [
-          {
-            "compound": "SOFT",
-            "laps": 20
-          },
-          {
-            "compound": "MEDIUM",
-            "laps": 30
-          }
-        ]
-      },
-      {
-        "driver": "ANT",
-        "team": "Mercedes",
-        "pace": 96.523,
-        "pace_best": 95.532,
-        "gap": 0.294,
-        "traffic_effect": 0.991,
-        "laps": 40,
+        "pace": 86.229,
+        "pace_best": 85.268,
+        "gap": 0.737,
+        "traffic_effect": 0.961,
+        "laps": 52,
         "pochi_giri": false,
         "stints": [
           {
             "compound": "MEDIUM",
-            "laps": 19
+            "laps": 11
           },
           {
-            "compound": "SOFT",
-            "laps": 31
-          }
-        ]
-      },
-      {
-        "driver": "RUS",
-        "team": "Mercedes",
-        "pace": 96.53,
-        "pace_best": 95.841,
-        "gap": 0.301,
-        "traffic_effect": 0.689,
-        "laps": 40,
-        "pochi_giri": false,
-        "stints": [
-          {
-            "compound": "SOFT",
-            "laps": 19
+            "compound": "HARD",
+            "laps": 22
           },
           {
             "compound": "MEDIUM",
-            "laps": 31
-          }
-        ]
-      },
-      {
-        "driver": "LIN",
-        "team": "Racing Bulls",
-        "pace": 96.531,
-        "pace_best": 95.958,
-        "gap": 0.302,
-        "traffic_effect": 0.573,
-        "laps": 17,
-        "pochi_giri": false,
-        "stints": [
-          {
-            "compound": "SOFT",
-            "laps": 19
-          },
-          {
-            "compound": "MEDIUM",
-            "laps": 1
+            "laps": 24
           }
         ]
       },
       {
         "driver": "VER",
         "team": "Red Bull Racing",
-        "pace": 96.534,
-        "pace_best": 96.082,
-        "gap": 0.305,
-        "traffic_effect": 0.452,
-        "laps": 40,
+        "pace": 86.254,
+        "pace_best": 85.128,
+        "gap": 0.762,
+        "traffic_effect": 1.126,
+        "laps": 52,
         "pochi_giri": false,
         "stints": [
           {
-            "compound": "SOFT",
-            "laps": 19
+            "compound": "MEDIUM",
+            "laps": 11
           },
           {
-            "compound": "MEDIUM",
-            "laps": 31
+            "compound": "HARD",
+            "laps": 20
+          },
+          {
+            "compound": "HARD",
+            "laps": 26
           }
         ]
       },
       {
         "driver": "LEC",
         "team": "Ferrari",
-        "pace": 96.55,
-        "pace_best": 95.845,
-        "gap": 0.321,
-        "traffic_effect": 0.705,
-        "laps": 40,
+        "pace": 86.326,
+        "pace_best": 85.555,
+        "gap": 0.834,
+        "traffic_effect": 0.771,
+        "laps": 50,
         "pochi_giri": false,
         "stints": [
           {
-            "compound": "SOFT",
+            "compound": "MEDIUM",
+            "laps": 15
+          },
+          {
+            "compound": "HARD",
+            "laps": 14
+          },
+          {
+            "compound": "HARD",
+            "laps": 27
+          }
+        ]
+      },
+      {
+        "driver": "HAD",
+        "team": "Red Bull Racing",
+        "pace": 86.372,
+        "pace_best": 84.732,
+        "gap": 0.88,
+        "traffic_effect": 1.64,
+        "laps": 51,
+        "pochi_giri": false,
+        "stints": [
+          {
+            "compound": "MEDIUM",
+            "laps": 11
+          },
+          {
+            "compound": "HARD",
             "laps": 19
           },
           {
+            "compound": "HARD",
+            "laps": 26
+          }
+        ]
+      },
+      {
+        "driver": "RUS",
+        "team": "Mercedes",
+        "pace": 86.376,
+        "pace_best": 84.432,
+        "gap": 0.884,
+        "traffic_effect": 1.944,
+        "laps": 52,
+        "pochi_giri": false,
+        "stints": [
+          {
             "compound": "MEDIUM",
-            "laps": 31
+            "laps": 11
+          },
+          {
+            "compound": "HARD",
+            "laps": 23
+          },
+          {
+            "compound": "HARD",
+            "laps": 23
+          }
+        ]
+      },
+      {
+        "driver": "HAM",
+        "team": "Ferrari",
+        "pace": 86.559,
+        "pace_best": 85.56,
+        "gap": 1.067,
+        "traffic_effect": 0.999,
+        "laps": 50,
+        "pochi_giri": false,
+        "stints": [
+          {
+            "compound": "MEDIUM",
+            "laps": 16
+          },
+          {
+            "compound": "HARD",
+            "laps": 20
+          },
+          {
+            "compound": "HARD",
+            "laps": 20
           }
         ]
       },
       {
         "driver": "NOR",
         "team": "McLaren",
-        "pace": 96.586,
-        "pace_best": 95.226,
-        "gap": 0.357,
-        "traffic_effect": 1.36,
-        "laps": 40,
+        "pace": 86.579,
+        "pace_best": 85.228,
+        "gap": 1.087,
+        "traffic_effect": 1.351,
+        "laps": 52,
         "pochi_giri": false,
         "stints": [
           {
-            "compound": "SOFT",
-            "laps": 19
+            "compound": "MEDIUM",
+            "laps": 11
+          },
+          {
+            "compound": "HARD",
+            "laps": 27
           },
           {
             "compound": "MEDIUM",
-            "laps": 31
-          }
-        ]
-      },
-      {
-        "driver": "COL",
-        "team": "Alpine",
-        "pace": 96.595,
-        "pace_best": 95.877,
-        "gap": 0.366,
-        "traffic_effect": 0.718,
-        "laps": 40,
-        "pochi_giri": false,
-        "stints": [
-          {
-            "compound": "SOFT",
             "laps": 19
-          },
-          {
-            "compound": "MEDIUM",
-            "laps": 31
-          }
-        ]
-      },
-      {
-        "driver": "SAI",
-        "team": "Williams",
-        "pace": 96.707,
-        "pace_best": 96.278,
-        "gap": 0.478,
-        "traffic_effect": 0.429,
-        "laps": 40,
-        "pochi_giri": false,
-        "stints": [
-          {
-            "compound": "SOFT",
-            "laps": 19
-          },
-          {
-            "compound": "MEDIUM",
-            "laps": 31
           }
         ]
       },
       {
         "driver": "LAW",
         "team": "Racing Bulls",
-        "pace": 96.997,
-        "pace_best": 95.591,
-        "gap": 0.768,
-        "traffic_effect": 1.406,
-        "laps": 38,
+        "pace": 87.508,
+        "pace_best": 86.57,
+        "gap": 2.016,
+        "traffic_effect": 0.938,
+        "laps": 49,
         "pochi_giri": false,
         "stints": [
           {
             "compound": "MEDIUM",
-            "laps": 1
+            "laps": 16
           },
           {
-            "compound": "SOFT",
-            "laps": 49
-          }
-        ]
-      },
-      {
-        "driver": "HUL",
-        "team": "Audi",
-        "pace": 97.056,
-        "pace_best": 96.3,
-        "gap": 0.827,
-        "traffic_effect": 0.756,
-        "laps": 40,
-        "pochi_giri": false,
-        "stints": [
-          {
-            "compound": "SOFT",
-            "laps": 19
+            "compound": "HARD",
+            "laps": 14
           },
           {
-            "compound": "MEDIUM",
-            "laps": 31
+            "compound": "HARD",
+            "laps": 25
           }
         ]
       },
       {
         "driver": "BOR",
         "team": "Audi",
-        "pace": 97.285,
-        "pace_best": 95.894,
-        "gap": 1.056,
-        "traffic_effect": 1.391,
-        "laps": 40,
+        "pace": 87.575,
+        "pace_best": 86.928,
+        "gap": 2.083,
+        "traffic_effect": 0.647,
+        "laps": 49,
         "pochi_giri": false,
         "stints": [
           {
-            "compound": "SOFT",
-            "laps": 19
+            "compound": "MEDIUM",
+            "laps": 9
+          },
+          {
+            "compound": "HARD",
+            "laps": 20
           },
           {
             "compound": "MEDIUM",
-            "laps": 31
+            "laps": 26
           }
         ]
       },
       {
         "driver": "BEA",
         "team": "Haas F1 Team",
-        "pace": 97.297,
-        "pace_best": 96.688,
-        "gap": 1.068,
-        "traffic_effect": 0.609,
-        "laps": 39,
+        "pace": 87.702,
+        "pace_best": 86.223,
+        "gap": 2.21,
+        "traffic_effect": 1.479,
+        "laps": 49,
         "pochi_giri": false,
         "stints": [
           {
             "compound": "MEDIUM",
+            "laps": 13
+          },
+          {
+            "compound": "MEDIUM",
+            "laps": 17
+          },
+          {
+            "compound": "HARD",
+            "laps": 25
+          }
+        ]
+      },
+      {
+        "driver": "COL",
+        "team": "Alpine",
+        "pace": 87.71,
+        "pace_best": 86.172,
+        "gap": 2.218,
+        "traffic_effect": 1.538,
+        "laps": 49,
+        "pochi_giri": false,
+        "stints": [
+          {
+            "compound": "HARD",
+            "laps": 26
+          },
+          {
+            "compound": "HARD",
             "laps": 19
           },
           {
-            "compound": "SOFT",
-            "laps": 31
+            "compound": "MEDIUM",
+            "laps": 10
           }
         ]
       },
       {
-        "driver": "PER",
-        "team": "Cadillac",
-        "pace": 97.675,
-        "pace_best": 97.096,
-        "gap": 1.446,
-        "traffic_effect": 0.579,
-        "laps": 16,
+        "driver": "HUL",
+        "team": "Audi",
+        "pace": 87.767,
+        "pace_best": 86.372,
+        "gap": 2.275,
+        "traffic_effect": 1.395,
+        "laps": 50,
         "pochi_giri": false,
         "stints": [
           {
-            "compound": "SOFT",
-            "laps": 17
-          }
-        ]
-      },
-      {
-        "driver": "CAM",
-        "team": "Haas F1 Team",
-        "pace": 97.84,
-        "pace_best": 97.029,
-        "gap": 1.611,
-        "traffic_effect": 0.811,
-        "laps": 39,
-        "pochi_giri": false,
-        "stints": [
+            "compound": "MEDIUM",
+            "laps": 10
+          },
           {
-            "compound": "SOFT",
-            "laps": 18
+            "compound": "HARD",
+            "laps": 26
           },
           {
             "compound": "MEDIUM",
-            "laps": 3
+            "laps": 19
+          }
+        ]
+      },
+      {
+        "driver": "GAS",
+        "team": "Alpine",
+        "pace": 87.824,
+        "pace_best": 86.467,
+        "gap": 2.332,
+        "traffic_effect": 1.357,
+        "laps": 50,
+        "pochi_giri": false,
+        "stints": [
+          {
+            "compound": "MEDIUM",
+            "laps": 14
           },
           {
-            "compound": "SOFT",
-            "laps": 29
+            "compound": "HARD",
+            "laps": 27
+          },
+          {
+            "compound": "HARD",
+            "laps": 15
+          }
+        ]
+      },
+      {
+        "driver": "SAI",
+        "team": "Williams",
+        "pace": 88.373,
+        "pace_best": 87.127,
+        "gap": 2.881,
+        "traffic_effect": 1.246,
+        "laps": 51,
+        "pochi_giri": false,
+        "stints": [
+          {
+            "compound": "MEDIUM",
+            "laps": 11
+          },
+          {
+            "compound": "HARD",
+            "laps": 20
+          },
+          {
+            "compound": "HARD",
+            "laps": 25
           }
         ]
       },
       {
         "driver": "ALO",
         "team": "Aston Martin",
-        "pace": 98.125,
-        "pace_best": 97.037,
-        "gap": 1.896,
-        "traffic_effect": 1.088,
-        "laps": 38,
+        "pace": 88.476,
+        "pace_best": 87.219,
+        "gap": 2.984,
+        "traffic_effect": 1.257,
+        "laps": 30,
         "pochi_giri": false,
         "stints": [
           {
-            "compound": "SOFT",
-            "laps": 19
+            "compound": "MEDIUM",
+            "laps": 18
           },
           {
             "compound": "MEDIUM",
-            "laps": 30
+            "laps": 16
+          }
+        ]
+      },
+      {
+        "driver": "CAM",
+        "team": "Haas F1 Team",
+        "pace": 88.506,
+        "pace_best": 86.551,
+        "gap": 3.014,
+        "traffic_effect": 1.955,
+        "laps": 51,
+        "pochi_giri": false,
+        "stints": [
+          {
+            "compound": "MEDIUM",
+            "laps": 10
+          },
+          {
+            "compound": "HARD",
+            "laps": 27
+          },
+          {
+            "compound": "MEDIUM",
+            "laps": 19
+          }
+        ]
+      },
+      {
+        "driver": "ALB",
+        "team": "Williams",
+        "pace": 88.562,
+        "pace_best": 87.508,
+        "gap": 3.07,
+        "traffic_effect": 1.054,
+        "laps": 49,
+        "pochi_giri": false,
+        "stints": [
+          {
+            "compound": "MEDIUM",
+            "laps": 16
+          },
+          {
+            "compound": "HARD",
+            "laps": 17
+          },
+          {
+            "compound": "HARD",
+            "laps": 22
+          }
+        ]
+      },
+      {
+        "driver": "LIN",
+        "team": "Racing Bulls",
+        "pace": 88.597,
+        "pace_best": 87.701,
+        "gap": 3.105,
+        "traffic_effect": 0.896,
+        "laps": 10,
+        "pochi_giri": false,
+        "stints": [
+          {
+            "compound": "MEDIUM",
+            "laps": 12
           }
         ]
       },
       {
         "driver": "STR",
         "team": "Aston Martin",
-        "pace": 98.82,
-        "pace_best": 97.761,
-        "gap": 2.591,
-        "traffic_effect": 1.059,
-        "laps": 39,
+        "pace": 89.159,
+        "pace_best": 87.684,
+        "gap": 3.667,
+        "traffic_effect": 1.475,
+        "laps": 18,
         "pochi_giri": false,
         "stints": [
           {
-            "compound": "SOFT",
-            "laps": 20
+            "compound": "MEDIUM",
+            "laps": 8
           },
           {
             "compound": "MEDIUM",
-            "laps": 30
+            "laps": 16
+          },
+          {
+            "compound": "HARD",
+            "laps": 1
+          }
+        ]
+      },
+      {
+        "driver": "PER",
+        "team": "Cadillac",
+        "pace": 89.788,
+        "pace_best": 87.952,
+        "gap": 4.296,
+        "traffic_effect": 1.836,
+        "laps": 49,
+        "pochi_giri": false,
+        "stints": [
+          {
+            "compound": "HARD",
+            "laps": 21
+          },
+          {
+            "compound": "HARD",
+            "laps": 24
+          },
+          {
+            "compound": "MEDIUM",
+            "laps": 10
           }
         ]
       },
       {
         "driver": "BOT",
         "team": "Cadillac",
-        "pace": 98.844,
-        "pace_best": 97.731,
-        "gap": 2.615,
-        "traffic_effect": 1.113,
-        "laps": 39,
+        "pace": 90.399,
+        "pace_best": 88.033,
+        "gap": 4.907,
+        "traffic_effect": 2.366,
+        "laps": 48,
         "pochi_giri": false,
         "stints": [
           {
-            "compound": "SOFT",
-            "laps": 19
-          },
-          {
             "compound": "MEDIUM",
-            "laps": 1
+            "laps": 9
           },
           {
-            "compound": "SOFT",
-            "laps": 30
+            "compound": "HARD",
+            "laps": 21
+          },
+          {
+            "compound": "HARD",
+            "laps": 24
           }
         ]
       }
     ],
     "min_giri": 10,
     "cliff_info": {
-      "compound": "SOFT",
-      "track_temp": 22.0,
+      "compound": "HARD",
+      "track_temp": 50.0,
       "track_temp_stima": true,
       "compounds": {
-        "SOFT": {
-          "slope_ms": -42.1,
-          "n_stints": 24
-        },
         "MEDIUM": {
-          "slope_ms": -32.1,
-          "n_stints": 15
+          "slope_ms": 82.9,
+          "n_stints": 13
+        },
+        "HARD": {
+          "slope_ms": 53.0,
+          "n_stints": 32
         }
       }
     },
     "note": ""
   },
   "race_pace_gare": [
+    {
+      "race": "Qatar Grand Prix 2026",
+      "reference_lap": 85.492,
+      "drivers": [
+        {
+          "driver": "ANT",
+          "team": "Mercedes",
+          "pace": 85.492,
+          "pace_best": 84.252,
+          "gap": 0.0,
+          "traffic_effect": 1.24,
+          "laps": 52,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 11
+            },
+            {
+              "compound": "HARD",
+              "laps": 24
+            },
+            {
+              "compound": "HARD",
+              "laps": 22
+            }
+          ]
+        },
+        {
+          "driver": "PIA",
+          "team": "McLaren",
+          "pace": 86.229,
+          "pace_best": 85.268,
+          "gap": 0.737,
+          "traffic_effect": 0.961,
+          "laps": 52,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 11
+            },
+            {
+              "compound": "HARD",
+              "laps": 22
+            },
+            {
+              "compound": "MEDIUM",
+              "laps": 24
+            }
+          ]
+        },
+        {
+          "driver": "VER",
+          "team": "Red Bull Racing",
+          "pace": 86.254,
+          "pace_best": 85.128,
+          "gap": 0.762,
+          "traffic_effect": 1.126,
+          "laps": 52,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 11
+            },
+            {
+              "compound": "HARD",
+              "laps": 20
+            },
+            {
+              "compound": "HARD",
+              "laps": 26
+            }
+          ]
+        },
+        {
+          "driver": "LEC",
+          "team": "Ferrari",
+          "pace": 86.326,
+          "pace_best": 85.555,
+          "gap": 0.834,
+          "traffic_effect": 0.771,
+          "laps": 50,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 15
+            },
+            {
+              "compound": "HARD",
+              "laps": 14
+            },
+            {
+              "compound": "HARD",
+              "laps": 27
+            }
+          ]
+        },
+        {
+          "driver": "HAD",
+          "team": "Red Bull Racing",
+          "pace": 86.372,
+          "pace_best": 84.732,
+          "gap": 0.88,
+          "traffic_effect": 1.64,
+          "laps": 51,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 11
+            },
+            {
+              "compound": "HARD",
+              "laps": 19
+            },
+            {
+              "compound": "HARD",
+              "laps": 26
+            }
+          ]
+        },
+        {
+          "driver": "RUS",
+          "team": "Mercedes",
+          "pace": 86.376,
+          "pace_best": 84.432,
+          "gap": 0.884,
+          "traffic_effect": 1.944,
+          "laps": 52,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 11
+            },
+            {
+              "compound": "HARD",
+              "laps": 23
+            },
+            {
+              "compound": "HARD",
+              "laps": 23
+            }
+          ]
+        },
+        {
+          "driver": "HAM",
+          "team": "Ferrari",
+          "pace": 86.559,
+          "pace_best": 85.56,
+          "gap": 1.067,
+          "traffic_effect": 0.999,
+          "laps": 50,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 16
+            },
+            {
+              "compound": "HARD",
+              "laps": 20
+            },
+            {
+              "compound": "HARD",
+              "laps": 20
+            }
+          ]
+        },
+        {
+          "driver": "NOR",
+          "team": "McLaren",
+          "pace": 86.579,
+          "pace_best": 85.228,
+          "gap": 1.087,
+          "traffic_effect": 1.351,
+          "laps": 52,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 11
+            },
+            {
+              "compound": "HARD",
+              "laps": 27
+            },
+            {
+              "compound": "MEDIUM",
+              "laps": 19
+            }
+          ]
+        },
+        {
+          "driver": "LAW",
+          "team": "Racing Bulls",
+          "pace": 87.508,
+          "pace_best": 86.57,
+          "gap": 2.016,
+          "traffic_effect": 0.938,
+          "laps": 49,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 16
+            },
+            {
+              "compound": "HARD",
+              "laps": 14
+            },
+            {
+              "compound": "HARD",
+              "laps": 25
+            }
+          ]
+        },
+        {
+          "driver": "BOR",
+          "team": "Audi",
+          "pace": 87.575,
+          "pace_best": 86.928,
+          "gap": 2.083,
+          "traffic_effect": 0.647,
+          "laps": 49,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 9
+            },
+            {
+              "compound": "HARD",
+              "laps": 20
+            },
+            {
+              "compound": "MEDIUM",
+              "laps": 26
+            }
+          ]
+        },
+        {
+          "driver": "BEA",
+          "team": "Haas F1 Team",
+          "pace": 87.702,
+          "pace_best": 86.223,
+          "gap": 2.21,
+          "traffic_effect": 1.479,
+          "laps": 49,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 13
+            },
+            {
+              "compound": "MEDIUM",
+              "laps": 17
+            },
+            {
+              "compound": "HARD",
+              "laps": 25
+            }
+          ]
+        },
+        {
+          "driver": "COL",
+          "team": "Alpine",
+          "pace": 87.71,
+          "pace_best": 86.172,
+          "gap": 2.218,
+          "traffic_effect": 1.538,
+          "laps": 49,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "HARD",
+              "laps": 26
+            },
+            {
+              "compound": "HARD",
+              "laps": 19
+            },
+            {
+              "compound": "MEDIUM",
+              "laps": 10
+            }
+          ]
+        },
+        {
+          "driver": "HUL",
+          "team": "Audi",
+          "pace": 87.767,
+          "pace_best": 86.372,
+          "gap": 2.275,
+          "traffic_effect": 1.395,
+          "laps": 50,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 10
+            },
+            {
+              "compound": "HARD",
+              "laps": 26
+            },
+            {
+              "compound": "MEDIUM",
+              "laps": 19
+            }
+          ]
+        },
+        {
+          "driver": "GAS",
+          "team": "Alpine",
+          "pace": 87.824,
+          "pace_best": 86.467,
+          "gap": 2.332,
+          "traffic_effect": 1.357,
+          "laps": 50,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 14
+            },
+            {
+              "compound": "HARD",
+              "laps": 27
+            },
+            {
+              "compound": "HARD",
+              "laps": 15
+            }
+          ]
+        },
+        {
+          "driver": "SAI",
+          "team": "Williams",
+          "pace": 88.373,
+          "pace_best": 87.127,
+          "gap": 2.881,
+          "traffic_effect": 1.246,
+          "laps": 51,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 11
+            },
+            {
+              "compound": "HARD",
+              "laps": 20
+            },
+            {
+              "compound": "HARD",
+              "laps": 25
+            }
+          ]
+        },
+        {
+          "driver": "ALO",
+          "team": "Aston Martin",
+          "pace": 88.476,
+          "pace_best": 87.219,
+          "gap": 2.984,
+          "traffic_effect": 1.257,
+          "laps": 30,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 18
+            },
+            {
+              "compound": "MEDIUM",
+              "laps": 16
+            }
+          ]
+        },
+        {
+          "driver": "CAM",
+          "team": "Haas F1 Team",
+          "pace": 88.506,
+          "pace_best": 86.551,
+          "gap": 3.014,
+          "traffic_effect": 1.955,
+          "laps": 51,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 10
+            },
+            {
+              "compound": "HARD",
+              "laps": 27
+            },
+            {
+              "compound": "MEDIUM",
+              "laps": 19
+            }
+          ]
+        },
+        {
+          "driver": "ALB",
+          "team": "Williams",
+          "pace": 88.562,
+          "pace_best": 87.508,
+          "gap": 3.07,
+          "traffic_effect": 1.054,
+          "laps": 49,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 16
+            },
+            {
+              "compound": "HARD",
+              "laps": 17
+            },
+            {
+              "compound": "HARD",
+              "laps": 22
+            }
+          ]
+        },
+        {
+          "driver": "LIN",
+          "team": "Racing Bulls",
+          "pace": 88.597,
+          "pace_best": 87.701,
+          "gap": 3.105,
+          "traffic_effect": 0.896,
+          "laps": 10,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 12
+            }
+          ]
+        },
+        {
+          "driver": "STR",
+          "team": "Aston Martin",
+          "pace": 89.159,
+          "pace_best": 87.684,
+          "gap": 3.667,
+          "traffic_effect": 1.475,
+          "laps": 18,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 8
+            },
+            {
+              "compound": "MEDIUM",
+              "laps": 16
+            },
+            {
+              "compound": "HARD",
+              "laps": 1
+            }
+          ]
+        },
+        {
+          "driver": "PER",
+          "team": "Cadillac",
+          "pace": 89.788,
+          "pace_best": 87.952,
+          "gap": 4.296,
+          "traffic_effect": 1.836,
+          "laps": 49,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "HARD",
+              "laps": 21
+            },
+            {
+              "compound": "HARD",
+              "laps": 24
+            },
+            {
+              "compound": "MEDIUM",
+              "laps": 10
+            }
+          ]
+        },
+        {
+          "driver": "BOT",
+          "team": "Cadillac",
+          "pace": 90.399,
+          "pace_best": 88.033,
+          "gap": 4.907,
+          "traffic_effect": 2.366,
+          "laps": 48,
+          "pochi_giri": false,
+          "stints": [
+            {
+              "compound": "MEDIUM",
+              "laps": 9
+            },
+            {
+              "compound": "HARD",
+              "laps": 21
+            },
+            {
+              "compound": "HARD",
+              "laps": 24
+            }
+          ]
+        }
+      ],
+      "min_giri": 10,
+      "cliff_info": {
+        "compound": "HARD",
+        "track_temp": 50.0,
+        "track_temp_stima": true,
+        "compounds": {
+          "MEDIUM": {
+            "slope_ms": 82.9,
+            "n_stints": 13
+          },
+          "HARD": {
+            "slope_ms": 53.0,
+            "n_stints": 32
+          }
+        }
+      },
+      "note": ""
+    },
     {
       "race": "Las Vegas Grand Prix 2026",
       "reference_lap": 96.229,
@@ -21247,57 +22235,57 @@
   "team_radar": [
     {
       "team": "Mercedes",
-      "quali_pace": 86.6,
-      "race_pace": 81.0,
-      "reliability": 90.7,
+      "quali_pace": 87.0,
+      "race_pace": 81.6,
+      "reliability": 91.1,
       "pit_speed": 36.0,
       "tyre_deg": 62.5
     },
     {
       "team": "Ferrari",
-      "quali_pace": 81.4,
-      "race_pace": 79.1,
-      "reliability": 94.4,
+      "quali_pace": 80.9,
+      "race_pace": 78.9,
+      "reliability": 94.6,
       "pit_speed": 40.0,
       "tyre_deg": 62.5
     },
     {
       "team": "McLaren",
-      "quali_pace": 79.0,
-      "race_pace": 71.3,
-      "reliability": 90.7,
+      "quali_pace": 79.3,
+      "race_pace": 71.8,
+      "reliability": 91.1,
       "pit_speed": 52.0,
       "tyre_deg": 62.5
     },
     {
       "team": "Red Bull Racing",
-      "quali_pace": 69.1,
-      "race_pace": 67.5,
-      "reliability": 87.0,
+      "quali_pace": 69.5,
+      "race_pace": 67.8,
+      "reliability": 87.5,
       "pit_speed": 48.0,
       "tyre_deg": 62.5
     },
     {
       "team": "Racing Bulls",
-      "quali_pace": 49.5,
-      "race_pace": 53.0,
-      "reliability": 92.6,
+      "quali_pace": 49.9,
+      "race_pace": 52.2,
+      "reliability": 91.1,
       "pit_speed": 36.0,
       "tyre_deg": 62.5
     },
     {
       "team": "Alpine",
-      "quali_pace": 49.3,
-      "race_pace": 48.6,
-      "reliability": 88.9,
+      "quali_pace": 49.1,
+      "race_pace": 48.3,
+      "reliability": 89.3,
       "pit_speed": 40.0,
       "tyre_deg": 62.5
     },
     {
       "team": "Audi",
-      "quali_pace": 45.9,
-      "race_pace": 41.0,
-      "reliability": 88.9,
+      "quali_pace": 45.7,
+      "race_pace": 41.4,
+      "reliability": 89.3,
       "pit_speed": 44.0,
       "tyre_deg": 62.5
     },
@@ -21305,31 +22293,31 @@
       "team": "Haas F1 Team",
       "quali_pace": 35.1,
       "race_pace": 39.2,
-      "reliability": 87.0,
+      "reliability": 87.5,
       "pit_speed": 48.0,
       "tyre_deg": 62.5
     },
     {
       "team": "Williams",
       "quali_pace": 26.5,
-      "race_pace": 30.5,
-      "reliability": 81.5,
+      "race_pace": 30.4,
+      "reliability": 82.1,
       "pit_speed": 68.0,
       "tyre_deg": 62.5
     },
     {
       "team": "Aston Martin",
-      "quali_pace": 14.2,
-      "race_pace": 21.1,
-      "reliability": 57.4,
+      "quali_pace": 14.1,
+      "race_pace": 20.6,
+      "reliability": 55.4,
       "pit_speed": 68.0,
       "tyre_deg": 62.5
     },
     {
       "team": "Cadillac",
-      "quali_pace": 13.3,
+      "quali_pace": 12.9,
       "race_pace": 17.8,
-      "reliability": 64.8,
+      "reliability": 66.1,
       "pit_speed": 72.0,
       "tyre_deg": 62.5
     }
@@ -22051,7 +23039,8 @@
       "USA",
       "MEX",
       "SÃO",
-      "LAS"
+      "LAS",
+      "QAT"
     ],
     "teams": {
       "Mercedes": [
@@ -22075,7 +23064,8 @@
         4.5,
         4.5,
         4.5,
-        6.5
+        6.5,
+        1.5
       ],
       "Ferrari": [
         3.5,
@@ -22098,7 +23088,8 @@
         3.0,
         3.0,
         8.5,
-        8.5
+        8.5,
+        6.5
       ],
       "Red Bull Racing": [
         6.0,
@@ -22121,7 +23112,8 @@
         4.5,
         5.0,
         2.5,
-        8.0
+        8.0,
+        6.0
       ],
       "McLaren": [
         13.0,
@@ -22144,7 +23136,8 @@
         6.0,
         9.0,
         3.5,
-        2.5
+        2.5,
+        4.0
       ],
       "Racing Bulls": [
         10.5,
@@ -22167,7 +23160,8 @@
         10.5,
         7.0,
         9.0,
-        14.0
+        14.0,
+        9.0
       ],
       "Alpine": [
         12.0,
@@ -22190,7 +23184,8 @@
         10.0,
         16.0,
         13.5,
-        5.5
+        5.5,
+        13.5
       ],
       "Audi": [
         15.5,
@@ -22213,7 +23208,8 @@
         12.0,
         11.0,
         13.0,
-        11.5
+        11.5,
+        11.0
       ],
       "Haas F1 Team": [
         9.0,
@@ -22236,7 +23232,8 @@
         14.0,
         10.0,
         18.5,
-        14.5
+        14.5,
+        13.5
       ],
       "Williams": [
         13.5,
@@ -22259,7 +23256,8 @@
         17.5,
         11.5,
         17.0,
-        15.0
+        15.0,
+        16.0
       ],
       "Aston Martin": [
         17.0,
@@ -22282,7 +23280,8 @@
         15.5,
         null,
         12.0,
-        17.0
+        17.0,
+        null
       ],
       "Cadillac": [
         16.0,
@@ -22305,7 +23304,8 @@
         19.0,
         16.0,
         20.0,
-        18.0
+        18.0,
+        18.5
       ]
     }
   },
@@ -25341,107 +26341,259 @@
       "grid": 14,
       "finish": 22,
       "gained": -8
+    },
+    {
+      "driver": "ANT",
+      "team": "Mercedes",
+      "race": "Qatar Grand Prix",
+      "grid": 2,
+      "finish": 1,
+      "gained": 1
+    },
+    {
+      "driver": "RUS",
+      "team": "Mercedes",
+      "race": "Qatar Grand Prix",
+      "grid": 1,
+      "finish": 2,
+      "gained": -1
+    },
+    {
+      "driver": "PIA",
+      "team": "McLaren",
+      "race": "Qatar Grand Prix",
+      "grid": 4,
+      "finish": 3,
+      "gained": 1
+    },
+    {
+      "driver": "VER",
+      "team": "Red Bull Racing",
+      "race": "Qatar Grand Prix",
+      "grid": 6,
+      "finish": 4,
+      "gained": 2
+    },
+    {
+      "driver": "NOR",
+      "team": "McLaren",
+      "race": "Qatar Grand Prix",
+      "grid": 3,
+      "finish": 5,
+      "gained": -2
+    },
+    {
+      "driver": "HAM",
+      "team": "Ferrari",
+      "race": "Qatar Grand Prix",
+      "grid": 9,
+      "finish": 6,
+      "gained": 3
+    },
+    {
+      "driver": "LEC",
+      "team": "Ferrari",
+      "race": "Qatar Grand Prix",
+      "grid": 7,
+      "finish": 7,
+      "gained": 0
+    },
+    {
+      "driver": "HAD",
+      "team": "Red Bull Racing",
+      "race": "Qatar Grand Prix",
+      "grid": 5,
+      "finish": 8,
+      "gained": -3
+    },
+    {
+      "driver": "LAW",
+      "team": "Racing Bulls",
+      "race": "Qatar Grand Prix",
+      "grid": 10,
+      "finish": 9,
+      "gained": 1
+    },
+    {
+      "driver": "BOR",
+      "team": "Audi",
+      "race": "Qatar Grand Prix",
+      "grid": 13,
+      "finish": 10,
+      "gained": 3
+    },
+    {
+      "driver": "BEA",
+      "team": "Haas F1 Team",
+      "race": "Qatar Grand Prix",
+      "grid": 11,
+      "finish": 11,
+      "gained": 0
+    },
+    {
+      "driver": "HUL",
+      "team": "Audi",
+      "race": "Qatar Grand Prix",
+      "grid": 15,
+      "finish": 12,
+      "gained": 3
+    },
+    {
+      "driver": "COL",
+      "team": "Alpine",
+      "race": "Qatar Grand Prix",
+      "grid": 14,
+      "finish": 13,
+      "gained": 1
+    },
+    {
+      "driver": "GAS",
+      "team": "Alpine",
+      "race": "Qatar Grand Prix",
+      "grid": 12,
+      "finish": 14,
+      "gained": -2
+    },
+    {
+      "driver": "SAI",
+      "team": "Williams",
+      "race": "Qatar Grand Prix",
+      "grid": 16,
+      "finish": 15,
+      "gained": 1
+    },
+    {
+      "driver": "CAM",
+      "team": "Haas F1 Team",
+      "race": "Qatar Grand Prix",
+      "grid": 18,
+      "finish": 16,
+      "gained": 2
+    },
+    {
+      "driver": "ALB",
+      "team": "Williams",
+      "race": "Qatar Grand Prix",
+      "grid": 17,
+      "finish": 17,
+      "gained": 0
+    },
+    {
+      "driver": "PER",
+      "team": "Cadillac",
+      "race": "Qatar Grand Prix",
+      "grid": 22,
+      "finish": 18,
+      "gained": 4
+    },
+    {
+      "driver": "BOT",
+      "team": "Cadillac",
+      "race": "Qatar Grand Prix",
+      "grid": 21,
+      "finish": 19,
+      "gained": 2
     }
   ],
   "reliability": [
     {
       "team": "Aston Martin",
-      "races": 42,
-      "dnf_mech": 20,
+      "races": 44,
+      "dnf_mech": 22,
       "dnf_incident": 1,
       "dnf_other": 0,
-      "dnf_total": 21,
-      "dnf_rate": 50.0
+      "dnf_total": 23,
+      "dnf_rate": 52.3
     },
     {
       "team": "Cadillac",
-      "races": 42,
+      "races": 44,
       "dnf_mech": 13,
       "dnf_incident": 3,
       "dnf_other": 0,
       "dnf_total": 16,
-      "dnf_rate": 38.1
+      "dnf_rate": 36.4
     },
     {
       "team": "Williams",
-      "races": 42,
+      "races": 44,
       "dnf_mech": 3,
       "dnf_incident": 6,
       "dnf_other": 0,
       "dnf_total": 9,
-      "dnf_rate": 21.4
+      "dnf_rate": 20.5
     },
     {
       "team": "Haas F1 Team",
-      "races": 42,
+      "races": 44,
       "dnf_mech": 4,
       "dnf_incident": 3,
       "dnf_other": 0,
       "dnf_total": 7,
-      "dnf_rate": 16.7
+      "dnf_rate": 15.9
     },
     {
       "team": "Red Bull Racing",
-      "races": 42,
+      "races": 44,
       "dnf_mech": 4,
       "dnf_incident": 2,
       "dnf_other": 0,
       "dnf_total": 6,
-      "dnf_rate": 14.3
+      "dnf_rate": 13.6
     },
     {
       "team": "Alpine",
-      "races": 42,
+      "races": 44,
       "dnf_mech": 1,
       "dnf_incident": 4,
       "dnf_other": 0,
       "dnf_total": 5,
-      "dnf_rate": 11.9
-    },
-    {
-      "team": "Mercedes",
-      "races": 42,
-      "dnf_mech": 3,
-      "dnf_incident": 1,
-      "dnf_other": 0,
-      "dnf_total": 4,
-      "dnf_rate": 9.5
-    },
-    {
-      "team": "Audi",
-      "races": 42,
-      "dnf_mech": 4,
-      "dnf_incident": 0,
-      "dnf_other": 0,
-      "dnf_total": 4,
-      "dnf_rate": 9.5
+      "dnf_rate": 11.4
     },
     {
       "team": "Ferrari",
-      "races": 42,
+      "races": 44,
       "dnf_mech": 2,
       "dnf_incident": 2,
       "dnf_other": 0,
       "dnf_total": 4,
-      "dnf_rate": 9.5
+      "dnf_rate": 9.1
     },
     {
       "team": "McLaren",
-      "races": 42,
+      "races": 44,
       "dnf_mech": 3,
       "dnf_incident": 1,
       "dnf_other": 0,
       "dnf_total": 4,
-      "dnf_rate": 9.5
+      "dnf_rate": 9.1
+    },
+    {
+      "team": "Mercedes",
+      "races": 44,
+      "dnf_mech": 3,
+      "dnf_incident": 1,
+      "dnf_other": 0,
+      "dnf_total": 4,
+      "dnf_rate": 9.1
     },
     {
       "team": "Racing Bulls",
-      "races": 42,
-      "dnf_mech": 1,
+      "races": 44,
+      "dnf_mech": 2,
       "dnf_incident": 2,
       "dnf_other": 0,
-      "dnf_total": 3,
-      "dnf_rate": 7.1
+      "dnf_total": 4,
+      "dnf_rate": 9.1
+    },
+    {
+      "team": "Audi",
+      "races": 44,
+      "dnf_mech": 4,
+      "dnf_incident": 0,
+      "dnf_other": 0,
+      "dnf_total": 4,
+      "dnf_rate": 9.1
     }
   ],
   "constructor_battle": {
@@ -25472,7 +26624,8 @@
       "USA",
       "MEX",
       "SÃO",
-      "LAS"
+      "LAS",
+      "QAT"
     ],
     "teams": {
       "Mercedes": [
@@ -25502,7 +26655,8 @@
         612,
         635,
         657,
-        671
+        671,
+        714
       ],
       "Ferrari": [
         27,
@@ -25531,36 +26685,8 @@
         474,
         504,
         510,
-        517
-      ],
-      "Red Bull Racing": [
-        8,
-        8,
-        12,
-        16,
-        20,
-        30,
-        32,
-        57,
-        72,
-        92,
-        118,
-        121,
-        131,
-        154,
-        180,
-        183,
-        189,
-        204,
-        230,
-        263,
-        298,
-        324,
-        332,
-        355,
-        382,
-        415,
-        440
+        517,
+        531
       ],
       "McLaren": [
         10,
@@ -25589,7 +26715,38 @@
         355,
         365,
         398,
-        431
+        431,
+        456
+      ],
+      "Red Bull Racing": [
+        8,
+        8,
+        12,
+        16,
+        20,
+        30,
+        32,
+        57,
+        72,
+        92,
+        118,
+        121,
+        131,
+        154,
+        180,
+        183,
+        189,
+        204,
+        230,
+        263,
+        298,
+        324,
+        332,
+        355,
+        382,
+        415,
+        440,
+        456
       ],
       "Racing Bulls": [
         4,
@@ -25618,7 +26775,8 @@
         102,
         108,
         114,
-        114
+        114,
+        116
       ],
       "Alpine": [
         1,
@@ -25647,6 +26805,7 @@
         69,
         69,
         69,
+        87,
         87
       ],
       "Haas F1 Team": [
@@ -25674,6 +26833,7 @@
         27,
         30,
         30,
+        31,
         31,
         31,
         31
@@ -25705,7 +26865,8 @@
         23,
         27,
         28,
-        28
+        28,
+        29
       ],
       "Williams": [
         0,
@@ -25734,6 +26895,7 @@
         12,
         12,
         12,
+        16,
         16
       ],
       "Aston Martin": [
@@ -25763,9 +26925,11 @@
         7,
         7,
         7,
+        7,
         7
       ],
       "Cadillac": [
+        0,
         0,
         0,
         0,
@@ -25856,323 +27020,312 @@
     "lon": 51.4542
   },
   "driver_form": {
-    "BEA": {
-      "positions": [
-        null,
-        17,
-        13
-      ],
-      "trend": "up",
-      "dnfs": 1,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "ALO": {
-      "positions": [
-        null,
-        12,
-        null
-      ],
-      "trend": "flat",
-      "dnfs": 2,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "HIR": {
-      "positions": [
-        10
-      ],
-      "trend": "flat",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "RUS": {
-      "positions": [
-        6,
-        4,
-        9
-      ],
-      "trend": "down",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "LIN": {
-      "positions": [
-        null,
-        11,
-        null
-      ],
-      "trend": "flat",
-      "dnfs": 2,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "BOR": {
-      "positions": [
-        8,
-        16,
-        12
-      ],
-      "trend": "down",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "HAD": {
+    "HAM": {
       "positions": [
         9,
-        3,
-        15
-      ],
-      "trend": "down",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "COL": {
-      "positions": [
-        15,
-        13,
+        7,
         6
       ],
       "trend": "up",
       "dnfs": 0,
       "races": [
-        "MEX",
         "SÃO",
-        "LAS"
-      ]
-    },
-    "PER": {
-      "positions": [
-        16,
-        18,
-        null
-      ],
-      "trend": "down",
-      "dnfs": 1,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "LAW": {
-      "positions": [
-        7,
-        7,
-        14
-      ],
-      "trend": "down",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "ALB": {
-      "positions": [
-        11,
-        15,
-        22
-      ],
-      "trend": "down",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "ANT": {
-      "positions": [
-        3,
-        5,
-        4
-      ],
-      "trend": "flat",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "HUL": {
-      "positions": [
-        14,
-        10,
-        11
-      ],
-      "trend": "up",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "LEC": {
-      "positions": [
-        4,
-        8,
-        10
-      ],
-      "trend": "down",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "SAI": {
-      "positions": [
-        12,
-        19,
-        8
-      ],
-      "trend": "up",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "NOR": {
-      "positions": [
-        5,
-        1,
-        2
-      ],
-      "trend": "up",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
+        "LAS",
+        "QAT"
       ]
     },
     "PIA": {
       "positions": [
-        13,
         6,
+        3,
         3
       ],
       "trend": "up",
       "dnfs": 0,
       "races": [
-        "MEX",
         "SÃO",
-        "LAS"
+        "LAS",
+        "QAT"
       ]
     },
-    "BOT": {
+    "PER": {
       "positions": [
+        18,
         null,
-        22,
         18
       ],
-      "trend": "up",
+      "trend": "flat",
       "dnfs": 1,
       "races": [
-        "MEX",
         "SÃO",
-        "LAS"
+        "LAS",
+        "QAT"
       ]
     },
-    "STR": {
+    "ALB": {
       "positions": [
-        null,
-        null,
+        15,
+        22,
         17
       ],
-      "trend": "flat",
-      "dnfs": 2,
+      "trend": "down",
+      "dnfs": 0,
       "races": [
-        "MEX",
         "SÃO",
-        "LAS"
+        "LAS",
+        "QAT"
       ]
     },
     "CAM": {
       "positions": [
         20,
+        16,
         16
       ],
       "trend": "up",
       "dnfs": 0,
       "races": [
-        "MEX",
         "SÃO",
-        "LAS"
+        "LAS",
+        "QAT"
       ]
     },
-    "HAM": {
+    "BOT": {
       "positions": [
-        2,
-        9,
-        7
-      ],
-      "trend": "down",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "VER": {
-      "positions": [
-        1,
-        2,
-        1
-      ],
-      "trend": "flat",
-      "dnfs": 0,
-      "races": [
-        "MEX",
-        "SÃO",
-        "LAS"
-      ]
-    },
-    "GAS": {
-      "positions": [
-        17,
-        14,
-        5
+        22,
+        18,
+        19
       ],
       "trend": "up",
       "dnfs": 0,
       "races": [
-        "MEX",
         "SÃO",
-        "LAS"
+        "LAS",
+        "QAT"
+      ]
+    },
+    "VER": {
+      "positions": [
+        2,
+        1,
+        4
+      ],
+      "trend": "down",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "ANT": {
+      "positions": [
+        5,
+        4,
+        1
+      ],
+      "trend": "up",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "BEA": {
+      "positions": [
+        17,
+        13,
+        11
+      ],
+      "trend": "up",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "RUS": {
+      "positions": [
+        4,
+        9,
+        2
+      ],
+      "trend": "up",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "LIN": {
+      "positions": [
+        11,
+        null,
+        null
+      ],
+      "trend": "flat",
+      "dnfs": 2,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "GAS": {
+      "positions": [
+        14,
+        5,
+        14
+      ],
+      "trend": "flat",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "LAW": {
+      "positions": [
+        7,
+        14,
+        9
+      ],
+      "trend": "down",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "HUL": {
+      "positions": [
+        10,
+        11,
+        12
+      ],
+      "trend": "down",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "COL": {
+      "positions": [
+        13,
+        6,
+        13
+      ],
+      "trend": "flat",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "SAI": {
+      "positions": [
+        19,
+        8,
+        15
+      ],
+      "trend": "up",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "NOR": {
+      "positions": [
+        1,
+        2,
+        5
+      ],
+      "trend": "down",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "LEC": {
+      "positions": [
+        8,
+        10,
+        7
+      ],
+      "trend": "flat",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "STR": {
+      "positions": [
+        null,
+        17,
+        null
+      ],
+      "trend": "flat",
+      "dnfs": 2,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "ALO": {
+      "positions": [
+        12,
+        null,
+        null
+      ],
+      "trend": "flat",
+      "dnfs": 2,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "BOR": {
+      "positions": [
+        16,
+        12,
+        10
+      ],
+      "trend": "up",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
+      ]
+    },
+    "HAD": {
+      "positions": [
+        3,
+        15,
+        8
+      ],
+      "trend": "down",
+      "dnfs": 0,
+      "races": [
+        "SÃO",
+        "LAS",
+        "QAT"
       ]
     }
   }
