@@ -1,0 +1,20 @@
+{
+ "race": "Abu Dhabi Grand Prix 2026",
+ "stage": "post-fp2",
+ "frozen_at_utc": "20261204T150159Z",
+ "note": "",
+ "files": {
+  "Abu_Dhabi_Grand_Prix_2026_grid.csv": "b28f4a01cfbcc26651895dae1123b246ad388b62172dc214f8aaa58430f47c3f",
+  "Abu_Dhabi_Grand_Prix_2026_h2h.csv": "a5609d0c0029ed6e2871c6e2e08da6ade75ffe2714fd70cda1dc8b0bdd7341bf",
+  "Abu_Dhabi_Grand_Prix_2026_probabilities.csv": "14b45696f3f335923b6ad549354a8baae978738590258ed02082803a21ef8086",
+  "Abu_Dhabi_Grand_Prix_2026_quali_grid.csv": "3bb6a7af885578e23a06945bc934335ca9f7312b03ddaf5d32f0821ad5e717c6",
+  "Abu_Dhabi_Grand_Prix_2026_quali_probabilities.csv": "7792a559b61adcfb338b5f214787d07562fbd31991a3c2289f345e082e251c29",
+  "Abu_Dhabi_Grand_Prix_2026_quali_summary.txt": "d160662b82fd0634f44d34ca6c99c9ed485dbe924fa17fff67d2dc0d342b12c4",
+  "Abu_Dhabi_Grand_Prix_2026_summary.txt": "d611225609c3b600adb3ee03876ba8209cc0d1e026aba01b12359c6dcc97789a",
+  "Abu_Dhabi_Grand_Prix_2026_team_points.csv": "d5999a8f9eff197822885274e33c2f1f523551dc9571a9989b97a6cdb4d9ebec"
+ },
+ "results_db_sha256": "a041a6e9071bf8969b6797d58080dbc987135c2709207058ddc166347540dd6a",
+ "results_db_races": 28,
+ "git_commit": "0a9c19ca296722584155e47c4d1dfd2f55d8445f",
+ "market_files": {}
+}
