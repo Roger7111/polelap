@@ -310,6 +310,13 @@
    "sha256": "fc9362535abcff22a2c18c4398f308d3e397c0e17b71a1fc551d3d7f2391521a",
    "registrato_utc": "2026-11-25T18:17:03Z",
    "commit_privato": "50f2360d8aa9181730e78f3075009bf02c00c1ba"
+  },
+  {
+   "titolo": "SIA, l'ordine del passo: un programma trovato da SIA ordina il passo meglio del seme di luglio, fuori campione? Protocollo fissato il 07/12 alle 15:22, prima di qualunque run",
+   "versione": 1,
+   "sha256": "441c765ea2f28368b03ae9ab701c07e0c471696dda42f72b4a5d72dc355a71d5",
+   "registrato_utc": "2026-12-07T15:10:15Z",
+   "commit_privato": "c7af035a31de22fed0eeb12a4012d247610182d1"
   }
  ]
 }
