@@ -331,6 +331,13 @@
    "sha256": "2048212b19fcd653880ab2eb4d0c68a0524f3499f9ae67ae567e1f30bd3866eb",
    "registrato_utc": "2026-12-08T19:14:20Z",
    "commit_privato": "17d7f23c3e89d0215a8e7a9911736142143e21c8"
+  },
+  {
+   "titolo": "Lettore delle decisioni FIA, due correzioni: con i numeri in lettere e le decisioni corrette, legge giuste le penalita' di griglia anche nel 2024, mai letto? Protocollo fissato l'08/12 alle 19:52, prima di qualunque run",
+   "versione": 2,
+   "sha256": "b2a27be390a8df3aa13b55c0a7c0e3eaa50e5517daa3075c29c35e5e33e02dc2",
+   "registrato_utc": "2026-12-08T19:53:36Z",
+   "commit_privato": "9dff4d04da0b5852052f246ce62108f292fc772d"
   }
  ]
 }
