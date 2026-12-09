@@ -338,6 +338,13 @@
    "sha256": "b2a27be390a8df3aa13b55c0a7c0e3eaa50e5517daa3075c29c35e5e33e02dc2",
    "registrato_utc": "2026-12-08T19:53:36Z",
    "commit_privato": "9dff4d04da0b5852052f246ce62108f292fc772d"
+  },
+  {
+   "titolo": "Lettore delle decisioni FIA, la gara dalla data della decisione: scelta cosi', il lettore resta giusto anche nel 2023, mai letto, e non sbaglia dove prima era giusto? Protocollo fissato il 09/12 alle 01:03, prima di qualunque run",
+   "versione": 1,
+   "sha256": "a557bcc1d38dab341f5594f2d90eca1682bdea762dafcebfaf9e97c8d35e2d07",
+   "registrato_utc": "2026-12-09T09:28:56Z",
+   "commit_privato": "a5c06b7c67bf66f2825d1ea1feb486b717fbfd8c"
   }
  ]
 }
