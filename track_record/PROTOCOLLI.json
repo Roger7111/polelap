@@ -345,6 +345,13 @@
    "sha256": "a557bcc1d38dab341f5594f2d90eca1682bdea762dafcebfaf9e97c8d35e2d07",
    "registrato_utc": "2026-12-09T09:28:56Z",
    "commit_privato": "a5c06b7c67bf66f2825d1ea1feb486b717fbfd8c"
+  },
+  {
+   "titolo": "Lettore delle decisioni FIA per il 2027, tre correzioni: sistemano i casi noti del 2023-26 senza errori nuovi e senza perdere penalita' confermate? Protocollo fissato l'11/12 alle 11:56, prima di qualunque run",
+   "versione": 1,
+   "sha256": "03aaab107d8a6c9f01d92195883308ee5c6fd76c9f0c512fbac3c4876a3eb7f9",
+   "registrato_utc": "2026-12-11T10:59:51Z",
+   "commit_privato": "07c74ddb41f3f6b863affc2b4a8649b8938cebbf"
   }
  ]
 }
