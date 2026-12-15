@@ -352,6 +352,13 @@
    "sha256": "03aaab107d8a6c9f01d92195883308ee5c6fd76c9f0c512fbac3c4876a3eb7f9",
    "registrato_utc": "2026-12-11T10:59:51Z",
    "commit_privato": "07c74ddb41f3f6b863affc2b4a8649b8938cebbf"
+  },
+  {
+   "titolo": "Candidato GA, griglia incerta prima delle FP3: la gara su griglie incerte migliora anche dopo le FP1 e dopo le FP2? Protocollo fissato il 15/12 alle 18:55, prima di qualunque run",
+   "versione": 1,
+   "sha256": "ea86876a13270b7f3fb928c896485c25abbb5ab540cad9e1509dbfef33dae57e",
+   "registrato_utc": "2026-12-15T18:35:56Z",
+   "commit_privato": "8ebae8939071b4cda53912cf3a1fbbae559a7cdb"
   }
  ]
 }
