@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/ https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.2/ https://gc.zgo.at/count.v5.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://roger7.goatcounter.com; connect-src 'self' https://zakblhuidoiarhahzlsu.supabase.co https://api.open-meteo.com https://formspree.io https://roger7.goatcounter.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at/count.v5.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://roger7.goatcounter.com; connect-src 'self' https://zakblhuidoiarhahzlsu.supabase.co https://roger7.goatcounter.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <title>PoleLap · Privacy</title>
 <link rel="stylesheet" href="gl.css">
+<script src="gl-analytics.js"></script>
 <style>
   .card h2{font-size:1rem;margin:0 0 8px}
   .card p,.card li{font-size:.9rem;color:var(--txt)}
@@ -18,7 +19,7 @@
 <body>
 <div class="wrap">
   <h1>PoleLap <span class="dot">·</span> Privacy</h1>
-  <p class="sub">Informativa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Ultimo aggiornamento: 5 ottobre 2026.</p>
+  <p class="sub">Informativa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Ultimo aggiornamento: 16 dicembre 2026.</p>
 
   <div class="card">
     <h2>Chi tratta i dati</h2>
@@ -29,9 +30,9 @@
   <div class="card">
     <h2>Cosa raccogliamo, e perché</h2>
     <ul>
-      <li><b>Lista d'attesa</b> (modulo «Iscriviti gratis» nella pagina principale): nome, email e l'interesse che indichi.
-          Servono solo ad avvisarti delle novità del sito. Base giuridica: il tuo consenso, che puoi revocare quando vuoi scrivendo al contatto qui sopra.
-          Il modulo è gestito da Formspree, che inoltra i dati via email al titolare.</li>
+      <li><b>Lista d'attesa</b>: il modulo non è più sul sito. I dati di chi si era iscritto (nome, email e interesse)
+          servono solo ad avvisarlo delle novità. Base giuridica: il consenso dato allora, che puoi revocare quando vuoi
+          scrivendo al contatto qui sopra.</li>
       <li><b>Accesso con link via email</b> (pagine «Accedi», «Account» e «Pro»): il tuo indirizzo email,
           conservato dal servizio di autenticazione Supabase per farti entrare. Base giuridica: la fornitura del servizio che richiedi.</li>
       <li>Non usiamo i dati per pubblicità o profilazione, non li vendiamo e non li cediamo a nessuno.</li>
@@ -40,15 +41,15 @@
 
   <div class="card">
     <h2>Servizi esterni che il tuo browser contatta</h2>
-    <p>Come per qualunque sito, questi fornitori ricevono l'indirizzo IP del tuo dispositivo quando il browser li contatta:</p>
+    <p>Questi fornitori ricevono l'indirizzo IP del tuo dispositivo quando il browser li contatta:</p>
     <ul>
       <li><b>GitHub Pages</b> (GitHub, Inc.): ospita il sito.</li>
-      <li><b>jsDelivr</b>: distribuisce le librerie per i grafici e per l'accesso.</li>
-      <li><b>Supabase</b> (Supabase, Inc.): database delle previsioni pubblicate e autenticazione.</li>
-      <li><b>Formspree</b> (Formspree, Inc.): solo se invii il modulo della lista d'attesa.</li>
-      <li><b>Open-Meteo</b>: solo se apri la scheda Meteo, per le previsioni del tempo sul circuito.</li>
-      <li><b>GoatCounter</b> (gestito da Martin Tournoij, in Irlanda; server in Finlandia e Germania): conta le visite, vedi sotto.</li>
+      <li><b>Supabase</b> (Supabase, Inc.): database delle previsioni pubblicate e autenticazione. La pagina «Live» lo
+          contatta appena la apri, per leggere le previsioni; «Accedi», «Account» e «Pro» lo usano per l'accesso.</li>
+      <li><b>GoatCounter</b> (gestito da Martin Tournoij, in Irlanda; server in Finlandia e Germania): solo se accetti il
+          conteggio delle visite, vedi sotto.</li>
     </ul>
+    <p>Le librerie e i caratteri del sito stanno sul sito stesso: il browser non contatta altri servizi.</p>
     <p>Alcuni di questi fornitori hanno sede negli Stati Uniti. Il trasferimento avviene secondo i loro termini di servizio,
        con le garanzie previste dagli artt. 44 e seguenti del GDPR.</p>
   </div>
@@ -56,17 +57,19 @@
   <div class="card">
     <h2>Cookie e statistiche</h2>
     <p>Il sito non usa cookie. Per sapere quante persone lo visitano e da dove arrivano usiamo <b>GoatCounter</b>, una
-       statistica senza cookie e senza identificatori: conserva solo dei totali, per pagina e per ora o per giorno (pagina
-       vista, sito di provenienza, browser e sistema operativo, lingua, larghezza dello schermo, paese ricavato
-       dall'indirizzo IP). L'indirizzo IP e i dati del browser non vengono salvati: restano in memoria al massimo 8 ore,
-       solo per non contare due volte la stessa visita. Base giuridica: il legittimo interesse a sapere quanto e come
-       viene usato il sito. Nel browser il sito salva solo dati tecnici: la sessione di accesso, se entri con il link via
-       email, e la scelta di nascondere l'invito a installare l'app.</p>
+       statistica senza cookie e senza identificatori, <b>solo se accetti</b>: alla prima visita un avviso in basso te lo
+       chiede, e finché non rispondi il conteggio non parte. GoatCounter conserva solo dei totali, per pagina e per ora o
+       per giorno (pagina vista, sito di provenienza, browser e sistema operativo, lingua, larghezza dello schermo, paese
+       ricavato dall'indirizzo IP). L'indirizzo IP e i dati del browser non vengono salvati: restano in memoria al
+       massimo 8 ore, solo per non contare due volte la stessa visita. Base giuridica: il tuo consenso, che puoi
+       revocare quando vuoi con il pulsante qui sotto. Nel browser il sito salva solo dati tecnici: la tua scelta sul
+       conteggio delle visite e, se entri con il link via email, la sessione di accesso.</p>
+    <p><button type="button" id="gl-cambia">Cambia la scelta sul conteggio delle visite</button></p>
   </div>
 
   <div class="card">
     <h2>Per quanto tempo</h2>
-    <p>I dati della lista d'attesa restano finché la lista esiste o finché non chiedi di cancellarli.
+    <p>I dati della lista d'attesa restano finché non chiedi di cancellarli.
        L'email di accesso resta finché esiste il tuo account; puoi chiederne la cancellazione in qualunque momento.</p>
   </div>
 
