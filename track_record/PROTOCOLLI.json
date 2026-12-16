@@ -373,6 +373,13 @@
    "sha256": "a0f4de019efbcdd54aacfed4769135ad762e7313c62bcd5eb9671a1d9209ad74",
    "registrato_utc": "2026-12-16T11:49:18Z",
    "commit_privato": "703019a374ff9082c0878d87d33420488047f666"
+  },
+  {
+   "titolo": "C2, esordienti: il modello sbaglia in modo sistematico le prime gare di un esordiente? Protocollo fissato il 16/12 alle 12:47, prima di leggere le righe degli esordienti",
+   "versione": 1,
+   "sha256": "1eecec3e38ce2b967f2bb6497e7a6091f4c32f7fcbd2d9f3313537b764f7e2d8",
+   "registrato_utc": "2026-12-16T11:54:15Z",
+   "commit_privato": "cf9a9c227bb45fcc77621016fe1cfc72987f8e0b"
   }
  ]
 }
