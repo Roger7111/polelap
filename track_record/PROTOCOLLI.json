@@ -380,6 +380,13 @@
    "sha256": "1eecec3e38ce2b967f2bb6497e7a6091f4c32f7fcbd2d9f3313537b764f7e2d8",
    "registrato_utc": "2026-12-16T11:54:15Z",
    "commit_privato": "cf9a9c227bb45fcc77621016fe1cfc72987f8e0b"
+  },
+  {
+   "titolo": "C1b, cause dei ritiri automatiche: la classifica di Wikipedia, e di riserva i messaggi della direzione gara, classificano bene i ritiri? Protocollo fissato il 16/12 alle 13:07, prima di leggere le pagine del 2026 e i messaggi del 2023-25",
+   "versione": 1,
+   "sha256": "c5e517906d936d85534d7950474fbbb8e2888782909d87b95de14fecce66aee2",
+   "registrato_utc": "2026-12-16T12:52:31Z",
+   "commit_privato": "e1291df39756723aa97989043e7d5ac19a46eb6b"
   }
  ]
 }
