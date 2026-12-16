@@ -387,6 +387,13 @@
    "sha256": "c5e517906d936d85534d7950474fbbb8e2888782909d87b95de14fecce66aee2",
    "registrato_utc": "2026-12-16T12:52:31Z",
    "commit_privato": "e1291df39756723aa97989043e7d5ac19a46eb6b"
+  },
+  {
+   "titolo": "Repliche di AF, RV, PS, G e GA sul registro corretto, con le regole dei loro protocolli. Protocollo fissato il 16/12 alle 15:01, prima di qualunque run",
+   "versione": 1,
+   "sha256": "5451cf35f7f0df44652fd836c5c4c8539377514faf825beef6818f8de9cf35b9",
+   "registrato_utc": "2026-12-16T14:03:47Z",
+   "commit_privato": "8882daa8e897c37fde3f3d69842b0ff9a1e04217"
   }
  ]
 }
