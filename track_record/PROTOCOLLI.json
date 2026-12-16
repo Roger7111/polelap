@@ -366,6 +366,13 @@
    "sha256": "d1b3a916429dd4fe0d138e4405ee80e7b21dc4419400a955daab9490a0ead8b1",
    "registrato_utc": "2026-12-16T10:57:26Z",
    "commit_privato": "107e6868ea343442ac768ba343ee8a38057e8a11"
+  },
+  {
+   "titolo": "Candidato DM, la coda della griglia: nessuno ha piu' P(vittoria) di chi parte davanti a lui con un punteggio composto non peggiore? Protocollo fissato il 16/12 alle 12:15, prima di qualunque run",
+   "versione": 1,
+   "sha256": "a0f4de019efbcdd54aacfed4769135ad762e7313c62bcd5eb9671a1d9209ad74",
+   "registrato_utc": "2026-12-16T11:49:18Z",
+   "commit_privato": "703019a374ff9082c0878d87d33420488047f666"
   }
  ]
 }
