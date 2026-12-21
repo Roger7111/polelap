@@ -394,6 +394,13 @@
    "sha256": "5451cf35f7f0df44652fd836c5c4c8539377514faf825beef6818f8de9cf35b9",
    "registrato_utc": "2026-12-16T14:03:47Z",
    "commit_privato": "8882daa8e897c37fde3f3d69842b0ff9a1e04217"
+  },
+  {
+   "titolo": "P0 con N1: i moduli di gara scritti a mano e le tabelle per squadra del 2026 servono al modello del 2027? Protocollo fissato il 21/12 alle 15:14, prima di qualunque run",
+   "versione": 1,
+   "sha256": "a0bdc5fae0607dc9ef06abb95416bcaa17304e12cc8b9bffd8c58f6d7e1dc111",
+   "registrato_utc": "2026-12-21T19:11:30Z",
+   "commit_privato": "d53911106306f13b83370ba5bc4f224242bacf88"
   }
  ]
 }
