@@ -657,15 +657,17 @@ const D = {};        // i dati della pagina, caricati all'avvio
 
     var ts = D.tyre_strategy || {};
     if (ts.compounds && ts.total_laps && ts.base_lap) {
-      var st = gomme(ts).slice(0, 6), dalleLibere = /^fp/i.test(ts.source || '');
+      var st = gomme(ts).slice(0, 6), dalleLibere = /^fp/i.test(ts.source || ''), daGare = ts.source === 'gare', ct = ts.controllo;
       if (st.length) {
         h += pannello('a-gomme', 'Strategia gomme', '<p class="note">Le strategie più veloci con i numeri sotto: ' + ts.total_laps + ' giri, ' + nf1.format(ts.pit_loss) + ' s persi a ogni sosta (' + (ts.pit_soste ? 'mediana di ' + ts.pit_soste + ' soste su questa pista, ' + esc(ts.pit_stagioni) : 'valore uguale per tutte le piste') + '), degrado lineare. Niente traffico né safety car: dice quale strategia conviene con questi numeri, non quale useranno.</p>'
-          + '<p>' + (dalleLibere ? '<span class="st ok">Parametri dalle libere</span>' : '<span class="st ne">Parametri stimati, non dalle libere di questo weekend</span>') + '</p>'
+          + '<p>' + (daGare ? '<span class="st ok">Parametri misurati nelle gare</span>' : dalleLibere ? '<span class="st ok">Parametri dalle libere</span>' : '<span class="st ne">Parametri stimati, non dalle libere di questo weekend</span>') + '</p>'
           + '<div class="tbl"><table class="t"><thead><tr><th>Strategia</th><th class="num">Soste</th><th class="num">Giri delle soste</th><th class="num">Distacco</th></tr></thead><tbody>'
           + st.map(function (r, i) {
             return '<tr><td>' + esc(r.nome) + '</td><td class="num">' + r.soste + '</td><td class="num">' + r.giri.join(', ') + '</td><td class="num">' + (i ? '+' + nf1.format(r.t - st[0].t) + ' s' : 'la più veloce') + '</td></tr>';
           }).join('') + '</tbody></table></div>'
-          + '<p class="note">Degrado per giro: ' + ['SOFT', 'MEDIUM', 'HARD'].filter(function (m) { return ts.compounds[m]; }).map(function (m) { return { SOFT: 'morbida', MEDIUM: 'media', HARD: 'dura' }[m] + ' ' + nf2.format(ts.compounds[m].deg_per_lap) + ' s'; }).join(', ') + '.</p>');
+          + '<p class="note">Degrado per giro: ' + ['SOFT', 'MEDIUM', 'HARD'].filter(function (m) { return ts.compounds[m]; }).map(function (m) { return { SOFT: 'morbida', MEDIUM: 'media', HARD: 'dura' }[m] + ' ' + nf2.format(ts.compounds[m].deg_per_lap) + ' s'; }).join(', ') + '.'
+            + (daGare ? ' Mediana delle ultime 15 gare asciutte di ogni mescola, uguale per tutte le piste.' + (ts.nota ? ' ' + esc(ts.nota) : '') : '') + '</p>'
+            + (daGare && ct ? '<p class="note">Quanto ci prende: in ' + ct.gare + ' gare asciutte dal 2020 al 2026 il numero di soste era giusto in ' + ct.giuste + '. Dire sempre «una sosta» ne avrebbe prese ' + ct.sempre_una + '. Nelle gare con una sosta sola, il giro indicato è di solito a ' + nf0.format(ct.errore_giri) + ' giri da quello vero.</p>' : ''));
       }
     }
 
