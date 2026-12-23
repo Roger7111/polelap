@@ -7,7 +7,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
 
 (function () {
   var REPO = 'https://github.com/Roger7111/polelap';
-  var NOMI = { ANT: 'Antonelli', RUS: 'Russell', LEC: 'Leclerc', HAM: 'Hamilton', NOR: 'Norris', PIA: 'Piastri', VER: 'Verstappen', HAD: 'Hadjar', HUL: 'Hülkenberg', COL: 'Colapinto', GAS: 'Gasly', BOR: 'Bortoleto', LIN: 'Lindblad', OCO: 'Ocon', BEA: 'Bearman', SAI: 'Sainz', LAW: 'Lawson', ALB: 'Albon', ALO: 'Alonso', PER: 'Pérez', BOT: 'Bottas', STR: 'Stroll', TSU: 'Tsunoda', CAM: 'Câmara', HIR: 'Hirakawa', DOO: 'Doohan', CRA: 'Crawford', BEG: 'Beganovic' };
+  var NOMI = { ANT: 'Antonelli', RUS: 'Russell', LEC: 'Leclerc', HAM: 'Hamilton', NOR: 'Norris', PIA: 'Piastri', VER: 'Verstappen', HAD: 'Hadjar', HUL: 'Hülkenberg', COL: 'Colapinto', GAS: 'Gasly', BOR: 'Bortoleto', LIN: 'Lindblad', OCO: 'Ocon', BEA: 'Bearman', SAI: 'Sainz', LAW: 'Lawson', ALB: 'Albon', ALO: 'Alonso', PER: 'Pérez', BOT: 'Bottas', STR: 'Stroll', TSU: 'Tsunoda', CAM: 'Câmara', HIR: 'Hirakawa', DOO: 'Doohan', CRA: 'Crawford', BEG: 'Beganovic', VET: 'Vettel', RIC: 'Ricciardo', RAI: 'Räikkönen' };
   var TC = { 'Mercedes': '#00A88E', 'Ferrari': '#E8002D', 'McLaren': '#FF8000', 'Red Bull Racing': '#3671C6', 'Aston Martin': '#229971', 'Alpine': '#0093CC', 'Audi': '#9B1B30', 'Racing Bulls': '#6C8FF0', 'Williams': '#1868DB', 'Haas F1 Team': '#9AA0A6', 'Cadillac': '#C8A95B' };
   var SQ = { 'Haas F1 Team': 'Haas' };
   var GP = { 'Australian': 'Australia', 'Chinese': 'Cina', 'Japanese': 'Giappone', 'Miami': 'Miami', 'Canadian': 'Canada', 'Monaco': 'Monaco', 'Barcelona-Catalunya': 'Barcellona', 'Barcelona': 'Barcellona', 'Austrian': 'Austria', 'British': 'Gran Bretagna', 'Belgian': 'Belgio', 'Hungarian': 'Ungheria', 'Dutch': 'Olanda', 'Italian': 'Italia', 'Spanish': 'Spagna', 'Azerbaijan': 'Azerbaigian', 'Malaysian': 'Malesia', 'Singapore': 'Singapore', 'United States': 'Stati Uniti', 'Mexico City': 'Città del Messico', 'São Paulo': 'San Paolo', 'Sao Paulo': 'San Paolo', 'Las Vegas': 'Las Vegas', 'Qatar': 'Qatar', 'Abu Dhabi': 'Abu Dhabi', 'Bahrain': 'Bahrein', 'Saudi Arabian': 'Arabia Saudita', 'Emilia Romagna': 'Emilia-Romagna' };
@@ -755,28 +755,31 @@ const D = {};        // i dati della pagina, caricati all'avvio
     h += '<section><h3>Quando si aggiorna</h3><p>Prima del weekend, dopo le libere e dopo la qualifica. Ogni versione viene congelata e pubblicata su GitHub prima della sessione che prevede, con la griglia ufficiale della FIA quando è già uscita. Le penalità annunciate dopo il congelamento non ci sono.</p></section>';
     h += '<section><h3>Cosa non sa fare</h3><ul><li>Non conosce la bravura di ogni pilota sul bagnato: la prova sulle stagioni passate non l\'ha trovata.</li><li>Chi parte molto indietro a volte prende più probabilità di quante ne meriti: è uno dei problemi in prova per il 2027.</li><li>Gli aggiornamenti tecnici delle squadre entrano solo quando si vedono nei tempi.</li></ul></section>';
     h += '<section><h3>Le regole che ci diamo</h3><ul><li>Ogni prova sul modello si scrive prima di vedere i numeri, nel registro dei protocolli, e dopo non si cambia.</li><li>Durante la stagione il modello non cambia: le idee nuove si provano a dicembre, per l\'anno dopo.</li><li>Il track record non si riscrive: gli errori si correggono con note pubbliche datate.</li></ul></section>';
-    h += '<section><h3>Chi siamo</h3><p>PoleLap è un progetto amatoriale e non commerciale: niente abbonamenti, niente pubblicità, niente link a operatori di gioco. I dati vengono da OpenF1, Jolpica e FastF1; le previsioni congelate e le note sono pubbliche.</p></section>';
+    h += '<section><h3>Chi siamo</h3><p>PoleLap è un progetto amatoriale e non commerciale: niente abbonamenti, niente pubblicità, niente link a operatori di gioco. I dati vengono da OpenF1, Jolpica, FastF1 e TracingInsights; le previsioni congelate e le note sono pubbliche.</p></section>';
     h += '</div>';
     $('s-metodo').innerHTML = h;
   }
 
   /* ── Avvio e navigazione ────────────────────────────────────────────────── */
-  var VISTE = ['weekend', 'campionato', 'trackrecord', 'analisi', 'metodo'];
+  var VISTE = ['weekend', 'campionato', 'trackrecord', 'telemetria', 'analisi', 'metodo'];   // telemetria: telemetria.js, con #telemetria/schermata/gara
   var PANNELLI = { weekend: renderWeekend, campionato: renderCampionato, trackrecord: renderTrack, analisi: renderAnalisi, metodo: renderMetodo };
   function mostra(scorri) {
-    var v = location.hash.slice(1);
+    var v = location.hash.slice(1).split('/')[0];
     if (VISTE.indexOf(v) < 0) v = 'weekend';
     document.querySelectorAll('.view').forEach(function (s) { s.hidden = s.dataset.view !== v; });
     document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (v === 'campionato') disegnaCampionato();
+    if (v === 'telemetria' && window.TELEMETRIA) window.TELEMETRIA.apri();
     if (scorri) window.scrollTo(0, 0);
   }
   function j(url) {
     return fetch(url + '?_=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(url + ': ' + r.status); return r.json(); });
   }
   function niente() { return null; }
+  window.PL = { $: $, esc: esc, nm: nm, sq: sq, gp: gp, sw: sw, nf0: nf0, nf1: nf1, nf2: nf2, dataBreve: dataBreve };   // per telemetria.js
   window.addEventListener('hashchange', function () { mostra(true); });
   var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(disegnaCampionato, 150); });
+  window.addEventListener('load', function () { mostra(false); });   // telemetria.js arriva dopo questo file
   mostra(false);
   Promise.all([j('data/previsione.json'), j('data/calibration.json').catch(niente), j('data/pace_skill.json').catch(niente), j('data/pace_hist.json').catch(niente)])
     .then(function (x) {
