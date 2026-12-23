@@ -422,6 +422,20 @@
    "sha256": "2efdf874178449b202a39055101492756bdc1d47cd7de5720aabc3ac7d47fb7a",
    "registrato_utc": "2026-12-23T18:06:12Z",
    "commit_privato": "c579164da8b2dbc5a34d209f5d7e88c89932963f"
+  },
+  {
+   "titolo": "Regola dell'owner del 23/12: ogni stima nuova ha una riverifica, scritta nel protocollo prima del run",
+   "versione": 1,
+   "sha256": "feb521f1e00ec6b6c676859a0b203f262f087756f5c88792220eecfbf75e0b88",
+   "registrato_utc": "2026-12-23T18:54:09Z",
+   "commit_privato": "b9f5da3cf42e5c55e2b16dc78028a02402d2b2d9"
+  },
+  {
+   "titolo": "Studio 1, gomme: il degrado misurato nelle gare prima batte i parametri di oggi del simulatore? Protocollo fissato il 23/12 alle 19:23, prima di qualunque conto",
+   "versione": 1,
+   "sha256": "64d10b0fdd57c5d0ed242923f1dd93cb6975b8dd0a7df208b6998bf5618a9b06",
+   "registrato_utc": "2026-12-23T18:54:09Z",
+   "commit_privato": "b9f5da3cf42e5c55e2b16dc78028a02402d2b2d9"
   }
  ]
 }
