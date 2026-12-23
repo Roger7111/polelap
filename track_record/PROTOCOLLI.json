@@ -408,6 +408,13 @@
    "sha256": "c8d80e82f0f5ea1c6cf8c3ad9f5bc9b3d1ec40ed2e1252c8008ed4d251dd2c8a",
    "registrato_utc": "2026-12-23T17:30:01Z",
    "commit_privato": "fac83d78802520f8438b420ebf6a5a97d225a0f9"
+  },
+  {
+   "titolo": "Studio 2, pit stop: quanto costa fermarsi, circuito per circuito? Protocollo fissato il 23/12 alle 18:53, prima di qualunque conto",
+   "versione": 1,
+   "sha256": "94c23126bb1d31f411e169772dbc8c1697c4f1f7f03db50f2072bbad10d31da0",
+   "registrato_utc": "2026-12-23T17:56:07Z",
+   "commit_privato": "57433339ac4bf86efd1d83a81ecfaa3d06883062"
   }
  ]
 }
