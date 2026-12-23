@@ -457,6 +457,13 @@
    "sha256": "5ba0a3228c0ce418c9c8a8198e4fd27d4dc7c7fcbe3adc1b252c55a8c7c17722",
    "registrato_utc": "2026-12-23T22:24:14Z",
    "commit_privato": "a531f9a410606711c7c3d19d90536de863fa27ae"
+  },
+  {
+   "titolo": "Emendamento agli studi 3 e 4: in Austria una parte dei giri comincia nel posto sbagliato. Deciso dall'owner il 23/12 alle 23:46, prima di rifare i conti",
+   "versione": 1,
+   "sha256": "e4e66ffeb099a5081192e8e25ea66b53962d77efcbf132880030d7a8fa87430b",
+   "registrato_utc": "2026-12-23T22:54:33Z",
+   "commit_privato": "6de6984560456bc71c9068951b867efd44cdda29"
   }
  ]
 }
