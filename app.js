@@ -659,7 +659,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
     if (ts.compounds && ts.total_laps && ts.base_lap) {
       var st = gomme(ts).slice(0, 6), dalleLibere = /^fp/i.test(ts.source || '');
       if (st.length) {
-        h += pannello('a-gomme', 'Strategia gomme', '<p class="note">Le strategie più veloci con i numeri sotto: ' + ts.total_laps + ' giri, ' + nf0.format(ts.pit_loss) + ' s persi a ogni sosta, degrado lineare. Niente traffico né safety car: dice quale strategia conviene con questi numeri, non quale useranno.</p>'
+        h += pannello('a-gomme', 'Strategia gomme', '<p class="note">Le strategie più veloci con i numeri sotto: ' + ts.total_laps + ' giri, ' + nf1.format(ts.pit_loss) + ' s persi a ogni sosta (' + (ts.pit_soste ? 'mediana di ' + ts.pit_soste + ' soste su questa pista, ' + esc(ts.pit_stagioni) : 'valore uguale per tutte le piste') + '), degrado lineare. Niente traffico né safety car: dice quale strategia conviene con questi numeri, non quale useranno.</p>'
           + '<p>' + (dalleLibere ? '<span class="st ok">Parametri dalle libere</span>' : '<span class="st ne">Parametri stimati, non dalle libere di questo weekend</span>') + '</p>'
           + '<div class="tbl"><table class="t"><thead><tr><th>Strategia</th><th class="num">Soste</th><th class="num">Giri delle soste</th><th class="num">Distacco</th></tr></thead><tbody>'
           + st.map(function (r, i) {
