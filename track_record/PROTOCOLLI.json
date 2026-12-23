@@ -443,6 +443,13 @@
    "sha256": "188bc6943b0fef95884a47caa1d46464a2d4cef7946401f3f578b0907ce6e306",
    "registrato_utc": "2026-12-23T22:20:42Z",
    "commit_privato": "bacdeaac0185eb0b3d46506638a81e33fcfb3eba"
+  },
+  {
+   "titolo": "Studio 4, macchine: dove guadagna e dove perde ogni macchina in qualifica, e il suo DNA si ripete da pista a pista? Protocollo fissato il 23/12 alle 21:16, prima di qualunque conto",
+   "versione": 1,
+   "sha256": "058126094d6cf5fff44f82de2e8f850787122a7a16dec3f2d6ef56dac0b85065",
+   "registrato_utc": "2026-12-23T22:22:29Z",
+   "commit_privato": "119ffa1678ce953682a1c68d2f7b3cc619e9bf8e"
   }
  ]
 }
