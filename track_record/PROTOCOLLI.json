@@ -415,6 +415,13 @@
    "sha256": "94c23126bb1d31f411e169772dbc8c1697c4f1f7f03db50f2072bbad10d31da0",
    "registrato_utc": "2026-12-23T17:56:07Z",
    "commit_privato": "57433339ac4bf86efd1d83a81ecfaa3d06883062"
+  },
+  {
+   "titolo": "Studio 2, conferma: su piu' stagioni la stima del pit per circuito batte i 22,0 s? Protocollo fissato il 23/12 alle 19:01, prima di qualunque conto",
+   "versione": 1,
+   "sha256": "2efdf874178449b202a39055101492756bdc1d47cd7de5720aabc3ac7d47fb7a",
+   "registrato_utc": "2026-12-23T18:06:12Z",
+   "commit_privato": "c579164da8b2dbc5a34d209f5d7e88c89932963f"
   }
  ]
 }
