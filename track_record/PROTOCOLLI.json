@@ -450,6 +450,13 @@
    "sha256": "058126094d6cf5fff44f82de2e8f850787122a7a16dec3f2d6ef56dac0b85065",
    "registrato_utc": "2026-12-23T22:22:29Z",
    "commit_privato": "119ffa1678ce953682a1c68d2f7b3cc619e9bf8e"
+  },
+  {
+   "titolo": "Studio 5, gara: chi parte meglio, chi si ferma piu' in fretta, chi consuma meno le gomme, chi risparmia di piu', e quanto costa stare dietro? Protocollo fissato il 23/12 alle 22:06, prima di qualunque conto sul 2026",
+   "versione": 1,
+   "sha256": "5ba0a3228c0ce418c9c8a8198e4fd27d4dc7c7fcbe3adc1b252c55a8c7c17722",
+   "registrato_utc": "2026-12-23T22:24:14Z",
+   "commit_privato": "a531f9a410606711c7c3d19d90536de863fa27ae"
   }
  ]
 }
