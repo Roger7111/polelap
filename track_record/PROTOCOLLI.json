@@ -401,6 +401,13 @@
    "sha256": "a0bdc5fae0607dc9ef06abb95416bcaa17304e12cc8b9bffd8c58f6d7e1dc111",
    "registrato_utc": "2026-12-21T19:11:30Z",
    "commit_privato": "d53911106306f13b83370ba5bc4f224242bacf88"
+  },
+  {
+   "titolo": "P2, safety car misurata: la probabilita' di neutralizzazione per circuito, misurata dai giri, va meglio della tabella a mano? Protocollo fissato il 22/12 alle 11:23, prima di qualunque run",
+   "versione": 1,
+   "sha256": "c8d80e82f0f5ea1c6cf8c3ad9f5bc9b3d1ec40ed2e1252c8008ed4d251dd2c8a",
+   "registrato_utc": "2026-12-23T17:30:01Z",
+   "commit_privato": "fac83d78802520f8438b420ebf6a5a97d225a0f9"
   }
  ]
 }
