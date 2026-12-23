@@ -436,6 +436,13 @@
    "sha256": "64d10b0fdd57c5d0ed242923f1dd93cb6975b8dd0a7df208b6998bf5618a9b06",
    "registrato_utc": "2026-12-23T18:54:09Z",
    "commit_privato": "b9f5da3cf42e5c55e2b16dc78028a02402d2b2d9"
+  },
+  {
+   "titolo": "Studio 3, batteria: dove e come ogni squadra usa l'energia elettrica nel 2026, e il software ha una firma? Protocollo fissato il 23/12 alle 22:04, prima di qualunque conto sulle qualifiche",
+   "versione": 1,
+   "sha256": "188bc6943b0fef95884a47caa1d46464a2d4cef7946401f3f578b0907ce6e306",
+   "registrato_utc": "2026-12-23T22:20:42Z",
+   "commit_privato": "bacdeaac0185eb0b3d46506638a81e33fcfb3eba"
   }
  ]
 }
