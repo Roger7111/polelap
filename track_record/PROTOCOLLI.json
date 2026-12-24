@@ -569,6 +569,27 @@
    "sha256": "6306437dd4bef2f4f362fc3451e5e6eda34af34e490f3193fe3efd7b8f1f7cba",
    "registrato_utc": "2026-12-24T22:18:14Z",
    "commit_privato": "3cc361fad7b8ad371ce77c12ccfa45c9e7c83878"
+  },
+  {
+   "titolo": "Studio 19, le prove libere: quanto dicono della qualifica, e chi il venerdi' si nasconde? Protocollo fissato il 24/12 alle 21:28, prima di qualunque conto sul 2019-26",
+   "versione": 1,
+   "sha256": "c77eb2414f9c690c8929464a32c7c4cd7fa390f9469c6a0fff85066ac3f03f0e",
+   "registrato_utc": "2026-12-24T22:22:06Z",
+   "commit_privato": "4758bfdacf6d4c5a950f0175abe6e376b509a68d"
+  },
+  {
+   "titolo": "Studio 20, la ripartenza: quando rientra la safety car si passa di piu', e quanto contano le gomme? Protocollo fissato il 24/12 alle 21:28, prima di qualunque conto sul 2019-26",
+   "versione": 1,
+   "sha256": "4acfaaa448bee93a1d093b9f39a69b43ff0a84f735ee03aef5a0e4058ca49c23",
+   "registrato_utc": "2026-12-24T22:22:06Z",
+   "commit_privato": "4758bfdacf6d4c5a950f0175abe6e376b509a68d"
+  },
+  {
+   "titolo": "Studio 21, la griglia: con la pioggia si rimescola tutto? Nel 2026 il posto in griglia conta meno? Protocollo fissato il 24/12 alle 21:28, prima di qualunque conto su queste domande",
+   "versione": 1,
+   "sha256": "ceeaeca82c8490f138e1d12b84198fd3de08bf64186ad05219b5b5cbd8ff5e3c",
+   "registrato_utc": "2026-12-24T22:22:06Z",
+   "commit_privato": "4758bfdacf6d4c5a950f0175abe6e376b509a68d"
   }
  ]
 }
