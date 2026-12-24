@@ -253,16 +253,17 @@
 
   /* ── Gara giro per giro ─────────────────────────────────────────────────── */
   function gara(el) {
-    var g = D.g, ps = g.piloti;
+    var g = D.g, ps = g.piloti, vince = ps.some(function (x) { return x.vi; });
+    if (!vince && st.vista === 'vin') st.vista = 'gap';
     if (!st.evid) st.evid = ps.slice(0, 3).map(function (x) { return x.p; });
     var fatti = {}, subiti = {}; g.sorpassi.forEach(function (s) { fatti[s[1]] = (fatti[s[1]] || 0) + 1; subiti[s[2]] = (subiti[s[2]] || 0) + 1; });
-    var h = '<section class="block"><div class="block-head"><div><h2>La gara in un grafico</h2><p class="lead">Scegli fino a tre piloti. Le fasce sono safety car, virtual safety car e bandiera rossa.</p></div><div class="seg" role="group" aria-label="Cosa mostrare" id="t-vista"><button type="button" data-k="gap">Distacco</button><button type="button" data-k="pos">Posizione</button></div></div>'
-      + '<div class="chips" id="t-evid" role="group" aria-label="Piloti da evidenziare">' + ps.map(function (x) { return '<button type="button" class="chip" data-k="' + x.p + '">' + esc(nm(x.p)) + '</button>'; }).join('') + '</div><div class="chart" id="t-gara"></div></section>'
+    var h = '<section class="block"><div class="block-head"><div><h2>La gara in un grafico</h2><p class="lead">Scegli fino a tre piloti. Le fasce sono safety car, virtual safety car e bandiera rossa.</p></div><div class="seg" role="group" aria-label="Cosa mostrare" id="t-vista"><button type="button" data-k="gap">Distacco</button><button type="button" data-k="pos">Posizione</button>' + (vince ? '<button type="button" data-k="vin">Chi sta vincendo</button>' : '') + '</div></div>'
+      + '<div class="chips" id="t-evid" role="group" aria-label="Piloti da evidenziare">' + ps.map(function (x) { return '<button type="button" class="chip" data-k="' + x.p + '">' + esc(nm(x.p)) + '</button>'; }).join('') + '</div><div class="chart" id="t-gara"></div>' + (vince ? '<p class="note" id="t-vin">' + deciso(ps[0]) + '</p>' : '') + '</section>'
       + '<section class="block"><h2>Gomme e soste</h2>' + (g.fin ? '<p class="lead">La barra blu è la finestra della prima sosta, calcolata con le sole stagioni prima: giri ' + n0(Math.ceil(g.fin[0])) + '-' + n0(Math.floor(g.fin[1])) + '. Ci cadono ' + g.fin[2].filter(function (z) { return z >= g.fin[0] && z <= g.fin[1]; }).length + ' prime soste su ' + g.fin[2].length + '.</p>' : '') + '<div class="key">' + Object.keys(GOMME).filter(function (k) { return ps.some(function (x) { return x.g.indexOf(k) >= 0; }); }).map(function (k) { return '<span><i style="background:' + GOMME[k][1] + '"></i>' + GOMME[k][0] + '</span>'; }).join('') + '</div><div class="chart" id="t-gomme"></div></section>'
       + (ps.some(function (x) { return x.al; }) ? '<section class="block"><div class="block-head"><div><h2>Quanto risparmiano</h2><p class="lead">Ogni casella è un giro: più il colore è forte, più il pilota o il software risparmiano.</p></div><div class="seg" role="group" aria-label="Cosa mostrare" id="t-ris"><button type="button" data-k="al">Piede alzato</button><button type="button" data-k="pe">Velocità persa</button></div></div><p id="t-risn"></p><div class="chart" id="t-risp"></div><p class="note">Letti da gas, freno e velocità, senza stime sulla batteria. Mancano i giri ai box, quelli con la safety car e quelli senza segnale. Una macchina vicina davanti cambia tutti e due i numeri.</p></section>' : '<section class="block"><h2>Quanto risparmiano</h2><p class="note">In questa gara il segnale della telemetria è troppo rotto per leggerlo.</p></section>')
       + '<section class="block"><h2>I sorpassi</h2><p class="lead">' + n0(g.sorpassi.length) + ' sorpassi in pista, ' + n0(g.sorpassi.filter(function (z) { return z[0] === 1; }).length) + ' al primo giro. Le posizioni guadagnate ai box non contano.</p><div class="due"><div class="chart mappa" id="t-mappa"></div><div class="col" id="t-sorp"></div></div></section>';
     el.innerHTML = h;
-    var segna = function () { ['gap', 'pos'].forEach(function (k) { $('t-vista').querySelector('[data-k="' + k + '"]').setAttribute('aria-pressed', String(k === st.vista)); }); $('t-evid').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(st.evid.indexOf(b.dataset.k) >= 0)); }); lineeGara($('t-gara')); };
+    var segna = function () { $('t-vista').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === st.vista)); }); if ($('t-vin')) $('t-vin').hidden = st.vista !== 'vin'; $('t-evid').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(st.evid.indexOf(b.dataset.k) >= 0)); }); lineeGara($('t-gara')); };
     $('t-vista').addEventListener('click', function (ev) { if (ev.target.dataset.k) { st.vista = ev.target.dataset.k; segna(); } });
     $('t-evid').addEventListener('click', function (ev) { var k = ev.target.dataset.k; if (!k) return; var i = st.evid.indexOf(k); if (i >= 0) st.evid.splice(i, 1); else { st.evid.push(k); if (st.evid.length > 3) st.evid.shift(); } segna(); });
     segna(); gommeGara($('t-gomme'));
@@ -284,15 +285,19 @@
   function bande(x, y0, y1) {
     return D.g.neutre.map(function (b) { var a = x(b[0] - 0.5), w = x(b[1] + 0.5) - a; return '<rect class="nb ' + b[2] + '" x="' + a + '" y="' + y0 + '" width="' + w + '" height="' + (y1 - y0) + '"><title>' + NEUTRE[b[2]] + ', giri ' + b[0] + '-' + b[1] + '</title></rect>' + (w > 18 ? '<text class="nt" x="' + (a + w / 2) + '" y="' + (y0 - 5) + '" text-anchor="middle">' + (b[2] === 'ROSSA' ? 'rossa' : b[2]) + '</text>' : ''); }).join('');
   }
+  function deciso(p) {                                     // studio 14: da che giro chi ha vinto resta sopra il 50%
+    var i = p.vi.length; while (i > 0 && p.vi[i - 1] != null && p.vi[i - 1] > 50) i--;
+    return (i < p.vi.length ? 'Dal giro ' + (i + 1) + ' ' + esc(nm(p.p)) + ' resta sopra il 50%: è lì che la gara ha preso la sua strada. ' : '') + 'La probabilità viene da posizione, distacco, soste già fatte, giri che mancano e safety car, con quanto contavano nelle stagioni prima. Non conosce gomme, passo, penalità e guasti.';
+  }
   function lineeGara(el) {
-    var g = D.g, W = Math.max(300, el.clientWidth), H = W < 520 ? 320 : 400, m = { l: 48, r: 58, t: 22, b: 24 }, pos = st.vista === 'pos', R = g.giri;
-    var tetto = pos ? 22 : Math.min(100, Math.max(20, Math.ceil(Math.max.apply(null, g.piloti.map(function (x) { return x.gap[R - 1] == null ? 0 : x.gap[R - 1] / 10; })) / 20) * 20));
-    var x = function (n) { return m.l + (n - 1) / (R - 1) * (W - m.l - m.r); }, y = function (v) { return m.t + (v - (pos ? 1 : 0)) / (tetto - (pos ? 1 : 0)) * (H - m.t - m.b); };
-    var tac = pos ? [1, 5, 10, 15, 20] : [0, 1, 2, 3, 4, 5].map(function (k) { return k * (tetto > 60 ? 20 : 10); }).filter(function (v) { return v <= tetto; });
-    var s = bande(x, m.t, H - m.b) + '<g class="grid">' + tac.map(function (t) { return '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '"/>'; }).join('') + '</g><g class="ax">' + tac.map(function (t) { return '<text x="' + (m.l - 7) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + (pos ? 'P' + t : t ? '+' + t + ' s' : '0') + '</text>'; }).join('');
+    var g = D.g, W = Math.max(300, el.clientWidth), H = W < 520 ? 320 : 400, m = { l: 48, r: 58, t: 22, b: 24 }, pos = st.vista === 'pos', vin = st.vista === 'vin', R = g.giri;
+    var tetto = vin ? 100 : pos ? 22 : Math.min(100, Math.max(20, Math.ceil(Math.max.apply(null, g.piloti.map(function (x) { return x.gap[R - 1] == null ? 0 : x.gap[R - 1] / 10; })) / 20) * 20));
+    var x = function (n) { return m.l + (n - 1) / (R - 1) * (W - m.l - m.r); }, y = function (v) { return m.t + (vin ? 100 - v : v - (pos ? 1 : 0)) / (tetto - (pos ? 1 : 0)) * (H - m.t - m.b); };
+    var tac = vin ? [0, 25, 50, 75, 100] : pos ? [1, 5, 10, 15, 20] : [0, 1, 2, 3, 4, 5].map(function (k) { return k * (tetto > 60 ? 20 : 10); }).filter(function (v) { return v <= tetto; });
+    var s = bande(x, m.t, H - m.b) + '<g class="grid">' + tac.map(function (t) { return '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '"/>'; }).join('') + '</g><g class="ax">' + tac.map(function (t) { return '<text x="' + (m.l - 7) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + (vin ? t + '%' : pos ? 'P' + t : t ? '+' + t + ' s' : '0') + '</text>'; }).join('');
     for (var n = 10; n <= R; n += 10) s += '<text x="' + x(n) + '" y="' + (H - 5) + '" text-anchor="middle">' + n + '</text>';
     s += '<text x="' + x(1) + '" y="' + (H - 5) + '">giro 1</text></g>';
-    var val = function (p, i) { var v = pos ? p.pos[i] : p.gap[i] == null ? null : p.gap[i] / 10; return v == null || v > tetto ? null : v; };
+    var val = function (p, i) { var v = vin ? p.vi && p.vi[i] : pos ? p.pos[i] : p.gap[i] == null ? null : p.gap[i] / 10; return v == null || v > tetto ? null : v; };
     var path = function (p) { var d = '', su = false; for (var i = 0; i < R; i++) { var v = val(p, i); if (v == null) { su = false; continue; } d += (su ? 'L' : 'M') + x(i + 1).toFixed(1) + ' ' + y(v).toFixed(1); su = true; } return d; };
     g.piloti.forEach(function (p) { if (st.evid.indexOf(p.p) < 0) s += '<path class="ln" d="' + path(p) + '"/>'; });
     var messi = [];
@@ -303,13 +308,13 @@
       for (var i = R - 1; i >= 0 && val(p, i) == null; i--);
       if (i >= 0) { var yy = y(val(p, i)); while (messi.some(function (z) { return Math.abs(z - yy) < 14; })) yy += 14; messi.push(yy); s += '<text class="lab" x="' + (x(i + 1) + 8) + '" y="' + (yy + 4) + '">' + k + '</text><rect class="q' + (j + 1) + '" x="' + (x(i + 1) + 40) + '" y="' + (yy - 1) + '" width="10" height="3"/>'; }
     });
-    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" height="' + H + '" role="img" aria-label="' + (pos ? 'Posizione' : 'Distacco dal primo') + ' giro per giro">' + s + '<line class="xh" y1="' + m.t + '" y2="' + (H - m.b) + '" visibility="hidden"/></svg><div class="tip" hidden></div>';
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" height="' + H + '" role="img" aria-label="' + (vin ? 'Probabilità di vittoria' : pos ? 'Posizione' : 'Distacco dal primo') + ' giro per giro">' + s + '<line class="xh" y1="' + m.t + '" y2="' + (H - m.b) + '" visibility="hidden"/></svg><div class="tip" hidden></div>';
     var xh = el.querySelector('.xh'), tip = el.querySelector('.tip');
     el.onpointermove = el.onpointerdown = function (ev) {
       var b = el.getBoundingClientRect(), n = Math.max(1, Math.min(R, Math.round(((ev.clientX - b.left) - m.l) / (W - m.l - m.r) * (R - 1)) + 1));
       xh.setAttribute('x1', x(n)); xh.setAttribute('x2', x(n)); xh.setAttribute('visibility', 'visible'); tip.hidden = false;
       var nb = g.neutre.filter(function (z) { return n >= z[0] && n <= z[1]; })[0], primo = g.piloti.filter(function (z) { return z.pos[n - 1] === 1; })[0];
-      tip.innerHTML = '<b>Giro ' + n + '</b>' + (nb ? ' · ' + NEUTRE[nb[2]] : '') + (primo ? '<br>in testa ' + esc(nm(primo.p)) : '') + st.evid.map(function (k, j) { var p = g.piloti.filter(function (z) { return z.p === k; })[0]; return p && p.pos[n - 1] ? '<br><i class="lk l' + (j + 1) + '"></i><b>P' + p.pos[n - 1] + (p.gap[n - 1] ? ' +' + n1(p.gap[n - 1] / 10) + ' s' : '') + '</b> ' + esc(nm(k)) + (GOMME[p.g[n - 1]] ? ', ' + GOMME[p.g[n - 1]][0].toLowerCase() : '') + (p.soste.indexOf(n) >= 0 ? ', ai box' : '') : ''; }).join('');
+      tip.innerHTML = '<b>Giro ' + n + '</b>' + (nb ? ' · ' + NEUTRE[nb[2]] : '') + (primo ? '<br>in testa ' + esc(nm(primo.p)) : '') + st.evid.map(function (k, j) { var p = g.piloti.filter(function (z) { return z.p === k; })[0]; return p && p.pos[n - 1] ? '<br><i class="lk l' + (j + 1) + '"></i><b>' + (vin ? n0(p.vi && p.vi[n - 1] || 0) + '% · ' : '') + 'P' + p.pos[n - 1] + (p.gap[n - 1] ? ' +' + n1(p.gap[n - 1] / 10) + ' s' : '') + '</b> ' + esc(nm(k)) + (GOMME[p.g[n - 1]] ? ', ' + GOMME[p.g[n - 1]][0].toLowerCase() : '') + (p.soste.indexOf(n) >= 0 ? ', ai box' : '') : ''; }).join('');
       tip.style.left = Math.max(90, Math.min(el.clientWidth - 90, x(n))) + 'px';
     };
     el.onpointerleave = function () { tip.hidden = true; xh.setAttribute('visibility', 'hidden'); };
@@ -363,11 +368,12 @@
     'Qatar Grand Prix': ' In Qatar nel 2023, nel 2025 e nel 2026 ogni gomma aveva un limite di giri: il numero di soste dipende da quella regola.'
   };
   function circuito(el) {
-    var c = D.c, f = D.fia, q = D.q, dir = c.storia.filter(function (z) { return z[2] === 1; }).length, media = IND.classi;
-    var h = '<div class="tiles">' + tile('Giro', n2(D.giro_m / 1000) + ' <small>km</small>', n0(D.g.giri) + ' giri nel 2026, ' + n0(100 * q.pieno) + '% a gas pieno' + (q.bagnata ? ' in una qualifica bagnata.' : '.'))
+    var c = D.c, f = D.fia, q = D.q, ev = (IND.eventi || {})[IND.gare[D.r - 1].gp] || {}, dir = c.storia.filter(function (z) { return z[2] === 1; }).length, media = IND.classi;
+    var h = '<div class="tiles sei">' + tile('Giro', n2(D.giro_m / 1000) + ' <small>km</small>', n0(D.g.giri) + ' giri nel 2026, ' + n0(100 * q.pieno) + '% a gas pieno' + (q.bagnata ? ' in una qualifica bagnata.' : '.'))
       + tile('Safety car', n0(100 * c.sc[0]) + '<small>%</small>', 'Probabilità di safety car o virtual safety car. ' + (c.sc[2] > 1 ? 'È uscita in ' + c.sc[1] + ' gare su ' + c.sc[2] + ' dal 2018.' : 'Pista nuova: una gara sola, il numero viene quasi tutto dalla media delle altre.'))
       + tile('Una sosta costa', c.pit ? n1(c.pit[0]) + ' <small>s</small>' : 'n.d.', c.pit ? 'Misurato su ' + n0(c.pit[1]) + ' soste.' : 'Non misurato.')
       + tile('Energia elettrica', f.gara_mj == null ? 'n.d.' : n1(f.gara_mj) + ' <small>MJ a giro in gara</small>', f.qualifica_mj == null ? 'Documento FIA non trovato.' : 'In qualifica ' + n1(f.qualifica_mj) + '. Limiti FIA 2026.')
+      + (ev.mescole ? tile('Gomme portate', ev.mescole.join(' <small>·</small> '), 'Dura, media e morbida nel 2026. Pressione minima ' + n1(ev.psi[0]) + ' psi davanti e ' + n1(ev.psi[1]) + ' dietro.') : '')
       + tile('Sorpassi nel 2026', n0(D.g.sorpassi.length), 'Media della stagione: ' + n0(IND.sorpassi) + '.') + '</div>';
     h += '<section class="block"><h2>Com\'è fatta la pista</h2><div class="due"><div class="chart mappa" id="t-mappa"></div><div class="col"><div class="key"><span><i style="background:var(--good)"></i>zone di Straight Mode, con le ali abbassate</span></div><p class="tit">Dove si passa il tempo del giro</p><div class="bl">'
       + q.classi.map(function (v, i) { return '<div class="row"><span class="lab">' + CLASSI[i] + '</span><span class="trk"><span class="f r" style="left:0;width:' + v / 0.6 * 100 + '%"></span><span class="mid" style="left:' + media[i] / 0.6 * 100 + '%"></span></span><span class="val">' + n0(100 * v) + '%</span></div>'; }).join('')
@@ -376,6 +382,11 @@
     if (ieri) h += '<section class="block"><h2>2026 contro 2025</h2><p class="lead">La pole di quest\'anno (' + esc(nm(oggi.p)) + ', ' + tempo(oggi.t) + ') contro quella del 2025 (' + esc(nm(ieri.p)) + ', ' + tempo(ieri.t) + ') sulla stessa pista: ' + n1(Math.abs(oggi.t - ieri.t)) + ' secondi più ' + (oggi.t > ieri.t ? 'lenta' : 'veloce') + '.</p>'
       + '<div class="due"><div class="col"><p class="tit">Dove perde e dove guadagna la macchina 2026, secondi</p>' + perClasse(ieri.classi) + '<p class="note">Frenate, curve e rettilinei sono quelli del giro 2026.' + (oggi.rotti || ieri.rotti ? ' Dove la linea è tratteggiata il segnale manca.' : '') + (oggi.usato ? ' Qui il giro 2026 è un altro dello stesso pilota (' + tempo(oggi.usato) + '): di quello della pole la telemetria è rotta.' : '') + '</p></div>'
       + '<div class="col"><div class="key"><span><i></i>2026</span><span><i class="b"></i>2025</span></div><p class="tit">Velocità, km/h</p><div class="chart" id="t-v"></div><p class="tit">Ritardo della macchina 2026, secondi</p><div class="chart" id="t-d"></div></div></div></section>';
+    if (ev.canc && ev.canc.length) {
+      var tc = ev.canc.reduce(function (s, z) { return s + z[1]; }, 0), cinque = ev.canc.slice(0, 5);
+      h += '<section class="block"><h2>Dove si esce di pista</h2><p class="lead">Nel weekend del 2026 la FIA ha cancellato ' + (tc === 1 ? 'un giro' : n0(tc) + ' giri') + ' per i limiti della pista' + (ev.canc.length > 1 ? ', in ' + ev.canc.length + ' curve.' : ', tutti alla curva ' + ev.canc[0][0] + '.') + '</p><div class="bl">'
+        + cinque.map(function (z) { return '<div class="row"><span class="lab">Curva ' + z[0] + '</span><span class="trk"><span class="f r" style="left:0;width:' + z[1] / cinque[0][1] * 100 + '%"></span></span><span class="val">' + n0(z[1]) + '</span></div>'; }).join('') + '</div><p class="note">Prove, qualifica e gara insieme, dai documenti dei commissari.</p></section>';
+    }
     if (c.fin) h += '<section class="block"><h2>Quando ci si ferma</h2><p class="lead">Dalle gare asciutte del 2022-26: la prima sosta arriva fra il giro ' + c.fin[0] + ' e il giro ' + c.fin[2] + ' otto volte su dieci. Metà delle macchine si ferma entro il giro ' + c.fin[1] + '.</p><div class="due"><div class="col"><p class="tit">Quante soste</p><div class="bl">'
       + [['Una', c.soste[0][0] + c.soste[0][1]], ['Due', c.soste[0][2]], ['Tre o più', c.soste[0][3]]].map(function (z) { return '<div class="row"><span class="lab">' + z[0] + '</span><span class="trk"><span class="f r" style="left:0;width:' + (100 * z[1]).toFixed(0) + '%"></span></span><span class="val">' + n0(100 * z[1]) + '%</span></div>'; }).join('') + '</div></div><div class="col"><p class="note">'
       + (c.soste[1] > 1 ? 'Per il numero di soste contano di più le ' + c.soste[1] + ' gare corse qui. ' : c.soste[1] ? 'Per il numero di soste conta di più la gara corsa qui. ' : 'Qui non c\'è ancora una gara asciutta: il numero di soste è la media di tutte le piste. ') + 'La finestra è la stessa quota di gara per tutte le piste: nelle prove, dare più peso a questa pista o simulare la gara col computer non faceva meglio in modo sicuro. Vale per gare asciutte e senza bandiera rossa.' + (REGOLE[D.gp] || '') + '</p></div></div></section>';
@@ -541,16 +552,51 @@
       + '<p class="note">In allungo cambia molto da pista a pista. Dove la macchina 2026 perde di più: ' + nomi(L.slice(0, 4)) + ' secondi. Dove guadagna di più: ' + nomi(L.slice(-4).reverse()) + '.</p></section>';
   }
   function mediana(v) { v = v.slice().sort(function (a, b) { return a - b; }); var m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; }
+  var LIMITI = [['Motore', 4], ['Turbo', 4], ['Scarichi', 4], ['MGU-K', 3], ['Batteria', 3], ['Centralina', 3]];       // per stagione 2026 (B8.2.2)
+  function motoriUsati() {                                 // elementi della power unit prima dell'ultima gara, dai documenti FIA
+    var L = Object.keys(IND.pu).filter(function (p) { return IND.piloti[p] && IND.piloti[p][3] >= 5; }).sort(function (a, b) { return IND.pu[b][0] - IND.pu[a][0] || IND.pu[b].reduce(som) - IND.pu[a].reduce(som); });
+    var fuori = L.filter(function (p) { return LIMITI.some(function (z, i) { return IND.pu[p][i] > z[1]; }); }).length;
+    return '<section class="block"><h2>Quanti motori hanno usato</h2><p class="lead">Ogni pilota ha un numero massimo di pezzi della power unit per stagione. Chi lo supera parte più indietro: nel 2026 è successo a ' + fuori + ' piloti su ' + L.length + '.</p><div class="tbl"><table class="t"><thead><tr><th>Pilota</th>'
+      + LIMITI.map(function (z) { return '<th class="num">' + z[0] + '<br><small>max ' + z[1] + '</small></th>'; }).join('') + '</tr></thead><tbody>'
+      + L.map(function (p) { return '<tr><td class="pil">' + sw(IND.piloti[p][0]) + esc(nm(p)) + '</td>' + LIMITI.map(function (z, i) { var n = IND.pu[p][i]; return '<td class="num' + (n > z[1] ? ' su' : '') + '">' + n + '</td>'; }).join('') + '</tr>'; }).join('')
+      + '</tbody></table></div><p class="note">In evidenza i pezzi oltre il limite. Il conto è quello della FIA alla vigilia di Abu Dhabi, per macchina: chi ha cambiato sedile durante l\'anno eredita i pezzi di quella macchina. Batteria e MGU-K sono contati a parte dal motore termico.</p></section>';
+  }
+  function som(a, b) { return a + b; }
+  function usciti() {
+    var L = Object.keys(IND.fuori).filter(function (p) { return IND.piloti[p] && IND.piloti[p][3] >= 5; }).map(function (p) { return { p: p, v: IND.fuori[p], n: IND.fuori[p].reduce(som) }; }).sort(function (a, b) { return b.n - a.n; }), mx = L[0].n;
+    return '<table class="t"><thead><tr><th>Pilota</th><th class="num">Totale</th><th class="num">Prove</th><th class="num">Qualifica</th><th class="num">Gara</th></tr></thead><tbody>'
+      + L.map(function (z) { return '<tr><td class="pil">' + sw(IND.piloti[z.p][0]) + esc(nm(z.p)) + '</td><td class="num cb"><span style="width:' + z.n / mx * 100 + '%"></span><b>' + z.n + '</b></td>' + z.v.map(function (n) { return '<td class="num">' + n + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  function totali() { return Object.keys(IND.pezzi).map(function (s) { return { s: s, v: IND.pezzi[s], n: IND.pezzi[s].reduce(function (a, b) { return a + (b || 0); }, 0) }; }).sort(function (a, b) { return b.n - a.n; }); }
+  function frasePezzi() {                                  // le voci dichiarate alla FIA
+    var T = totali(), u = T[T.length - 1], g = IND.gare.map(function (x, i) { return { gp: x.gp, n: T.reduce(function (a, z) { return a + (z.v[i] || 0); }, 0) }; }).sort(function (a, b) { return b.n - a.n; });
+    return 'Prima di ogni gara le squadre dichiarano alla FIA i pezzi nuovi. Nel 2026 sono ' + n0(T.reduce(function (a, z) { return a + z.n; }, 0)) + ': ' + T[0].n + ' della ' + esc(sq(T[0].s)) + ', ' + u.n + ' della ' + esc(sq(u.s)) + '. Le gare con più novità: ' + esc(gp(g[0].gp)) + ' (' + g[0].n + ') e ' + esc(gp(g[1].gp)) + ' (' + g[1].n + ').';
+  }
+  function pezzi(el) {
+    var T = totali(), G = IND.gare, W = Math.max(300, el.clientWidth), l = W < 520 ? 104 : 128, c = (W - l - 34) / G.length, h = Math.max(20, Math.min(28, c)), H = T.length * h + 22, s = '';
+    var mx = Math.max.apply(null, T.map(function (z) { return Math.max.apply(null, z.v); }));
+    T.forEach(function (z, i) {
+      s += '<text class="nome" x="0" y="' + (i * h + h / 2 + 5) + '">' + esc(sq(z.s)) + '</text><text class="pt" x="' + W + '" y="' + (i * h + h / 2 + 5) + '" text-anchor="end">' + z.n + '</text>';
+      z.v.forEach(function (n, k) {
+        s += '<rect class="' + (n ? 'q1' : 'q0') + '" opacity="' + (n ? 0.22 + 0.78 * n / mx : 0.25).toFixed(2) + '" x="' + (l + k * c).toFixed(1) + '" y="' + (i * h + 1) + '" width="' + (c - 2).toFixed(1) + '" height="' + (h - 2) + '" rx="2"><title>' + esc(sq(z.s)) + ', ' + esc(gp(G[k].gp)) + ': ' + (n == null ? 'scheda non letta' : n === 1 ? '1 pezzo' : n + ' pezzi') + '</title></rect>';
+      });
+    });
+    s += '<g class="ax">' + G.map(function (g, k) { return g.r === 1 || g.r % 5 === 0 || g.r === G.length ? '<text x="' + (l + k * c + c / 2 - 1).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle">' + g.r + '</text>' : ''; }).join('') + '</g>';
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" height="' + H + '" role="img" aria-label="Pezzi nuovi dichiarati alla FIA da ogni squadra, gara per gara. ' + T.map(function (z) { return esc(sq(z.s)) + ' ' + z.n; }).join(', ') + '">' + s + '</svg>';
+  }
   function stagione(el) {
     var P0 = Object.keys(IND.piloti).filter(function (p) { return IND.piloti[p][3] >= 5; }).map(function (p) { var z = IND.piloti[p]; return { p: p, sq: z[0], su: z[1] / z[3], giu: z[2] / z[3] }; }).sort(function (a, b) { return (b.su - b.giu) - (a.su - a.giu); });
     var mx = Math.max.apply(null, P0.map(function (z) { return Math.max(z.su, z.giu); }));
     el.innerHTML = '<section class="block"><h2>Compagni di squadra</h2><p class="lead">Stessa macchina, due piloti. Ogni punto è una qualifica: a sinistra è più veloce il primo, a destra il secondo. Il segno grande è la mediana. I numeri grandi contano le qualifiche davanti.</p><div class="chart" id="t-comp2"></div><p class="note">Distacco in percento, nell\'ultimo turno corso da tutti e due: lo 0,1% vale circa 8 centesimi. In gara si contano solo quelle finite da entrambi.</p></section>'
       + contro25() + '<section class="block"><h2>Le piste del 2026</h2><p class="lead">Tocca il titolo di una colonna per metterle in ordine, o una pista per aprirla.</p><div class="tbl" id="t-piste"></div></section>'
       + (IND.studi && IND.studi.scia ? '<section class="block"><h2>Quanto costa stare dietro</h2><p class="lead">Secondi persi al giro da chi comincia il giro vicino a un\'altra macchina, contro i giri in aria pulita. ' + fraseScia() + '</p><div class="key"><span><i></i>2026</span><span><i class="g"></i>2022-25</span></div><div class="chart" id="t-scia"></div><p class="note">La riga verticale è l\'intervallo al 95%. Dentro ci sono l\'aria sporca e il tappo di una macchina più lenta davanti.</p></section>' : '')
+      + (IND.pezzi ? '<section class="block"><h2>Chi porta più pezzi nuovi</h2><p class="lead">' + frasePezzi() + '</p><div class="chart" id="t-pezzi"></div><p class="note">Una colonna per gara, più acceso il colore più sono i pezzi, a destra il totale. Si contano le voci della scheda che ogni squadra consegna alla FIA: un fondo nuovo può valerne quattro. Portarne tanti non vuol dire andare più forte: nel nostro studio di settembre un pezzo nuovo non anticipava un salto di passo.</p></section>' : '')
+      + (IND.pu ? motoriUsati() : '') + (IND.fuori ? '<section class="block"><h2>Chi esce più spesso di pista</h2><p class="lead">Giri cancellati dalla FIA nel 2026 per aver superato i limiti della pista.</p><div class="tbl" id="t-fuori">' + usciti() + '</div></section>' : '')
       + '<section class="block"><h2>Chi sorpassa e chi viene sorpassato</h2><div class="key"><span><i></i>fatti a gara</span><span><i class="b"></i>subiti a gara</span></div><div class="bl">'
       + P0.map(function (z) { return '<div class="row"><span class="lab">' + sw(z.sq) + esc(nm(z.p)) + '</span><span class="trk"><span class="mid"></span><span class="f l b" style="right:50%;width:' + z.giu / mx * 50 + '%"></span><span class="f r" style="left:50%;width:' + z.su / mx * 50 + '%"></span></span><span class="val">' + n1(z.giu) + ' · <b>' + n1(z.su) + '</b></span></div>'; }).join('')
       + '</div><p class="note">In ordine di differenza fra fatti e subiti. Racconta le rimonte più che la bravura: chi parte indietro con una macchina veloce sorpassa molto. I sorpassi vengono dai rilevamenti sul giro: controllati con le posizioni sul traguardo, tornano 92 volte su 100.</p></section>';
     if ($('t-scia')) scia($('t-scia'));
+    if ($('t-pezzi')) pezzi($('t-pezzi'));
     var c = $('t-comp2'), W = Math.max(300, c.clientWidth), str = W < 620, m = str ? 86 : 190, R = 46, lim = 1.2, x = function (v) { return m + (Math.max(-lim, Math.min(lim, v)) + lim) / (2 * lim) * (W - 2 * m); };
     var s = '<g class="grid">' + [-1, -0.5, 0, 0.5, 1].map(function (v) { return '<line x1="' + x(v) + '" x2="' + x(v) + '" y1="4" y2="' + (IND.compagni.length * R) + '"' + (v ? '' : ' class="zero"') + '/>'; }).join('') + '</g>';
     IND.compagni.forEach(function (z, i) {
