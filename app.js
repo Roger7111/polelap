@@ -542,6 +542,13 @@ const D = {};        // i dati della pagina, caricati all'avvio
     return out.map(function (r) { return { nome: r.seq.map(function (m) { return M[m]; }).join(' → '), soste: r.seq.length - 1, giri: r.giri, t: r.t }; });
   }
 
+  function disegnaSC(x) {                                  // SC e VSC misurate dal 2018 (P2, studio 2): stima e intervallo, pista per pista
+    var L = x.gare.slice().sort(function (a, b) { return b.sc[0] - a.sc[0]; }), c = function (v) { return (100 * v).toFixed(0) + '%'; };
+    $('a-sc-corpo').innerHTML = '<p class="note">Quante volte esce la safety car, o la virtual safety car, sulle piste del 2026. Contate tutte le gare dal 2018. La barra è l\'intervallo al 95%: ogni pista ha poche gare, quindi si prevede poco.</p>'
+      + '<div class="bl scm">' + L.map(function (g) {
+        return '<div class="row"><span class="lab">' + esc(gp(g.gp)) + '</span><span class="trk"><span class="iv" style="left:' + c(g.sc[3]) + ';right:' + c(1 - g.sc[4]) + '"></span><span class="pt" style="left:' + c(g.sc[0]) + '"></span></span><span class="val"><b>' + c(g.sc[0]) + '</b> · ' + g.sc[1] + '/' + g.sc[2] + '</span></div>';
+      }).join('') + '</div><p class="note">Con poche gare la stima resta vicina alla media di tutte le piste. Il modello delle previsioni usa una tabella sua: nelle prove, con questa, il podio veniva un po\' peggio.</p>';
+  }
   function renderAnalisi() {
     var h = '', indice = [], squadraDi = {};
     (D.race_prediction || []).forEach(function (r) { squadraDi[r.driver] = r.team; });
@@ -593,7 +600,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
         return [Math.min.apply(null, v), Math.max.apply(null, v)];
       });
       et = et.slice().sort(function (a, b) { return (ers.avg[b] || 0) - (ers.avg[a] || 0); });
-      h += pannello('a-ers', 'ERS Deployment', '<p class="note">Velocità massima allo speed trap in qualifica, in km/h, squadra per squadra nelle ultime ' + es.length + ' gare: dice quanta energia elettrica scaricano in rettilineo. Il colore confronta le squadre nella stessa gara.</p>'
+      h += pannello('a-ers', 'ERS Deployment', '<p class="note">Velocità massima allo speed trap in qualifica, in km/h, squadra per squadra nelle ultime ' + es.length + ' gare. È un indizio, perché conta anche la resistenza dell\'aria. Dove ogni squadra usa la batteria, curva per curva, è in <a href="#telemetria/batteria">Telemetria, Batteria</a>. Il colore confronta le squadre nella stessa gara.</p>'
         + '<div class="tbl"><table class="hm"><thead><tr><th></th><th>Media</th>' + es.map(function (s) { return '<th>' + esc(gp(s)) + '</th>'; }).join('') + '</tr></thead><tbody>'
         + et.map(function (t) {
           return '<tr><th class="r">' + sw(t) + esc(sq(t)) + '</th><td class="io"><b>' + (ers.avg[t] != null ? nf1.format(ers.avg[t]) : '–') + '</b></td>' + ers.data[t].map(function (x, j) {
@@ -641,13 +648,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
         + barList(rel.map(function (r) { return { lab: sw(r.team) + esc(sq(r.team)), parts: [{ v: r.dnf_mech / r.races * 100 }, { v: ((r.dnf_incident || 0) + (r.dnf_other || 0)) / r.races * 100, cls: 'b' }], txt: nf0.format(r.dnf_rate) + '% · ' + r.dnf_total + '/' + r.races }; }), { max: mr }));
     }
 
-    var scs = (D.safety_car || []).slice().sort(function (a, b) { return a.round - b.round; });
-    if (scs.length) {
-      var restano = {}; cal.forEach(function (r) { if (r.status !== 'past') restano[gp(r.name)] = 1; });
-      h += pannello('a-sc', 'Safety car', '<p class="note">Probabilità che entri la safety car, gara per gara, secondo il modello.</p>'
-        + '<div class="key"><span><i></i>da correre</span><span><i class="dim"></i>già corse</span></div>'
-        + barList(scs.map(function (r) { return { lab: esc(gp(r.name)), v: r.sc_prob, cls: restano[gp(r.name)] ? '' : 'dim', txt: pct(r.sc_prob) }; }), { max: 1 }));
-    }
+    h += pannello('a-sc', 'Safety car', '<div id="a-sc-corpo"><p class="stato">Carico i numeri…</p></div>');
 
     var ff = (D.fantaf1 || []).slice().sort(function (a, b) { return b.exp_pts - a.exp_pts; }).slice(0, 12);
     if (ff.length) {
@@ -712,6 +713,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
         }).join('') + '</tbody></table></div>', true);
     }
 
+    j('telemetria/indice.json').then(disegnaSC).catch(function () { $('a-sc-corpo').innerHTML = '<p class="note">I numeri della safety car non si sono caricati.</p>'; });
     $('s-analisi').innerHTML = '<div class="intro"><p class="eyebrow">Analisi</p><h1>Dentro i numeri</h1><p class="lead">I dati che il modello usa, letti da vicino: passo, Super Times, ERS, sviluppo, sorpassi, ritiri, safety car e strategie.</p></div>'
       + (indice.length ? chipsHtml('a-indice', indice, 'Vai a una scheda') : '') + '<div class="panels">' + h + '</div>';
     suClic('a-indice', function (k) { var el = $(k); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -761,7 +763,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
   }
 
   /* ── Avvio e navigazione ────────────────────────────────────────────────── */
-  var VISTE = ['weekend', 'campionato', 'trackrecord', 'telemetria', 'analisi', 'metodo'];   // telemetria: telemetria.js, con #telemetria/schermata/gara
+  var VISTE = ['weekend', 'campionato', 'trackrecord', 'telemetria', 'analisi', 'studi', 'metodo'];   // telemetria: telemetria.js, con #telemetria/schermata/gara
   var PANNELLI = { weekend: renderWeekend, campionato: renderCampionato, trackrecord: renderTrack, analisi: renderAnalisi, metodo: renderMetodo };
   function mostra(scorri) {
     var v = location.hash.slice(1).split('/')[0];
@@ -770,16 +772,17 @@ const D = {};        // i dati della pagina, caricati all'avvio
     document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (v === 'campionato') disegnaCampionato();
     if (v === 'telemetria' && window.TELEMETRIA) window.TELEMETRIA.apri();
+    if (v === 'studi' && window.STUDI) window.STUDI.apri();
     if (scorri) window.scrollTo(0, 0);
   }
   function j(url) {
     return fetch(url + '?_=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(url + ': ' + r.status); return r.json(); });
   }
   function niente() { return null; }
-  window.PL = { $: $, esc: esc, nm: nm, sq: sq, gp: gp, sw: sw, nf0: nf0, nf1: nf1, nf2: nf2, dataBreve: dataBreve };   // per telemetria.js
+  window.PL = { $: $, esc: esc, nm: nm, sq: sq, gp: gp, sw: sw, nf0: nf0, nf1: nf1, nf2: nf2, dataBreve: dataBreve };   // per telemetria.js e studi.js
   window.addEventListener('hashchange', function () { mostra(true); });
   var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(disegnaCampionato, 150); });
-  window.addEventListener('load', function () { mostra(false); });   // telemetria.js arriva dopo questo file
+  window.addEventListener('load', function () { mostra(false); });   // telemetria.js e studi.js arrivano dopo
   mostra(false);
   Promise.all([j('data/previsione.json'), j('data/calibration.json').catch(niente), j('data/pace_skill.json').catch(niente), j('data/pace_hist.json').catch(niente)])
     .then(function (x) {
