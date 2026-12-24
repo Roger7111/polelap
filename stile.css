@@ -295,7 +295,7 @@ details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding
 #t-corpo { margin-top: 28px; transition: opacity .15s; }
 #t-corpo > .block:first-child { margin-top: 0; }
 .tiles.tre { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
-.scelte { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex-shrink: 0; }
+.scelte { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex-shrink: 0; max-width: 100%; }
 #t-corpo .tiles:not(.tre) { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 #t-corpo .chips { align-items: center; }
 #t-corpo .scelte + .chips { margin: 14px 0; }
@@ -360,3 +360,17 @@ details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding
   .tiles.tre { grid-template-columns: minmax(0, 1fr); } .lb .key { margin-left: 0; } .t.gr td:first-child { white-space: nowrap; }
   #t-evid, #t-comp { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #t-evid .chip, #t-comp > * { flex: none; }
 }
+.chart .alt { fill: none; stroke: var(--muted); stroke-width: 1.5; opacity: .35; }
+.chart .banda { fill: var(--s1); opacity: .16; }
+.t tr.scelta td { background: var(--track); }
+/* Studi (24/12/2026) */
+#st-indice { margin-top: 24px; }
+.studio { scroll-margin-top: 76px; }
+.studio .risposta { font: 500 19px/1.45 var(--f-text); max-width: 46ch; margin: 10px 0 20px; }
+.studio .two > div { display: grid; gap: 12px; min-width: 0; align-content: start; }
+.studio .two h3 { margin-top: 10px; }
+.studio .vai { margin-top: 6px; }
+#a-sc-corpo { display: grid; gap: 14px; }
+.scm .trk { position: relative; }
+.scm .iv { position: absolute; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--s1); opacity: .4; }
+.scm .pt { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--s1); }
