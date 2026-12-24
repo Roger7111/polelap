@@ -35,7 +35,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--f-text); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--f-text); -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
 a { color: inherit; }
 p, h1, h2, h3, ol, ul { margin: 0; }
@@ -369,9 +369,11 @@ details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding
 .chart .banda { fill: var(--s1); opacity: .16; }
 .t tr.scelta td { background: var(--track); }
 /* Studi (24/12/2026) */
-#st-indice { margin-top: 24px; }
-.studio { scroll-margin-top: 76px; }
-.studio .risposta { font: 500 19px/1.45 var(--f-text); max-width: 46ch; margin: 10px 0 20px; }
+.domande { list-style: none; padding: 0; }
+.domande a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 32px; padding: 14px 0; border-top: 1px solid var(--line); color: var(--ink-2); text-decoration: none; }
+.domande b { color: var(--ink); font-weight: 600; } .domande a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.studio .risposta { font: 500 19px/1.45 var(--f-text); max-width: 46ch; margin-bottom: 12px; }
+@media (max-width: 720px) { .domande a { grid-template-columns: minmax(0, 1fr); } }
 .studio .two > div { display: grid; gap: 12px; min-width: 0; align-content: start; }
 .studio .two h3 { margin-top: 10px; }
 .studio .vai { margin-top: 6px; }
