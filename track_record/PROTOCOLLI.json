@@ -485,6 +485,76 @@
    "sha256": "b479d7cda4783c0d81481aaec8c9517dbb2e0e81d2cf4c13dad1463eda5ab647",
    "registrato_utc": "2026-12-24T14:33:39Z",
    "commit_privato": "3d18d0b1bd305f6d0270e2044fa29e5d129503ba"
+  },
+  {
+   "titolo": "Studio 9, DNA seconda parte: curve veloci e uscita si vedono coi giri di gara? Il carattere cambia durante la stagione? Serve a prevedere la qualifica dopo? Protocollo fissato il 24/12 alle 17:10, prima di qualunque conto su queste domande",
+   "versione": 1,
+   "sha256": "7d2a90e961789297f0b6922d740a81cf5c470b41e69dbd3de5823499e4d88879",
+   "registrato_utc": "2026-12-24T19:23:19Z",
+   "commit_privato": "4fd5e1bfe755cf43588353f6924b075bd3f3b8c8"
+  },
+  {
+   "titolo": "Studio 10, motori: chi ha il motore termico piu' potente e chi la macchina che frena meno nell'aria? Protocollo fissato il 24/12 alle 17:10, prima di guardare questi numeri per squadra",
+   "versione": 1,
+   "sha256": "c19e9b224ca59a2213247002d9b7429937093a4f42304b6b5500acc61bb820a5",
+   "registrato_utc": "2026-12-24T19:23:19Z",
+   "commit_privato": "4fd5e1bfe755cf43588353f6924b075bd3f3b8c8"
+  },
+  {
+   "titolo": "Studio 11, pilota o macchina: quanto conta il pilota in qualifica, e il suo livello si porta dietro quando cambia compagno? Protocollo fissato il 24/12 alle 17:10, prima di qualunque conto sul 2022-26",
+   "versione": 1,
+   "sha256": "fa026d945fc9490c48c7400b222d79ea0d0afd13f441853834e26884b80140b3",
+   "registrato_utc": "2026-12-24T19:23:19Z",
+   "commit_privato": "4fd5e1bfe755cf43588353f6924b075bd3f3b8c8"
+  },
+  {
+   "titolo": "Studio 12, sorpasso: quanto devi essere piu' veloce per passare? Nel 2026 si passa di piu'? Le piste sono sempre quelle? Protocollo fissato il 24/12 alle 17:10, prima di qualunque conto sul 2023-26",
+   "versione": 1,
+   "sha256": "f0ec6a4a393a4a456869073c61de17dcb52c5ee080f898a990081b06f367de8f",
+   "registrato_utc": "2026-12-24T19:23:19Z",
+   "commit_privato": "4fd5e1bfe755cf43588353f6924b075bd3f3b8c8"
+  },
+  {
+   "titolo": "Studio 13, undercut: quanto vale fermarsi un giro prima di chi hai vicino? Nel 2026 conviene ancora? Protocollo fissato il 24/12 alle 17:10, prima di qualunque conto sul 2023-26",
+   "versione": 1,
+   "sha256": "8080b141881eb50313e6773afb3c309ebec6ed24f242e766b02ca43f9e125154",
+   "registrato_utc": "2026-12-24T19:23:19Z",
+   "commit_privato": "4fd5e1bfe755cf43588353f6924b075bd3f3b8c8"
+  },
+  {
+   "titolo": "Studio 14, chi sta vincendo: giro per giro, quanto e' probabile che vinca ogni pilota? Protocollo fissato il 24/12 alle 17:10, prima di qualunque conto sul 2023-26",
+   "versione": 1,
+   "sha256": "58962be0a37018b4590b4230ea6b2fa4b7a09e5963a173bcbaad3bd3581bc8de",
+   "registrato_utc": "2026-12-24T19:23:19Z",
+   "commit_privato": "4fd5e1bfe755cf43588353f6924b075bd3f3b8c8"
+  },
+  {
+   "titolo": "Studio 15, cinque cose che nel paddock si dicono sempre: il caldo, il lato sporco, la forma, la macchina da gara, il GP di casa. Quali reggono? Protocollo fissato il 24/12 alle 17:10, prima di qualunque conto su queste domande",
+   "versione": 1,
+   "sha256": "96343b7445cb2d90197a5776a90735a908c6f587e9850e1f60cef9db81dc6a9f",
+   "registrato_utc": "2026-12-24T19:23:19Z",
+   "commit_privato": "4fd5e1bfe755cf43588353f6924b075bd3f3b8c8"
+  },
+  {
+   "titolo": "Studio 16, motore nuovo: quanto vale in qualifica montare un motore termico appena uscito dalla scatola? Protocollo fissato il 24/12 alle 17:10, prima di qualunque conto su questa domanda",
+   "versione": 1,
+   "sha256": "40d8a016e046b010fb2f0c20943c0a3b70b5e26cb8bd8bb91c8035b836ee673e",
+   "registrato_utc": "2026-12-24T19:23:19Z",
+   "commit_privato": "4fd5e1bfe755cf43588353f6924b075bd3f3b8c8"
+  },
+  {
+   "titolo": "Studio 17, uscire per ultimi: in qualifica chi esce dopo va piu' forte perche' la pista migliora? Protocollo fissato il 24/12 alle 17:10, prima di qualunque conto su questa domanda",
+   "versione": 1,
+   "sha256": "d48aef7a3e822228f91c976749bf0169779e4a6168d48c8e715f589a20d11e2a",
+   "registrato_utc": "2026-12-24T19:23:19Z",
+   "commit_privato": "4fd5e1bfe755cf43588353f6924b075bd3f3b8c8"
+  },
+  {
+   "titolo": "Studio 18, le doti del pilota: costanza, partenze, gomme, passo in gara. Quali si porta dietro da un anno all'altro? Protocollo fissato il 24/12 alle 17:10, prima di qualunque conto sul 2022-26",
+   "versione": 1,
+   "sha256": "4e1484721ce7515b86948c288041960ff26ebeafac8299afe34f42fb511abf5b",
+   "registrato_utc": "2026-12-24T19:23:19Z",
+   "commit_privato": "4fd5e1bfe755cf43588353f6924b075bd3f3b8c8"
   }
  ]
 }
