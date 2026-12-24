@@ -478,6 +478,13 @@
    "sha256": "5b2171098f2ce36c183e6c67ba13ae9393762250078b2b5c0bc990375f9fc9dc",
    "registrato_utc": "2026-12-24T09:15:08Z",
    "commit_privato": "d74ccc655042c3346822e92fb46aaf6d12f5c7f8"
+  },
+  {
+   "titolo": "Studio 8, energia in gara: quanto spinge la batteria giro per giro, e cosa cambiano la scia, l'Overtake, chi insegue e la fine della gara? Protocollo fissato il 24/12 alle 15:23, prima di leggere qualunque energia sulle 23 gare",
+   "versione": 1,
+   "sha256": "b479d7cda4783c0d81481aaec8c9517dbb2e0e81d2cf4c13dad1463eda5ab647",
+   "registrato_utc": "2026-12-24T14:33:39Z",
+   "commit_privato": "3d18d0b1bd305f6d0270e2044fa29e5d129503ba"
   }
  ]
 }
