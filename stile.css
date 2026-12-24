@@ -361,6 +361,8 @@ details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding
   #t-evid, #t-comp { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #t-evid .chip, #t-comp > * { flex: none; }
 }
 .chart .alt { fill: none; stroke: var(--muted); stroke-width: 1.5; opacity: .35; }
+.chart .stan { stroke: var(--ink); stroke-width: 1.5; }
+.chart .fin { stroke: var(--s1); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .chart .banda { fill: var(--s1); opacity: .16; }
 .t tr.scelta td { background: var(--track); }
 /* Studi (24/12/2026) */
@@ -374,3 +376,6 @@ details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding
 .scm .trk { position: relative; }
 .scm .iv { position: absolute; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--s1); opacity: .4; }
 .scm .pt { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--s1); }
+.chart .fa { fill: var(--s1); opacity: .18; }
+.chart .den { fill: var(--s1); opacity: .75; }
+.chart .fuo { fill: var(--s2); }
