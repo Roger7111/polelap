@@ -562,6 +562,13 @@
    "sha256": "7c2f92956ddc119fabd07411abfbce0aded809d3d821f2dd160d3db6de65e70d",
    "registrato_utc": "2026-12-24T19:26:17Z",
    "commit_privato": "c5a72f7bc49fe4eca781a583d3f9240680764b05"
+  },
+  {
+   "titolo": "Emendamento dello studio 14, chi sta vincendo: le gomme piu' fresche negli ultimi giri. Fissato il 24/12 alle 21:06, prima di rifare i conti",
+   "versione": 1,
+   "sha256": "6306437dd4bef2f4f362fc3451e5e6eda34af34e490f3193fe3efd7b8f1f7cba",
+   "registrato_utc": "2026-12-24T22:18:14Z",
+   "commit_privato": "3cc361fad7b8ad371ce77c12ccfa45c9e7c83878"
   }
  ]
 }
