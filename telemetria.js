@@ -287,7 +287,7 @@
   }
   function deciso(p) {                                     // studio 14: da che giro chi ha vinto resta sopra il 50%
     var i = p.vi.length; while (i > 0 && p.vi[i - 1] != null && p.vi[i - 1] > 50) i--;
-    return (i < p.vi.length ? 'Dal giro ' + (i + 1) + ' ' + esc(nm(p.p)) + ' resta sopra il 50%: è lì che la gara ha preso la sua strada. ' : '') + 'La probabilità viene da posizione, distacco, soste già fatte, giri che mancano e safety car, con quanto contavano nelle stagioni prima. Non conosce gomme, passo, penalità e guasti.';
+    return (i === 0 ? esc(nm(p.p)) + ' è rimasto sopra il 50% dal primo giro alla fine. ' : i < p.vi.length ? 'Dal giro ' + (i + 1) + ' ' + esc(nm(p.p)) + ' resta sopra il 50%: è lì che la gara ha preso la sua strada. ' : '') + 'La probabilità viene da posizione, distacco, chi deve ancora fermarsi, età delle gomme, giri che mancano e safety car, con quanto contavano nelle stagioni prima. Non conosce mescola, passo, pista, penalità e guasti. <a href="#studi/vince">Quanto è affidabile</a>';
   }
   function lineeGara(el) {
     var g = D.g, W = Math.max(300, el.clientWidth), H = W < 520 ? 320 : 400, m = { l: 48, r: 58, t: 22, b: 24 }, pos = st.vista === 'pos', vin = st.vista === 'vin', R = g.giri;
@@ -651,7 +651,9 @@
     var url = '#telemetria/' + st.s + (senzaGara() ? '' : '/' + st.r); if (location.hash !== url) history.replaceState(null, '', url);
     if (GARE[r] || senzaGara()) { D = GARE[r]; ridisegna(); return; }
     $('t-corpo').style.opacity = '.45';
-    leggi('telemetria/' + (r < 10 ? '0' : '') + r + '.json').then(function (x) { GARE[r] = x; if (st.r === r) { D = x; ridisegna(); } })
+    leggi('telemetria/' + (r < 10 ? '0' : '') + r + '.json').then(function (x) {
+      var V = (IND.vittoria || {})[x.gp] || {}; x.g.piloti.forEach(function (p) { if (V[p.p]) p.vi = V[p.p]; });      // studio 14: chi stava vincendo
+      GARE[r] = x; if (st.r === r) { D = x; ridisegna(); } })
       .catch(function (e) { $('t-corpo').style.opacity = ''; $('t-corpo').innerHTML = '<p class="errore">I dati di questa gara non si sono caricati (' + esc(e.message) + ').</p>'; });
   }
   function apri() {
