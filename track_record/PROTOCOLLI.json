@@ -590,6 +590,13 @@
    "sha256": "ceeaeca82c8490f138e1d12b84198fd3de08bf64186ad05219b5b5cbd8ff5e3c",
    "registrato_utc": "2026-12-24T22:22:06Z",
    "commit_privato": "4758bfdacf6d4c5a950f0175abe6e376b509a68d"
+  },
+  {
+   "titolo": "Studio 14, terza versione: chi sta vincendo, con l'eta' delle gomme al posto del numero di soste. Protocollo fissato il 24/12 alle 23:30, prima di provarla sul 2023-26",
+   "versione": 1,
+   "sha256": "986928e398d5b14efb4aae3c1dfe327f3a18192c34272f7d3d489c5f9166b471",
+   "registrato_utc": "2026-12-24T22:42:33Z",
+   "commit_privato": "00b2e360056b316055a6cb008667a34798ad1874"
   }
  ]
 }
