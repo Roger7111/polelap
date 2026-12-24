@@ -464,6 +464,20 @@
    "sha256": "e4e66ffeb099a5081192e8e25ea66b53962d77efcbf132880030d7a8fa87430b",
    "registrato_utc": "2026-12-23T22:54:33Z",
    "commit_privato": "6de6984560456bc71c9068951b867efd44cdda29"
+  },
+  {
+   "titolo": "Studio 6, software: a che velocita' e in che settore ogni squadra mette l'energia della batteria? Protocollo fissato il 24/12 alle 00:15, prima di qualunque conto sulle qualifiche",
+   "versione": 1,
+   "sha256": "ad5d9cd4802fb7fb42e1a1f832a382bd132c509dbd67e214b10943c3502529e3",
+   "registrato_utc": "2026-12-24T09:15:08Z",
+   "commit_privato": "d74ccc655042c3346822e92fb46aaf6d12f5c7f8"
+  },
+  {
+   "titolo": "Studio 7, finestre: entro quali giri arriva la prima sosta, e quante soste? Il Monte Carlo fa meglio delle gare passate? Protocollo fissato il 24/12 alle 00:24, prima di qualunque conto sulle gare che decidono",
+   "versione": 1,
+   "sha256": "5b2171098f2ce36c183e6c67ba13ae9393762250078b2b5c0bc990375f9fc9dc",
+   "registrato_utc": "2026-12-24T09:15:08Z",
+   "commit_privato": "d74ccc655042c3346822e92fb46aaf6d12f5c7f8"
   }
  ]
 }
