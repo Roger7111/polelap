@@ -770,7 +770,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
     var v = location.hash.slice(1).split('/')[0];
     if (VISTE.indexOf(v) < 0) v = 'weekend';
     document.querySelectorAll('.view').forEach(function (s) { s.hidden = s.dataset.view !== v; });
-    document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.v === v) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); } else a.removeAttribute('aria-current'); });
     if (v === 'campionato') disegnaCampionato();
     if (v === 'telemetria' && window.TELEMETRIA) window.TELEMETRIA.apri();
     if (v === 'studi' && window.STUDI) window.STUDI.apri();
