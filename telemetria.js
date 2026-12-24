@@ -368,13 +368,14 @@
     'Qatar Grand Prix': ' In Qatar nel 2023, nel 2025 e nel 2026 ogni gomma aveva un limite di giri: il numero di soste dipende da quella regola.'
   };
   function circuito(el) {
-    var c = D.c, f = D.fia, q = D.q, ev = (IND.eventi || {})[IND.gare[D.r - 1].gp] || {}, dir = c.storia.filter(function (z) { return z[2] === 1; }).length, media = IND.classi;
+    var c = D.c, f = D.fia, q = D.q, SO = IND.studi.sorpasso || {}, qui = IND.gare[D.r - 1].pista, pa = SO[qui], quante = Object.keys(SO).length, posto = Object.keys(SO).indexOf(qui) + 1, ev = (IND.eventi || {})[IND.gare[D.r - 1].gp] || {}, dir = c.storia.filter(function (z) { return z[2] === 1; }).length, media = IND.classi;
     var h = '<div class="tiles sei">' + tile('Giro', n2(D.giro_m / 1000) + ' <small>km</small>', n0(D.g.giri) + ' giri nel 2026, ' + n0(100 * q.pieno) + '% a gas pieno' + (q.bagnata ? ' in una qualifica bagnata.' : '.'))
       + tile('Safety car', n0(100 * c.sc[0]) + '<small>%</small>', 'Probabilità di safety car o virtual safety car. ' + (c.sc[2] > 1 ? 'È uscita in ' + c.sc[1] + ' gare su ' + c.sc[2] + ' dal 2018.' : 'Pista nuova: una gara sola, il numero viene quasi tutto dalla media delle altre.'))
       + tile('Una sosta costa', c.pit ? n1(c.pit[0]) + ' <small>s</small>' : 'n.d.', c.pit ? 'Misurato su ' + n0(c.pit[1]) + ' soste.' : 'Non misurato.')
       + tile('Energia elettrica', f.gara_mj == null ? 'n.d.' : n1(f.gara_mj) + ' <small>MJ a giro in gara</small>', f.qualifica_mj == null ? 'Documento FIA non trovato.' : 'In qualifica ' + n1(f.qualifica_mj) + '. Limiti FIA 2026.')
       + (ev.mescole ? tile('Gomme portate', ev.mescole.join(' <small>·</small> '), 'Dura, media e morbida nel 2026. Pressione minima ' + n1(ev.psi[0]) + ' psi davanti e ' + n1(ev.psi[1]) + ' dietro.') : '')
-      + tile('Sorpassi nel 2026', n0(D.g.sorpassi.length), 'Media della stagione: ' + n0(IND.sorpassi) + '.') + '</div>';
+      + tile('Sorpassi nel 2026', n0(D.g.sorpassi.length), 'Media della stagione: ' + n0(IND.sorpassi) + '.'
+        + (pa ? ' Per passare una volta su due qui servono <b>' + n2(pa[0]) + ' secondi al giro</b> di vantaggio (da ' + n2(pa[1]) + ' a ' + n2(pa[2]) + '): ' + (posto * 2 > quante ? (posto === quante ? 'la pista più difficile' : (quante - posto + 1) + 'ª più difficile') : (posto === 1 ? 'la pista più facile' : posto + 'ª più facile')) + ' su ' + quante + '.' : '')) + '</div>';
     h += '<section class="block"><h2>Com\'è fatta la pista</h2><div class="due"><div class="chart mappa" id="t-mappa"></div><div class="col"><div class="key"><span><i style="background:var(--good)"></i>zone di Straight Mode, con le ali abbassate</span></div><p class="tit">Dove si passa il tempo del giro</p><div class="bl">'
       + q.classi.map(function (v, i) { return '<div class="row"><span class="lab">' + CLASSI[i] + '</span><span class="trk"><span class="f r" style="left:0;width:' + v / 0.6 * 100 + '%"></span><span class="mid" style="left:' + media[i] / 0.6 * 100 + '%"></span></span><span class="val">' + n0(100 * v) + '%</span></div>'; }).join('')
       + '</div><p class="note">La tacca è la media delle piste del 2026. Curve lente sotto 120 km/h, veloci sopra 200. L\'allungo è il gas pieno sopra 230 km/h.' + (q.bagnata ? ' Qui la qualifica era bagnata: le velocità sono più basse del normale.' : '') + '</p></div></div></section>';
@@ -389,7 +390,7 @@
     }
     if (c.fin) h += '<section class="block"><h2>Quando ci si ferma</h2><p class="lead">Dalle gare asciutte del 2022-26: la prima sosta arriva fra il giro ' + c.fin[0] + ' e il giro ' + c.fin[2] + ' otto volte su dieci. Metà delle macchine si ferma entro il giro ' + c.fin[1] + '.</p><div class="due"><div class="col"><p class="tit">Quante soste</p><div class="bl">'
       + [['Una', c.soste[0][0] + c.soste[0][1]], ['Due', c.soste[0][2]], ['Tre o più', c.soste[0][3]]].map(function (z) { return '<div class="row"><span class="lab">' + z[0] + '</span><span class="trk"><span class="f r" style="left:0;width:' + (100 * z[1]).toFixed(0) + '%"></span></span><span class="val">' + n0(100 * z[1]) + '%</span></div>'; }).join('') + '</div></div><div class="col"><p class="note">'
-      + (c.soste[1] > 1 ? 'Per il numero di soste contano di più le ' + c.soste[1] + ' gare corse qui. ' : c.soste[1] ? 'Per il numero di soste conta di più la gara corsa qui. ' : 'Qui non c\'è ancora una gara asciutta: il numero di soste è la media di tutte le piste. ') + 'La finestra è la stessa quota di gara per tutte le piste: nelle prove, dare più peso a questa pista o simulare la gara col computer non faceva meglio in modo sicuro. Vale per gare asciutte e senza bandiera rossa.' + (REGOLE[D.gp] || '') + '</p></div></div></section>';
+      + 'Fermarsi un giro prima di chi si ha vicino vale circa un secondo, due giri prima due e mezzo: un numero solo per tutte le piste, <a href="#studi/undercut">qui il perché</a>.</p><p class="note">' + (c.soste[1] > 1 ? 'Per il numero di soste contano di più le ' + c.soste[1] + ' gare corse qui. ' : c.soste[1] ? 'Per il numero di soste conta di più la gara corsa qui. ' : 'Qui non c\'è ancora una gara asciutta: il numero di soste è la media di tutte le piste. ') + 'La finestra è la stessa quota di gara per tutte le piste: nelle prove, dare più peso a questa pista o simulare la gara col computer non faceva meglio in modo sicuro. Vale per gare asciutte e senza bandiera rossa.' + (REGOLE[D.gp] || '') + '</p></div></div></section>';
     h += '<section class="block"><h2>Chi ha vinto qui</h2><p class="lead">' + (c.storia.length > 1 ? 'Dal 2018 ha vinto chi partiva primo ' + dir + ' volte su ' + c.storia.length + '.' : 'Prima gara su questa pista dal 2018.') + '</p><div class="tbl"><table class="t"><thead><tr><th>Anno</th><th>Vincitore</th><th class="num">Partiva</th><th>Neutralizzazione</th></tr></thead><tbody>'
       + c.storia.slice().reverse().map(function (z) { return '<tr><td>' + z[0] + '</td><td><b>' + esc(nm(z[1])) + '</b></td><td class="num">' + (z[2] ? z[2] + '°' : 'dai box') + '</td><td>' + (z[3] === 'SC' ? 'safety car' : z[3] === 'VSC' ? 'virtual safety car' : 'nessuna') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
     el.innerHTML = h;
@@ -403,20 +404,21 @@
   /* ── Punti forti: gli esiti degli studi 3, 4 e 5 ────────────────────────── */
   var MISURE = {                                           // titolo, unita', cosa vuol dire andare a destra, cifre
     frenate: ['Frenate', 'millesimi a giro', 'più veloce di quanto vale in generale', n0], lente: ['Curve lente', 'millesimi a giro', 'sotto 120 km/h', n0],
-    medie: ['Curve medie', 'millesimi a giro', 'fra 120 e 200 km/h', n0], veloci: ['Curve veloci', 'millesimi a giro', 'sopra 200 km/h', n0],
+    medie: ['Curve medie', 'millesimi a giro', 'fra 120 e 200 km/h', n0], veloci: ['Curve veloci', 'millesimi a giro', 'sopra 200 km/h, nei giri di gara', n0],
     uscita: ['Uscita dalle curve', 'millesimi a giro', 'gas pieno sotto 230 km/h', n0], allungo: ['Allungo', 'millesimi a giro', 'gas pieno sopra 230 km/h', n0],
     m_piena: ['Spinta piena', 'metri a giro', 'più strada col massimo della batteria', n0], mj_ricarica: ['Ricarica a gas pieno', 'MJ a giro', 'ricarica di più in rettilineo', n2],
     m_alzata: ['Piede alzato', 'metri a giro', 'alza prima delle frenate', n0], box: ['Ai box', 'secondi a sosta', 'sosta più corta', n2],
     via: ['Al via', 'posti', 'guadagna posti al primo giro', n1], gomme: ['Gomme', 'millesimi al giro, per ogni giro di età', 'calano meno', n1],
     lungo: ['Sul rettilineo più lungo', '% della spinta', 'ci mette più energia', n1],
+    passo_gara: ['Dalla qualifica alla gara', 'millesimi a giro', 'in gara recupera', n0],
     alza: ['Risparmio: piede alzato', 'metri a giro', 'il pilota lascia il gas prima di frenare', n0], perde: ['Risparmio: velocità persa', 'km/h a giro', 'a gas pieno in fondo ai rettilinei', n0]
   };
   var SENZA = {                                            // perche' una classifica non c'e'
     no: 'le differenze fra squadre non superano quelle del caso, o cambiano da pista a pista. Non c\'è una classifica da mostrare.',
     'non deciso': 'le squadre si staccano, ma la classifica delle gare dispari non si ritrova nelle pari. Non la mostriamo.'
   };
-  function pallini(el, R, f, zero) {                             // stima (pallino) e intervallo al 95% (barra), dal più forte; a destra = di più
-    R = R.slice().sort(function (a, b) { return b.v[0] - a.v[0]; });
+  function pallini(el, R, f, zero, fermi) {                      // stima (pallino) e intervallo al 95% (barra), dal più forte; a destra = di più
+    if (!fermi) R = R.slice().sort(function (a, b) { return b.v[0] - a.v[0]; });
     var W = Math.max(280, el.clientWidth), l = 12 + 7 * Math.max.apply(null, R.map(function (z) { return z.nome.length; })), H = R.length * 24 + 24, lim = 1.06 * Math.max.apply(null, R.map(function (z) { return Math.max(Math.abs(z.v[1]), Math.abs(z.v[2])); }));
     var x = function (v) { return l + (v + lim) / (2 * lim) * (W - l - 54); }, p = Math.pow(10, Math.floor(Math.log10(lim))), t = lim / p >= 5 ? 5 * p : lim / p >= 2 ? 2 * p : p;
     var s = '<g class="grid">' + [-t, 0, t].map(function (v) { return '<line x1="' + x(v) + '" x2="' + x(v) + '" y1="2" y2="' + (H - 20) + '"' + (v ? '' : ' class="zero"') + '/>'; }).join('') + '</g>';
@@ -430,6 +432,7 @@
   var FRASI = {                                            // cosa vuol dire distinguersi, in piu' e in meno
     m_piena: ['tiene la spinta piena più a lungo', 'smette prima di spingere al massimo'], mj_ricarica: ['ricarica di più a gas pieno', 'ricarica di meno a gas pieno'],
     lungo: ['mette più energia sul rettilineo più lungo', 'mette meno energia sul rettilineo più lungo'],
+    passo_gara: ['in gara è più forte che in qualifica', 'in qualifica è più forte che in gara'],
     alza: ['in gara alza il piede di più prima di frenare', 'in gara alza il piede di meno'], perde: ['in gara perde più velocità in fondo ai rettilinei', 'in gara tiene la velocità fino in fondo']
   };
   function scheda(el) {                                    // una squadra in tutte le classifiche, solo dove si distingue dalle altre
@@ -443,6 +446,8 @@
       if (FRASI[m.id]) L.stile.push('<li><b>' + FRASI[m.id][su ? 0 : 1].replace(/^./, function (x) { return x.toUpperCase(); }) + '</b><br>' + valore + '</li>');
       else L[su ? 'piu' : 'meno'].push('<li><b>' + k[0] + '</b>, ' + posto + 'ª su ' + T.length + '<br>' + valore + '</li>');
     });
+    var mot = (IND.studi.motori || {})[st.sq];             // solo chi si fa il motore, o ha l'esclusiva: agli altri la classifica dei motori
+    if (mot && (mot[1] > 0 || mot[2] < 0)) L[mot[1] > 0 ? 'piu' : 'meno'].push('<li><b>Motore ' + MOTORI[st.sq] + '</b><br>' + segno(mot[0], n0) + ' kW alle ruote</li>');
     var col = function (titolo, v) { return '<div><h3>' + titolo + '</h3>' + (v.length ? '<ul class="punti">' + v.join('') + '</ul>' : '<p class="note">Niente che superi l\'errore.</p>') + '</div>'; };
     el.innerHTML = '<div class="block-head"><div><h2>La scheda di una squadra</h2><p class="lead">Solo dove si distingue dalle altre, su tutta la stagione.</p></div><div class="scelte"><select class="sel" id="t-sq" aria-label="Squadra">'
       + T.map(function (s) { return '<option value="' + esc(s) + '"' + (s === st.sq ? ' selected' : '') + '>' + esc(sq(s)) + '</option>'; }).join('') + '</select></div></div><div class="carte">'
@@ -460,6 +465,12 @@
         var k = MISURE[m.id]; return k[0].toLowerCase() + ' ' + segno(m.squadre[r[0]][0], k[3]) + ' contro ' + segno(clienti(m, r), k[3]) + ' ' + k[1].replace(' a giro', '');
       }).join('; ') + '.</li>';
     }).join('') + '</ul><p class="note">' + (tutte ? 'Le tre squadre ufficiali ricaricano a gas pieno più dei loro clienti, che hanno lo stesso motore. ' : '') + 'È un fatto del 2026, non una prova: le squadre ufficiali con dei clienti sono solo tre.</p>';
+  }
+  var MOTORI = { 'Aston Martin': 'Honda', Audi: 'Audi', Ferrari: 'Ferrari', Mercedes: 'Mercedes', 'Red Bull Racing': 'Red Bull Ford' };
+  function potenza() {                                     // studio 10: il motore termico, per costruttore
+    return IND.studi.motori ? '<section class="block"><div class="due"><div class="col"><h2>Quanto spinge il motore</h2><p class="lead">Potenza del motore termico alle ruote, contro la mediana delle squadre. In gara, nei tratti dove la batteria è ferma a zero o al massimo.</p>'
+      + '<p>Honda e Audi sono staccate. Red Bull Ford, Mercedes e Ferrari sono troppo vicine per metterle in ordine.</p><p class="note">Il conto è prudente: tira ogni stima verso la media, quindi le distanze vere possono essere più grandi. <a href="#studi/motori">Come l\'abbiamo misurato</a></p></div>'
+      + '<div class="col"><p class="tit">kW alle ruote in più o in meno</p><div class="chart" id="t-mot"></div></div></div></section>' : '';
   }
   function software() {                                    // studio 6: a che velocita' e in che settore va l'energia
     var X = IND.studi.software; if (!X) return '';
@@ -503,15 +514,16 @@
     }
   }
   function squadreForti(el) {
-    var S = IND.studi, GRUPPI = [['Dove è forte ogni macchina', ['frenate', 'lente', 'medie', 'veloci', 'uscita', 'allungo'], 'Tempo in qualifica in sei tipi di pista, tolto quanto la macchina è veloce in generale. A destra i punti forti, a sinistra quelli deboli.'],
+    var S = IND.studi, GRUPPI = [['Dove è forte ogni macchina', ['frenate', 'lente', 'medie', 'veloci', 'uscita', 'allungo'], 'Tempo in sei tipi di pista, tolto quanto la macchina è veloce in generale. A destra i punti forti, a sinistra quelli deboli. Tutto dalla qualifica, tranne le curve veloci: lì la prova passa solo nei giri di gara.'],
       ['Come usano la batteria', ['m_piena', 'mj_ricarica', 'lungo', 'm_alzata'], 'Le scelte del software in qualifica, contro la mediana delle squadre. Qui più o meno non vuol dire meglio o peggio.'],
-      ['In gara', ['box', 'via', 'gomme', 'alza', 'perde'], 'Le soste, la partenza, il calo delle gomme e il risparmio di energia, contro la media delle squadre. Nel risparmio più o meno non vuol dire meglio o peggio.']];
+      ['In gara', ['passo_gara', 'box', 'via', 'gomme', 'alza', 'perde'], 'Il passo, le soste, la partenza, il calo delle gomme e il risparmio di energia, contro la media delle squadre. Nel risparmio più o meno non vuol dire meglio o peggio.']],
+      NOTE = { frenate: '<b>Curve veloci</b>: in gara si fanno quasi a gas pieno, e chi spinge di più con la batteria lì va più forte. Non è solo questione di ali.', passo_gara: '<b>Dalla qualifica alla gara</b>: chi è lento in qualifica recupera più facilmente, perché davanti si gestisce. Il confronto più giusto è fra squadre vicine.' };
     var h = '<section class="block" id="t-scheda"></section>';
     GRUPPI.forEach(function (g) {
       var M = S.misure.filter(function (m) { return g[1].indexOf(m.id) >= 0; }), si = M.filter(function (m) { return m.squadre; }), no = M.filter(function (m) { return !m.squadre; });
       if (!M.length) return;
       h += '<section class="block"><h2>' + g[0] + '</h2><p class="lead">' + g[2] + '</p><div class="carte">' + si.map(function (m) { var k = MISURE[m.id]; return '<div><h3>' + k[0] + '</h3><p class="note">' + k[1] + ': ' + k[2] + '</p><div class="chart" id="t-m-' + m.id + '"></div></div>'; }).join('') + '</div>'
-        + Object.keys(SENZA).map(function (e) { var v = no.filter(function (m) { return m.esito === e; }); return v.length ? '<p class="note"><b>' + v.map(function (m) { return MISURE[m.id][0]; }).join(', ') + '</b>: ' + SENZA[e] + '</p>' : ''; }).join('') + (g[1][0] === 'm_piena' ? motori() : '') + '</section>' + (g[1][0] === 'm_piena' ? software() : '');
+        + Object.keys(SENZA).map(function (e) { var v = no.filter(function (m) { return m.esito === e; }); return v.length ? '<p class="note"><b>' + v.map(function (m) { return MISURE[m.id][0]; }).join(', ') + '</b>: ' + SENZA[e] + '</p>' : ''; }).join('') + (NOTE[g[1][0]] ? '<p class="note">' + NOTE[g[1][0]] + '</p>' : '') + (g[1][0] === 'm_piena' ? motori() : '') + '</section>' + (g[1][0] === 'm_piena' ? software() : g[1][0] === 'frenate' ? potenza() : '');
     });
     var st_ = S.stile.map(function (m) { return { id: m.id, c: m.coppie.filter(function (z) { return z[3] > 0 || z[4] < 0; }).map(function (z) { var a = z[2] > 0, v = a ? [z[2], z[3], z[4]] : [-z[2], -z[4], -z[3]]; return { nome: nm(a ? z[0] : z[1]) + ' su ' + nm(a ? z[1] : z[0]), v: v }; }) }; }).filter(function (m) { return m.c.length; });
     if (st_.length) h += '<section class="block"><h2>Lo stile dei piloti</h2><p class="lead">Due compagni hanno la stessa macchina: qui si vede dove uno guadagna sull\'altro, tolto quanto è più veloce in generale. Solo le differenze che non toccano lo zero.</p><div class="carte">' + st_.map(function (m) { return '<div><h3>' + MISURE[m.id][0] + '</h3><p class="note">' + MISURE[m.id][1] + '</p><div class="chart" id="t-s-' + m.id + '"></div></div>'; }).join('') + '</div></section>';
@@ -519,8 +531,9 @@
     el.innerHTML = h;
     scheda($('t-scheda'));
     disegnaSoftware();
-    S.misure.forEach(function (m) { if (m.squadre) pallini($('t-m-' + m.id), Object.keys(m.squadre).map(function (k) { return { nome: sq(k), v: m.squadre[k] }; }), MISURE[m.id][3], GRUPPI[2][1].indexOf(m.id) < 0 ? 'mediana' : 'media'); });
+    S.misure.forEach(function (m) { if (m.squadre) pallini($('t-m-' + m.id), Object.keys(m.squadre).map(function (k) { return { nome: sq(k), v: m.squadre[k] }; }), MISURE[m.id][3], GRUPPI[2][1].indexOf(m.id) < 1 ? 'mediana' : 'media'); });
     st_.forEach(function (m) { pallini($('t-s-' + m.id), m.c, MISURE[m.id][3], 'pari'); });
+    if (S.motori) pallini($('t-mot'), Object.keys(S.motori).map(function (k) { return { nome: MOTORI[k], v: S.motori[k] }; }), n1, 'mediana');
   }
   function scia(el) {                                      // quanto costa stare dietro, per distacco: 2026 e 2022-25
     var S = IND.studi.scia, W = Math.max(300, el.clientWidth), H = 230, m = { l: 48, r: 8, t: 12, b: 26 }, B = ['0-1 s', '1-2 s', '2-3 s', '3-4 s'];
@@ -659,5 +672,5 @@
     }).catch(function (e) { el.innerHTML = '<p class="errore">La telemetria non si è caricata (' + esc(e.message) + ').</p>'; });
   }
   var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(function () { if (!$('s-telemetria').hidden) ridisegna(); }, 200); });
-  window.TELEMETRIA = { apri: apri, scia: function (el, x) { var mio = IND; IND = x; scia(el); IND = mio; } };   // scia: per studi.js
+  window.TELEMETRIA = { apri: apri, pallini: pallini, motori: MOTORI, scia: function (el, x) { var mio = IND; IND = x; scia(el); IND = mio; } };   // per studi.js
 })();
