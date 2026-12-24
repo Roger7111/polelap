@@ -1,5 +1,5 @@
-/* studi.js - PoleLap, pagina Studi (24/12/2026): cinque domande con risposta, grafico, controlli e dubbi. I testi e i numeri fissi
-   vengono dagli esiti scritti in VALIDATION.md (studi 1-5); il resto da telemetria/indice.json. Si disegna quando si apre la
+/* studi.js - PoleLap, pagina Studi (24/12/2026): sei domande con risposta, grafico, controlli e dubbi. I testi e i numeri fissi
+   vengono dagli esiti scritti in VALIDATION.md (studi 1-7); il resto da telemetria/indice.json. Si disegna quando si apre la
    scheda, come telemetria.js. */
 'use strict';
 (function () {
@@ -49,6 +49,18 @@
     svg(el, W, H, s, 'Secondi guadagnati in curva contro secondi guadagnati in allungo, squadra per squadra: chi guadagna da una parte perde dall\'altra');
   }
 
+  function finestre(el) {                                  // studio 7: la finestra scritta prima e i giri veri delle prime soste, gare 2026
+    var F = IND.finestre, G = IND.gare.filter(function (g) { return F[g.gp]; }), W = Math.max(300, el.clientWidth), l = W < 420 ? 104 : 128, r = 8, H = G.length * 22 + 28, mx = 60, s = '';
+    var x = function (n) { return l + Math.min(n, mx) / mx * (W - l - r); };
+    G.forEach(function (g, i) {
+      var f = F[g.gp], y = 12 + i * 22;
+      s += '<text class="nome" x="0" y="' + (y + 4) + '">' + esc(gp(g.gp)) + '</text><rect class="fa" x="' + x(f[0]).toFixed(1) + '" y="' + (y - 7) + '" width="' + (x(f[1]) - x(f[0])).toFixed(1) + '" height="14" rx="3"/>'
+        + f[2].map(function (n) { return '<circle class="' + (n >= f[0] && n <= f[1] ? 'den' : 'fuo') + '" cx="' + x(n).toFixed(1) + '" cy="' + y + '" r="3.5"/>'; }).join('');
+    });
+    s += '<g class="ax">' + [10, 20, 30, 40, 50].map(function (n) { return '<text x="' + x(n) + '" y="' + (H - 4) + '" text-anchor="middle">' + n + '</text>'; }).join('') + '</g>';
+    svg(el, W, H, s, 'Per ogni gara del 2026 la finestra calcolata prima e il giro della prima sosta di ogni macchina');
+  }
+
   var STUDI = [
     { id: 'gomme', chip: 'Gomme', t: 'Quanto calano davvero le gomme?', r: 'Circa sei centesimi al giro. E nel 2026 la morbida non cala più delle altre.',
       testo: ['Ogni giro in più sulla stessa gomma costa tempo. Nelle gare asciutte del 2026 sono 0,064 secondi con la morbida, 0,069 con la media e 0,061 con la dura. Dal conto abbiamo tolto il carburante e i giri nel traffico.', 'Dal 2022 al 2025 la morbida calava molto di più, 0,091. Oggi è anche molto più usata: è montata nel 32% degli stint, contro il 19% del 2025 e il 12% del 2024.'],
@@ -60,8 +72,13 @@
       fig: [['Secondi persi per una sosta in gara normale', null, null, function (el) { barre(el, IND.gare.filter(function (g) { return g.pit; }).sort(function (a, b) { return a.pit - b.pit; }).map(function (g) { return [gp(g.gp), [[g.pit, 'q1']]]; }), n1, 'Costo di una sosta, pista per pista'); }]],
       come: 'Prendendo solo le stagioni prima, il valore di ogni pista prevede la stagione dopo meglio di un numero uguale per tutte: errore medio di 0,75 secondi contro 1,85 (gare 2019-21).',
       dubbi: ['L\'errore tipico su una pista è di 0,4 secondi, di più dove le soste sono poche.', 'L\'undercut nel 2026 non è dimostrato: in 28 tentativi il guadagno mediano è 0,8 secondi, ma potrebbe anche essere zero.', 'A Zandvoort e Singapore contano solo le soste dal 2025, quando il limite in corsia box è salito da 60 a 80 km/h.'], vai: ['#telemetria/circuito', 'Ogni pista, in Telemetria'] },
+    { id: 'finestre', chip: 'Quando si fermano', t: 'Si può dire prima quando si fermano?', r: 'Sì, con una finestra larga. E simulare la gara col computer non fa meglio che guardare le gare passate.',
+      testo: ['Prima della gara diciamo una finestra di giri che deve contenere la prima sosta otto volte su dieci. Abbiamo provato tre modi: tutte le gare passate, le stesse dando più peso a quelle sulla stessa pista, e un Monte Carlo che simula migliaia di gare con gomme, costo della sosta e safety car misurati.', 'Il modo più semplice non è stato battuto. La finestra va da un sesto a poco meno del 60% della gara: su 57 giri, dal 10 al 33. Per il numero di soste, invece, conta la pista: a Miami una sosta sola nel 72% dei casi, a Barcellona nel 13%.', 'Con le finestre calcolate dal 2022-25, nel 2026 ci sono cadute 281 prime soste su 318.'],
+      fig: [['Prime soste del 2026 e finestra calcolata prima, giri', null, null, finestre, 'In azzurro la finestra. In arancione le soste fuori: a Baku quasi tutti si sono fermati al giro 30 o 31, appena dopo.']],
+      come: 'La regola diceva di partire dal modo più semplice e di cambiarlo solo se un altro vinceva due volte: sul 2023-25 e poi sul 2020-21. Nel 2023-25 la finestra ha contenuto il 75% delle prime soste, nel 2020-21 l\'80%.',
+      dubbi: ['Per la prima sosta, dare più peso alla stessa pista va un po\' meglio in tutte le prove, ma non abbastanza da esserne sicuri. Lo riproviamo sulle gare del 2027.', 'Anche per il numero di soste la pista vince di poco.', 'Nel 2027 le gomme calano di più: le prime finestre potrebbero essere troppo lunghe. Dopo ogni gara diremo quante soste ci sono cadute.'], vai: ['#telemetria/circuito', 'La finestra di ogni pista'] },
     { id: 'batteria', chip: 'Batteria', t: 'Si può vedere la batteria di ogni squadra?', r: 'Sì, quando il pilota è a gas pieno. E ogni software ha il suo modo di usarla.',
-      testo: ['Le squadre non dicono quando usano la batteria. A gas pieno, però, la velocità dice quanta potenza arriva alle ruote. Tolti il motore termico e la resistenza dell\'aria, il resto è batteria.', 'Come si sa se è vero? Il regolamento fissa i livelli: 350 kW quando spinge al massimo, zero quando lavora solo il motore termico. Dove la potenza resta ferma deve stare lì, e ci sta 90 volte su 100.', 'L\'Alpine tiene la spinta piena 70 metri più della mediana, l\'Aston Martin 174 metri meno. Ferrari, Aston Martin, Audi, Red Bull e Mercedes ricaricano di più a gas pieno: la macchina rallenta a fine rettilineo e si ritrova energia per dopo.'],
+      testo: ['Le squadre non dicono quando usano la batteria. A gas pieno, però, la velocità dice quanta potenza arriva alle ruote. Tolti il motore termico e la resistenza dell\'aria, il resto è batteria.', 'Come si sa se è vero? Il regolamento fissa i livelli: 350 kW quando spinge al massimo, zero quando lavora solo il motore termico. Dove la potenza resta ferma deve stare lì, e ci sta 90 volte su 100.', 'L\'Alpine tiene la spinta piena 70 metri più della mediana, l\'Aston Martin 174 metri meno. Ferrari, Aston Martin, Audi, Red Bull e Mercedes ricaricano di più a gas pieno: la macchina rallenta a fine rettilineo e si ritrova energia per dopo.', 'Cambia anche la velocità a cui spingono. Racing Bulls, Red Bull, McLaren e Mercedes mettono di più in uscita di curva, Cadillac e Haas tengono l\'energia per la fine del rettilineo. In quale settore la mettono, invece, non è una firma: la stessa squadra cambia da pista a pista.'],
       fig: [['Dove cade la potenza della batteria quando resta ferma', null, null, gradini, 'Le qualifiche da Miami in poi, 110.000 letture. In grigio quelle lontane dai due livelli: in parte sono il massimo consentito sopra i 337 km/h, dove la FIA toglie potenza un po\' alla volta, in parte errori di lettura.']],
       come: 'Su giri simulati, dove la risposta è nota, l\'errore medio è di 21 kW. La potenza cala alla velocità massima che la FIA permette in 18 gare su 19. E la classifica delle squadre nelle gare dispari si ritrova nelle pari.',
       dubbi: ['In frenata e in curva la batteria lavora, ma da fuori non si vede.', 'Scia e vento spostano la lettura di qualche decina di kW.', 'In Australia la lettura è meno sicura che altrove: 59 volte su 100.'], vai: ['#telemetria/batteria', 'La batteria curva per curva'] },
@@ -71,7 +88,7 @@
       come: 'La classifica delle gare dispari si ritrova nelle pari quasi identica: correlazione 0,95 nelle curve lente, 0,98 nelle medie e in allungo. I due compagni di squadra si somigliano, quindi è la macchina e non chi la guida.',
       dubbi: ['Nelle curve veloci e in uscita di curva la prova non è passata: niente classifica.', 'È il carattere medio della stagione: gli aggiornamenti non si vedono.', 'Non sappiamo se aiuta a prevedere la qualifica dopo.'], vai: ['#telemetria/squadre', 'La scheda di ogni squadra'] },
     { id: 'dietro', chip: 'Stare dietro', t: 'Quanto costa stare dietro a un\'altra macchina?', r: 'Quattro decimi al giro se si è entro un secondo. Dai due secondi in poi, quasi niente.',
-      testo: ['Abbiamo confrontato i giri dello stesso pilota, nello stesso stint, quando comincia il giro vicino a un\'altra macchina e quando ha pista libera.', 'Entro un secondo perde 0,39 secondi al giro, fra uno e due 0,12. Più lontano la differenza sparisce. Dal 2022 al 2025 si perdeva ancora qualcosa a tre secondi, 0,12.'],
+      testo: ['Abbiamo confrontato i giri dello stesso pilota, nello stesso stint, quando comincia il giro vicino a un\'altra macchina e quando ha pista libera.', 'Entro un secondo perde 0,39 secondi al giro, fra uno e due 0,12. Più lontano la differenza sparisce. Dal 2022 al 2025 fra due e tre secondi si perdeva ancora 0,12.'],
       fig: [['Secondi persi al giro, per distacco dalla macchina davanti', '2026', '2022-25', function (el) { window.TELEMETRIA.scia(el, IND); }]],
       come: 'Che stare vicino costi lo dicono sia le gare dispari (0,23 secondi) sia le pari (0,60), sempre sopra lo zero.',
       dubbi: ['Se entro un secondo costi meno di prima non si può dire: le gare dispari dicono di sì, le pari di no.', 'Nel numero ci sono due cose insieme: l\'aria sporca e il tappo di una macchina più lenta davanti.'], vai: ['#telemetria/stagione', 'I numeri della stagione'] }
@@ -84,7 +101,7 @@
     el.innerHTML = '<p class="stato">Carico gli studi…</p>';
     fetch('telemetria/indice.json?_=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('indice.json: ' + r.status); return r.json(); }).then(function (x) {
       IND = x;
-      el.innerHTML = '<div class="intro"><p class="eyebrow">Studi</p><h1>Cosa abbiamo misurato</h1><p class="lead">Cinque domande sulla Formula 1 di oggi, con la risposta, i dati e i dubbi. La regola di ogni studio è scritta prima dei conti, e una seconda prova su gare mai guardate deve dire la stessa cosa.</p></div>'
+      el.innerHTML = '<div class="intro"><p class="eyebrow">Studi</p><h1>Cosa abbiamo misurato</h1><p class="lead">Sei domande sulla Formula 1 di oggi, con la risposta, i dati e i dubbi. La regola di ogni studio è scritta prima dei conti, e una seconda prova su gare mai guardate deve dire la stessa cosa.</p></div>'
         + '<div class="chips" id="st-indice" role="group" aria-label="Vai a uno studio">' + STUDI.map(function (s) { return '<button type="button" class="chip" data-k="' + s.id + '">' + s.chip + '</button>'; }).join('') + '</div>'
         + STUDI.map(function (s) {
           return '<article class="block studio" id="st-' + s.id + '"><h2>' + s.t + '</h2><p class="risposta">' + s.r + '</p><div class="two"><div>' + s.testo.map(function (p) { return '<p>' + p + '</p>'; }).join('')
