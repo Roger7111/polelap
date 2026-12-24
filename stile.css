@@ -112,6 +112,8 @@ small { font-size: 12.5px; }
 
 /* Tabelle */
 .tbl { overflow-x: auto; }
+.t .su { color: var(--bad); font-weight: 600; }
+.t .pil { white-space: nowrap; } .t .pil .sw { display: inline-block; vertical-align: -4px; margin-right: 9px; }
 table.t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .t th { font: 600 11.5px/1.25 var(--f-text); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
 .t td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -297,6 +299,7 @@ details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding
 .tiles.tre { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
 .scelte { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex-shrink: 0; max-width: 100%; }
 #t-corpo .tiles:not(.tre) { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+@media (min-width: 760px) { #t-corpo .tiles.sei:not(.tre) { grid-template-columns: repeat(3, 1fr); } }
 #t-corpo .chips { align-items: center; }
 #t-corpo .scelte + .chips { margin: 14px 0; }
 .chips.piccoli .chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; font-size: 13px; }
