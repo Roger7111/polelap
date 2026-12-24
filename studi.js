@@ -1,5 +1,5 @@
-/* studi.js - PoleLap, pagina Studi (24/12/2026): sei domande con risposta, grafico, controlli e dubbi. I testi e i numeri fissi
-   vengono dagli esiti scritti in VALIDATION.md (studi 1-7); il resto da telemetria/indice.json. Si disegna quando si apre la
+/* studi.js - PoleLap, pagina Studi (24/12/2026): sette domande con risposta, grafico, controlli e dubbi. I testi e i numeri
+   fissi vengono dagli esiti scritti in VALIDATION.md (studi 1-8); il resto da telemetria/indice.json. Si disegna quando si apre la
    scheda, come telemetria.js. */
 'use strict';
 (function () {
@@ -91,7 +91,12 @@
       testo: ['Abbiamo confrontato i giri dello stesso pilota, nello stesso stint, quando comincia il giro vicino a un\'altra macchina e quando ha pista libera.', 'Entro un secondo perde 0,39 secondi al giro, fra uno e due 0,12. Più lontano la differenza sparisce. Dal 2022 al 2025 fra due e tre secondi si perdeva ancora 0,12.'],
       fig: [['Secondi persi al giro, per distacco dalla macchina davanti', '2026', '2022-25', function (el) { window.TELEMETRIA.scia(el, IND); }]],
       come: 'Che stare vicino costi lo dicono sia le gare dispari (0,23 secondi) sia le pari (0,60), sempre sopra lo zero.',
-      dubbi: ['Se entro un secondo costi meno di prima non si può dire: le gare dispari dicono di sì, le pari di no.', 'Nel numero ci sono due cose insieme: l\'aria sporca e il tappo di una macchina più lenta davanti.'], vai: ['#telemetria/stagione', 'I numeri della stagione'] }
+      dubbi: ['Se entro un secondo costi meno di prima non si può dire: le gare dispari dicono di sì, le pari di no.', 'Nel numero ci sono due cose insieme: l\'aria sporca e il tappo di una macchina più lenta davanti.'], vai: ['#telemetria/stagione', 'I numeri della stagione'] },
+    { id: 'gara', chip: 'Scia ed energia in gara', t: 'Quanto aiuta la scia, e chi spende di più in gara?', r: 'A meno di un secondo la scia toglie circa un settimo della resistenza dell\'aria. A cinque secondi se ne sente ancora il 2%.',
+      testo: ['In gara la macchina davanti apre l\'aria: sul dritto chi segue ne trova di meno. L\'abbiamo misurato dove la batteria è ferma, così si vede solo la scia.', 'Chi passa a meno di un secondo ha anche l\'Overtake, cioè più batteria nel giro dopo. Lo usa: ma quanta energia vale di preciso resta incerto, da quasi niente a 0,2 MJ a giro.', 'Le squadre spendono in gara come in qualifica. Williams e Racing Bulls spingono di più, Aston Martin, Audi e Ferrari meno. In fondo alla gara si alza il piede un po\' meno che all\'inizio: pochi metri a giro.'],
+      fig: [['Resistenza tolta dalla macchina davanti, in percento, per distacco', null, null, function (el) { barre(el, [['Da 0,5 a 1 s', [[13.6, 'q1']]], ['Da 1 a 1,5 s', [[10.2, 'q1']]], ['Da 1,5 a 2 s', [[8.5, 'q1']]], ['Da 2 a 3 s', [[5.7, 'q1']]], ['Da 3 a 4 s', [[3.8, 'q1']]], ['Da 4 a 6 s', [[2.1, 'q1']]]], n1, 'Resistenza dell\'aria tolta dalla scia, per distacco'); }, 'Contro chi ha più di 6 secondi di pista libera. L\'incertezza è di circa due punti fino a un secondo e mezzo, di uno più lontano.']],
+      come: 'La scia si ritrova sia nelle gare dispari sia nelle pari, a ogni distacco, e un secondo conto fatto in un altro modo dà gli stessi numeri. Dove non c\'è nessuna regola, a un secondo e mezzo, il vantaggio dell\'Overtake sparisce, come deve.',
+      dubbi: ['La lettura della batteria in gara deve superare tre controlli: ci riesce in 14 gare su 21, ne volevamo 16. Per questo l\'energia giro per giro non la mostriamo.', 'Chi ha qualcuno alle spalle usa la batteria in modo diverso? Non si vede: se una differenza c\'è, è meno di 0,06 MJ a giro.', 'Sotto i 0,3 secondi non si legge: le macchine si affiancano.'], vai: ['#telemetria/stagione', 'Quanto costa stare dietro'] }
   ];
 
   function disegna() { STUDI.forEach(function (s) { s.fig.forEach(function (f, i) { f[3]($('st-' + s.id + '-' + i)); }); }); }
@@ -101,7 +106,7 @@
     el.innerHTML = '<p class="stato">Carico gli studi…</p>';
     fetch('telemetria/indice.json?_=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('indice.json: ' + r.status); return r.json(); }).then(function (x) {
       IND = x;
-      el.innerHTML = '<div class="intro"><p class="eyebrow">Studi</p><h1>Cosa abbiamo misurato</h1><p class="lead">Sei domande sulla Formula 1 di oggi, con la risposta, i dati e i dubbi. La regola di ogni studio è scritta prima dei conti, e una seconda prova su gare mai guardate deve dire la stessa cosa.</p></div>'
+      el.innerHTML = '<div class="intro"><p class="eyebrow">Studi</p><h1>Cosa abbiamo misurato</h1><p class="lead">Sette domande sulla Formula 1 di oggi, con la risposta, i dati e i dubbi. La regola di ogni studio è scritta prima dei conti, e una seconda prova su gare mai guardate deve dire la stessa cosa.</p></div>'
         + '<div class="chips" id="st-indice" role="group" aria-label="Vai a uno studio">' + STUDI.map(function (s) { return '<button type="button" class="chip" data-k="' + s.id + '">' + s.chip + '</button>'; }).join('') + '</div>'
         + STUDI.map(function (s) {
           return '<article class="block studio" id="st-' + s.id + '"><h2>' + s.t + '</h2><p class="risposta">' + s.r + '</p><div class="two"><div>' + s.testo.map(function (p) { return '<p>' + p + '</p>'; }).join('')
