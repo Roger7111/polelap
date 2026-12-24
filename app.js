@@ -668,6 +668,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
           }).join('') + '</tbody></table></div>'
           + '<p class="note">Degrado per giro: ' + ['SOFT', 'MEDIUM', 'HARD'].filter(function (m) { return ts.compounds[m]; }).map(function (m) { return { SOFT: 'morbida', MEDIUM: 'media', HARD: 'dura' }[m] + ' ' + nf2.format(ts.compounds[m].deg_per_lap) + ' s'; }).join(', ') + '.'
             + (daGare ? ' Mediana delle ultime 15 gare asciutte di ogni mescola, uguale per tutte le piste.' + (ts.nota ? ' ' + esc(ts.nota) : '') : '') + '</p>'
+            + (ts.finestra ? '<p class="note">Nelle gare asciutte dal 2022 la prima sosta arriva fra il giro ' + ts.finestra[0] + ' e il giro ' + ts.finestra[2] + ' otto volte su dieci. ' + (ts.soste_edizioni ? 'Su questa pista: ' : 'In media, su tutte le piste: ') + 'una sosta ' + pct(ts.soste_attese[0] + ts.soste_attese[1]) + ', due ' + pct(ts.soste_attese[2]) + ', tre o più ' + pct(ts.soste_attese[3]) + '.</p>' : '')
             + (daGare && ct ? '<p class="note">Quanto ci prende: in ' + ct.gare + ' gare asciutte dal 2020 al 2026 il numero di soste era giusto in ' + ct.giuste + '. Dire sempre «una sosta» ne avrebbe prese ' + ct.sempre_una + '. Nelle gare con una sosta sola, il giro indicato è di solito a ' + nf0.format(ct.errore_giri) + ' giri da quello vero.</p>' : ''));
       }
     }
