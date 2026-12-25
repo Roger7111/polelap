@@ -8,7 +8,7 @@
 :root {
   --bg: #FAFAFB; --surface: #FFFFFF; --sunk: #EFF1F4; --ink: #111318; --ink-2: #424956; --muted: #687080;
   --line: #E1E4E9; --line-2: #C9CED6;
-  --accent: #D3202A; --accent-ink: #FFFFFF; --accent-wash: #FCE9EA;
+  --accent: #D3202A; --accent-ink: #FFFFFF; --accent-wash: #FDEBEC;
   --s1: #2C5C9A; --s2: #C2562A; --track: #E5E8ED; --range: #9CB3D5;
   --good: #17784A; --good-wash: #E1F2E8; --bad: #B3261E; --bad-wash: #FBE6E4;
   --f-display: 'Saira Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
@@ -61,7 +61,7 @@ p, h1, h2, h3, ol, ul { margin: 0; }
 h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.06; text-wrap: balance; letter-spacing: -.005em; }
 h1 { font-size: clamp(36px, 6.2vw, 64px); }
 h2 { font-size: clamp(24px, 3.2vw, 32px); }
-h3 { font-size: 20px; }
+h3, .h3 { font-size: 20px; }
 .eyebrow { font: 600 12px/1.3 var(--f-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .lead { color: var(--ink-2); max-width: 64ch; }
 .note { font-size: 13px; color: var(--muted); max-width: 72ch; }
@@ -117,6 +117,7 @@ small { font-size: 12.5px; }
 table.t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .t th { font: 600 11.5px/1.25 var(--f-text); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
 .t td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.t thead td { border-color: var(--line-2); }
 .t tbody tr:hover td { background: var(--sunk); }
 .t .num { text-align: right; }
 .t .rk { width: 1%; color: var(--muted); font-size: 13px; white-space: nowrap; }
@@ -181,6 +182,7 @@ table.t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-
 .bl .f.b { background: var(--s2); }
 .bl .f.dim { background: var(--range); }
 .bl .mid { position: absolute; top: -3px; bottom: -3px; left: 50%; width: 1px; background: var(--line-2); }
+.bl .trk small { display: block; line-height: 12px; color: var(--muted); }
 .bl .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
 .key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
 .key span { display: inline-flex; align-items: center; gap: 6px; }
@@ -327,6 +329,7 @@ details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding
 .lb .scala i { width: 11px; height: 12px; }
 .lb .key { margin-left: 8px; }
 .key i.nl { height: 2px; background: var(--line-2); }
+.key i.vuoto { background: none; border: 2px solid var(--muted); border-radius: 50%; }
 .mappa svg { width: 100%; max-height: 440px; }
 .mappa path { fill: none; stroke-linejoin: round; }
 .mappa .pi0 { stroke: var(--line-2); stroke-width: 22; stroke-linecap: round; }
@@ -354,6 +357,10 @@ details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding
 .chart .sub { fill: var(--muted); font: 500 12px var(--f-text); }
 .chart .pt { fill: var(--ink); font: 600 19px var(--f-num, var(--f-text)); }
 .chart .pu { fill: var(--ink-2); fill-opacity: .3; }
+.salta { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-bottom: 8px; }
+.salta button { font: 500 14px/1.4 var(--f-text); color: var(--ink-2); background: none; border: 0; padding: 7px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
+.salta button:hover { color: var(--ink); text-decoration-color: currentColor; }
+#t-corpo h2 { scroll-margin-top: 84px; }
 .ord { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 6px 0; cursor: pointer; }
 .ord:hover, th[aria-sort="ascending"] .ord, th[aria-sort="descending"] .ord { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .t .cb { position: relative; } .t .cb b { position: relative; font-weight: 500; }
