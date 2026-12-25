@@ -851,9 +851,9 @@
     document.querySelectorAll('#t-sch [data-k]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === st.s)); });
     $('t-gp').value = String(st.r); $('t-gp').hidden = senzaGara();
     var el = $('t-corpo'); el.style.opacity = '';
-    try { DISEGNA[st.s](el); if (senzaGara()) salta(el); } catch (e) { el.innerHTML = '<p class="errore">Questa schermata non si è caricata (' + esc(e.message) + ').</p>'; }
+    try { DISEGNA[st.s](el); if (senzaGara()) salta(el); } catch (e) { el.innerHTML = '<p class="errore">Questa schermata non si è caricata: prova a ricaricare la pagina (' + esc(e.message) + ').</p>'; }
   }
-  function leggi(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ': ' + r.status); return r.json(); }); }
+  function leggi(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(url + ': ' + r.status); return r.json(); }); }
   function vai(r, s) {
     if (r !== st.r) st.evid = null;
     st.r = r; st.s = DISEGNA[s] ? s : SCHERMATE[0][0];
