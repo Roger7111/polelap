@@ -80,7 +80,8 @@ const D = {};        // i dati della pagina, caricati all'avvio
       + (mid ? '<span class="dot" style="left:' + x(mid) + '%"></span>' : '') + '</span><span class="v">P' + lo + '–P' + hi + '</span></div>';
   }
   function fascia(s) { var m = /P(\d+)\D+P(\d+)/.exec(s || ''); return m ? [+m[1], +m[2]] : [0, 0]; }
-  function barList(rows, opt) {   // rows: {lab, v, txt, cls, parts}; scala da 0 a opt.max, o divergente intorno a 0
+  var guida = window.PAROLE.guida;
+  function barList(rows, opt) {   // rows: {lab, v, txt, cls, parts, t: tacca di confronto}; scala da 0 a opt.max, o divergente intorno a 0
     opt = opt || {};
     return '<div class="bl">' + rows.map(function (r) {
       var trk;
@@ -94,7 +95,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
           left += w2; return w2 > 0 ? s : '';
         }).join('');
       } else {
-        trk = '<span class="f r ' + (r.cls || '') + '" style="left:0;width:' + Math.max(0, Math.min(100, r.v / opt.max * 100)) + '%"></span>';
+        trk = '<span class="f r ' + (r.cls || '') + '" style="left:0;width:' + Math.max(0, Math.min(100, r.v / opt.max * 100)) + '%"></span>' + (r.t == null ? '' : '<span class="tacca" style="left:' + Math.max(0, Math.min(100, r.t / opt.max * 100)) + '%"></span>');
       }
       return '<div class="row"><span class="lab">' + r.lab + '</span><span class="trk">' + trk + '</span><span class="val">' + r.txt + '</span></div>';
     }).join('') + '</div>';
@@ -178,6 +179,8 @@ const D = {};        // i dati della pagina, caricati all'avvio
     if (D.formato === 'sprint' && (D.sq_griglia || []).length) bottoni.push(['sq', 'Qualifica sprint']);
     h += '<div class="block"><div class="block-head"><div><h2>' + (finita ? 'Previsione e risultato' : 'Le probabilità') + '</h2><p class="lead" id="pred-lead"></p></div>';
     h += (bottoni.length > 1 ? '<div class="seg" role="group" aria-label="Sessione" id="seg-sess">' + bottoni.map(function (b) { return '<button type="button" data-k="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div>' : '') + '</div>';
+    var fav = rp[0] || {}, cento = Math.round(100 * (fav.p_win || 0));
+    h += guida(['<b>Vittoria</b> e <b>Podio</b>: quanto è probabile, su cento.', '<b>Fascia 80%</b>: i posti dove il pilota finisce otto volte su dieci. Il punto è la posizione media.', 'Una fascia larga vuol dire gara incerta. Chi si ritira conta in fondo, quindi pesa anche il rischio di fermarsi.'], cento > 5 ? esc(nm(fav.driver)) + ' al ' + pct(fav.p_win) + ' vuol dire che su cento gare come questa ne vince circa ' + cento + ', e le altre ' + (100 - cento) + ' le vince qualcun altro.' : '');
     h += '<div class="chips" id="scen" role="group" aria-label="Scenario della gara"></div>';
     h += '<div class="chips" id="ord" role="group" aria-label="Ordine della tabella" hidden><span class="note" style="align-self:center">Ordina per</span>'
       + '<button type="button" class="chip" data-k="arrivo">Arrivo medio</button><button type="button" class="chip" data-k="vittoria">Vittoria</button></div>';
@@ -411,7 +414,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
       });
     });
     sceltoP = sceltoP || (ds[0] || {}).driver;
-    h += '<div class="block"><div class="block-head"><div><h2>Punti dei piloti, gara dopo gara</h2><p class="lead">Punti accumulati, gare e sprint in ordine. La linea colorata è quella del pilota scelto.</p></div></div>';
+    h += '<div class="block"><div class="block-head"><div><h2>Punti dei piloti, gara dopo gara</h2><p class="lead">I punti messi insieme fino a quel momento, gare e sprint in ordine. Dove la linea sale ripida il pilota ha vinto molto, dove è piatta non ha fatto punti. Tocca un nome per metterlo in evidenza.</p></div></div>';
     h += chipsHtml('sel-p', ds.slice(0, 8).map(function (r) { return [r.driver, nm(r.driver)]; }), 'Pilota da evidenziare');
     h += '<div class="chart" id="pts"></div><details><summary>Vedi i numeri gara per gara</summary><div class="tbl"><table class="t" id="pts-t"></table></div></details></div>';
 
@@ -431,6 +434,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
       h += chipsHtml('sel-c', cs.slice(0, 8).map(function (r) { return [r.team, sq(r.team)]; }), 'Squadra da evidenziare') + '<div class="chart" id="pts-c"></div></div>';
     }
 
+    h += '<div id="storia"></div>';
     if (!via && cal[0]) h = testa + '<p class="lead">La classifica comincia dopo la prima gara: ' + esc(gp(cal[0].name)) + ', ' + dataBreve(cal[0].date) + '.</p>';
     var vinc = {}, spr = {};
     (D.race_history || []).forEach(function (r) { (r.type === 'sprint' ? spr : vinc)[gp(r.race)] = r.winner; });
@@ -447,6 +451,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
     $('s-campionato').innerHTML = h;
     suClic('an-c', passa); premuto('an-c', anno);
     if (!via) return;
+    j('data/storia.json').then(function (x) { if ($('storia') && String(x.stagione) === anno) storia(x); }).catch(niente);
 
     var tutti = false;
     function piloti() {
@@ -465,7 +470,45 @@ const D = {};        // i dati della pagina, caricati all'avvio
     suClic('sel-p', function (k) { sceltoP = k; disegnaCampionato(); });
     suClic('sel-c', function (k) { sceltoC = k; disegnaCampionato(); });
   }
+  /* Il 2026 accanto alle altre stagioni: conteggi dal 1950 (storia.py, dati f1db) */
+  function per(a, b) { return nf0.format(100 * a / b) + '%'; }
+  function storia(X) {
+    var a = X.stagione, g = X.giovani, d = X.da_dietro, V = X.vincitori, rec = Object.keys(V).reduce(function (m, k) { return V[k] > V[m] ? k : m; }), KO = X.ritiri, anni = Object.keys(KO), qui = KO[a];
+    var cosi = anni.filter(function (k) { return +k < a && KO[k] >= qui; }).pop(), mio = d.findIndex(function (z) { return z[1] === a; }), T = [];
+    if (g[0][1] === a) T.push(['Campione più giovane di sempre', Math.floor(g[0][2]) + ' <small>anni</small>', esc(g[0][0]) + '. Prima di lui ' + esc(g[1][0]) + ', ' + Math.floor(g[1][2]) + ' anni nel ' + g[1][1] + '.']);
+    if (X.connazionale && a - X.connazionale[1] >= 20) T.push(['Un italiano campione dopo', (a - X.connazionale[1]) + ' <small>anni</small>', 'L\'ultimo era ' + esc(X.connazionale[0]) + ', nel ' + X.connazionale[1] + '.']);
+    if (mio >= 0) T.push(['Vittoria da più indietro', d[mio][3] + '° <small>in griglia</small>', esc(d[mio][0]) + ', ' + esc(d[mio][2]) + '. ' + (mio ? 'Nella storia ' + (mio === 1 ? 'solo ' + esc(d[0][0]) + ' ha' : mio + ' piloti hanno') + ' vinto da più indietro: ' + d[0][3] + '° a ' + esc(d[0][2]) + ', nel ' + d[0][1] + '.' : 'È il record di sempre.')]);
+    T.push(['Vincitori diversi', String(V[a]), 'Erano ' + V[a - 1] + ' nel ' + (a - 1) + ' e ' + V[a - 2] + ' nel ' + (a - 2) + '. Il record è ' + V[rec] + ', nel ' + rec + '.']);
+    T.push(['Titolo piloti deciso', X.deciso[1] - X.deciso[0] + ' <small>gare prima della fine</small>', 'Alla gara ' + X.deciso[0] + ' su ' + X.deciso[1] + '.']);
+    T.push(['Macchine ferme prima del traguardo', nf0.format(qui) + '<small>%</small>', 'Nel ' + (a - 1) + ' erano il ' + nf0.format(KO[a - 1]) + '%.' + (cosi ? ' Tante così non si vedevano dal ' + cosi + '.' : '')]);
+    var M = X.mondiale['dal 1950'], M2 = X.mondiale['dal 1991'], Q = ['Dopo la prima gara', 'A un quarto', 'A metà stagione', 'A tre quarti', 'Quasi alla fine'], meta = M[2];
+    $('storia').innerHTML = '<section class="block"><h2>Il ' + a + ' nella storia</h2><div class="tiles sei">' + T.map(function (z) { return '<div class="tile"><span class="l">' + z[0] + '</span><span class="val">' + z[1] + '</span><span class="d">' + z[2] + '</span></div>'; }).join('') + '</div></section>'
+      + '<div class="block two"><section><h2>Chi è primo a metà vince il mondiale?</h2><p class="lead">Di solito sì: ' + meta[1] + ' volte su ' + meta[2] + ' dal 1950.</p>'
+      + guida(['La barra dice quante volte su cento chi era primo in quel momento ha poi vinto il titolo.', 'La tacca è lo stesso conto dal 1991 a oggi.', 'È un conteggio, non una previsione: ogni stagione ha la sua storia.'])
+      + barList(M.map(function (z, i) { return { lab: Q[i], v: z[1] / z[2], t: M2[i][1] / M2[i][2], txt: per(z[1], z[2]) }; }), { max: 1 }) + '<div class="key"><span><i></i>dal 1950</span><span><i class="tc"></i>dal 1991</span></div></section>'
+      + '<section><h2>Quante macchine si fermano</h2><p class="lead">Negli anni Ottanta una su due non arrivava in fondo. Oggi circa una su sei.</p>'
+      + guida(['Ogni punto è una stagione: più è in alto, più macchine si sono ritirate, su cento partite.', 'Contano guasti e incidenti. Chi si ferma negli ultimi giri conta come fermo, anche se resta in classifica.'])
+      + '<div class="chart" id="ritiri"></div></section></div><p class="note" style="margin-top:14px">Dal 1950, conteggi di PoleLap sui dati di <a href="https://github.com/f1db/f1db" target="_blank" rel="noopener">f1db</a> (licenza CC BY 4.0). La 500 Miglia di Indianapolis, che negli anni Cinquanta valeva per il mondiale, non conta per le vittorie da più indietro.</p>';
+    RITIRI = KO; disegnaRitiri();
+  }
+  var RITIRI = null;
+  function disegnaRitiri() {                               // una linea sola, 1950-oggi
+    var el = $('ritiri'); if (!el || !RITIRI || !el.clientWidth) return;
+    var A = Object.keys(RITIRI).map(Number), W = el.clientWidth, H = 230, m = { l: 40, r: 44, t: 14, b: 26 }, a0 = A[0], a1 = A[A.length - 1];
+    var x = function (a) { return m.l + (a - a0) / (a1 - a0) * (W - m.l - m.r); }, y = function (v) { return m.t + (1 - v / 70) * (H - m.t - m.b); };
+    var s = '<g class="grid">' + [0, 20, 40, 60].map(function (v) { return '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>'; }).join('') + '</g><g class="ax">' + [0, 20, 40, 60].map(function (v) { return '<text x="' + (m.l - 7) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '%</text>'; }).join('')
+      + [1950, 1970, 1990, 2010].concat(a1).map(function (a) { return '<text x="' + x(a) + '" y="' + (H - 6) + '" text-anchor="middle">' + a + '</text>'; }).join('') + '</g><path class="ln" style="stroke:var(--s1);stroke-width:2" d="' + A.map(function (a, i) { return (i ? 'L' : 'M') + x(a).toFixed(1) + ' ' + y(RITIRI[a]).toFixed(1); }).join('') + '"/><circle cx="' + x(a1) + '" cy="' + y(RITIRI[a1]) + '" r="4.5" fill="var(--s1)"/><text class="lab" x="' + (x(a1) + 9) + '" y="' + (y(RITIRI[a1]) + 4) + '">' + nf0.format(RITIRI[a1]) + '%</text>';
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" height="' + H + '" role="img" aria-label="Macchine ritirate su cento partite, dal ' + a0 + ' al ' + a1 + '">' + s + '<line class="xh" y1="' + m.t + '" y2="' + (H - m.b) + '" visibility="hidden"/></svg><div class="tip" hidden></div>';
+    var xh = el.querySelector('.xh'), tip = el.querySelector('.tip');
+    el.onpointermove = el.onpointerdown = function (ev) {
+      var a = Math.max(a0, Math.min(a1, Math.round(a0 + (ev.clientX - el.getBoundingClientRect().left - m.l) / (W - m.l - m.r) * (a1 - a0))));
+      xh.setAttribute('x1', x(a)); xh.setAttribute('x2', x(a)); xh.setAttribute('visibility', 'visible'); tip.hidden = false;
+      tip.innerHTML = '<b>' + a + '</b><br>' + nf0.format(RITIRI[a]) + ' ferme su 100'; tip.style.left = Math.max(60, Math.min(W - 60, x(a))) + 'px'; tip.style.top = y(RITIRI[a]) + 'px';
+    };
+    el.onpointerleave = function () { tip.hidden = true; xh.setAttribute('visibility', 'hidden'); };
+  }
   function disegnaCampionato() {
+    disegnaRitiri();
     if (!$('pts')) return;
     premuto('sel-p', sceltoP);
     grafico($('pts'), SERIE_P, sceltoP, nm, function (i) { return 'Evento ' + i; });
@@ -479,15 +522,25 @@ const D = {};        // i dati della pagina, caricati all'avvio
   function renderTrack() {
     var ma = D.model_accuracy || {}, ra = ma.race || {}, qa = ma.quali || {}, scd = ma.scorecard || {}, cb = D.calibration, ps = D.pace_skill, phs = D.pace_hist;
     var h = '<div class="intro"><p class="eyebrow">Track record ' + anno + '</p><h1>Quanto ci azzecchiamo</h1>'
-      + '<p class="lead">Ogni previsione viene congelata prima della sessione e pubblicata su GitHub con l\'impronta SHA-256 di ogni file. La data è quella del commit: non la mettiamo noi, e dopo non si cambia niente.</p></div>' + stagioni('an-t');
+      + '<p class="lead">Ogni previsione viene pubblicata su GitHub prima della sessione, con la data. Dopo non la possiamo cambiare: qui sotto c\'è com\'è andata, comprese quelle sbagliate.</p></div>' + stagioni('an-t');
     h += '<div class="tiles" style="margin-top:28px">';
     if (ra.total) {
       h += '<div class="tile"><span class="l">Vincitore previsto</span><span class="val">' + ra.win_hits + ' <small>su ' + ra.total + ' gare</small></span><span class="d">' + ra.win_pct + '% delle gare</span></div>';
       h += '<div class="tile"><span class="l">Vincitore fra i nostri primi tre</span><span class="val">' + ra.podium_hits + ' <small>su ' + ra.total + '</small></span><span class="d">' + ra.podium_pct + '% delle gare</span></div>';
     }
     if (qa.total) h += '<div class="tile"><span class="l">Pole prevista</span><span class="val">' + qa.pole_hits + ' <small>su ' + qa.total + ' qualifiche</small></span><span class="d">fra i primi tre ' + qa.top3_hits + ' volte su ' + qa.total + '</span></div>';
-    if (scd.mae_avg != null) h += '<div class="tile"><span class="l">Errore medio sull\'arrivo</span><span class="val">' + nf1.format(scd.mae_avg) + ' <small>posizioni</small></span><span class="d">ordine d\'arrivo: correlazione ' + nf2.format(scd.spearman_avg) + ' su ' + scd.races + ' gare</span></div>';
+    if (scd.mae_avg != null) h += '<div class="tile"><span class="l">Errore medio sull\'arrivo</span><span class="val">' + nf1.format(scd.mae_avg) + ' <small>posizioni</small></span><span class="d">di quanto si sposta in media un pilota, su ' + scd.races + ' gare. Correlazione ' + nf2.format(scd.spearman_avg) + '</span></div>';
     h += '</div>';
+
+    var TA = ma.taratura;
+    if (TA && TA.length) {
+      var q50 = TA.filter(function (z) { return z[0] < 0.5 && z[1] > 0.5; })[0], quante = TA.reduce(function (s, z) { return s + z[2]; }, 0);
+      h += '<div class="block"><h2>Quando diciamo 30%, succede tre volte su dieci?</h2><p class="lead">' + (q50 ? 'È la prova più importante per una previsione. Un esempio: ' + q50[2] + ' volte avevamo detto circa ' + pct(q50[3]) + ', ed è successo ' + q50[4] + ' volte.' : '') + '</p>'
+        + guida(['Prendiamo tutte le probabilità congelate prima della gara: vittoria, podio e arrivo fra i primi dieci. Le mettiamo in gruppi, da quelle quasi impossibili a quelle quasi sicure.', 'La barra dice quante volte è successo davvero, la tacca quanto avevamo detto in media.', 'Se barra e tacca finiscono nello stesso punto, le probabilità sono giuste. Barra più corta: eravamo troppo ottimisti. Più lunga: troppo prudenti.'], 'Chi dice sempre «30%» e ci prende tre volte su dieci non sbaglia, anche se sette volte la cosa non succede.')
+        + '<div class="mezza">' + barList(TA.map(function (z) { return { lab: 'Dicevamo ' + (z[0] < 0.01 ? 'meno del ' + nf0.format(100 * z[1]) + '%' : z[1] > 0.99 ? 'più dell\'' + nf0.format(100 * z[0]) + '%' : nf0.format(100 * z[0]) + '-' + nf0.format(100 * z[1]) + '%'), v: z[4] / z[2], t: z[3], txt: z[4] + ' su ' + z[2] }; }), { max: 1 }).replace('class="bl"', 'class="bl tara"') + '</div>'
+        + '<div class="key"><span><i></i>quante volte è successo</span><span><i class="tc"></i>quanto dicevamo</span></div>'
+        + '<p class="note">' + quante + ' probabilità di ' + scd.frozen_count + ' gare, tutte prese dai file congelati dopo la qualifica. Quelle della stessa gara vanno insieme, quindi con così poche gare i numeri ballano ancora.</p></div>';
+    }
 
     var gare = (ra.races || []).slice().reverse();
     if (gare.length) {
@@ -506,12 +559,12 @@ const D = {};        // i dati della pagina, caricati all'avvio
       h += '<div class="block two">';
       if (cb && cb.win) {
         var n92 = ((cb.metodo || '').match(/(\d+) gare/) || [0, ''])[1];
-        h += '<div><h2>Probabilità calibrate</h2><p class="lead">Prova su ' + (n92 ? n92 + ' gare' : 'gare') + ' delle stagioni passate, senza dati dal futuro: di quanto l\'errore del modello (Brier) è più basso di quello di una previsione che dà a tutti la stessa probabilità.</p>';
-        h += barList([['Vittoria', cb.win], ['Podio', cb.podium], ['Prime 10', cb.top10]].filter(function (x) { return x[1]; }).map(function (x) { return { lab: x[0], v: x[1].skill, txt: nf0.format(x[1].skill * 100) + '% meglio' }; }), { max: 0.5 });
-        h += '<p class="note">Quando diciamo 30%, l\'evento deve succedere circa 3 volte su 10.</p></div>';
+        h += '<div><h2>Meglio che tirare a caso?</h2><p class="lead">Sì, di circa un terzo. È la prova su ' + (n92 ? n92 + ' gare' : 'gare') + ' delle stagioni passate, fatta senza dati dal futuro.</p>' + guida(['Il confronto è con chi dà a tutti i piloti la stessa probabilità.', 'La barra dice di quanto il nostro errore è più piccolo del suo. L\'errore si misura col punteggio di Brier.']);
+        h += barList([['Vittoria', cb.win], ['Podio', cb.podium], ['Prime 10', cb.top10]].filter(function (x) { return x[1]; }).map(function (x) { return { lab: x[0], v: x[1].skill, txt: nf0.format(x[1].skill * 100) + '%' }; }), { max: 0.5 }) + '<p class="note">Di quanto sbagliamo meno.</p>';
+        h += '</div>';
       }
       if (ps && ps.season) {
-        h += '<div><h2>Il passo di gara</h2><p class="lead">Quanto l\'ordine di passo previsto somiglia a quello vero: 1 vuol dire identico. Nel ' + ((ps.metodo || '').match(/20\d\d$/) || [anno])[0] + ' ' + nf2.format(ps.season.spearman_pace) + ' su ' + ps.season.n_gare + ' gare'
+        h += '<div><h2>Il passo di gara</h2><p class="lead">Sappiamo dire prima chi sarà veloce in gara? 1 vuol dire ordine identico a quello vero, 0 nessun legame. Nel ' + ((ps.metodo || '').match(/20\d\d$/) || [anno])[0] + ' ' + nf2.format(ps.season.spearman_pace) + ' su ' + ps.season.n_gare + ' gare'
           + (phs && phs.spearman_pace != null ? '; nella prova sulle stagioni passate ' + nf2.format(phs.spearman_pace) + ' su ' + phs.n_gare : '') + '.</p>';
         h += barList((ps.gare || []).slice().reverse().map(function (g) { return { lab: esc(gp(g.race)), v: Math.max(0, g.spearman_pace), txt: nf2.format(g.spearman_pace) }; }), { max: 1 });
         h += '</div>';
@@ -569,24 +622,38 @@ const D = {};        // i dati della pagina, caricati all'avvio
 
   function disegnaSC(x) {                                  // SC e VSC misurate dal 2018 (P2, studio 2): stima e intervallo, pista per pista
     var L = x.gare.slice().sort(function (a, b) { return b.sc[0] - a.sc[0]; }), c = function (v) { return (100 * v).toFixed(0) + '%'; };
-    $('a-sc-corpo').innerHTML = '<p class="note">Quante volte esce la safety car, o la virtual safety car, sulle piste del 2026. Contate tutte le gare dal 2018. La barra è l\'intervallo al 95%: ogni pista ha poche gare, quindi si prevede poco.</p>'
+    $('a-sc-corpo').innerHTML = '<p class="lead">Quanto è probabile che esca, anche virtuale, su ogni pista del 2026. Contate tutte le gare dal 2018.</p>' + guida(['Il pallino è la stima, la barra l\'intervallo al 95%: dentro c\'è quasi di sicuro il valore vero.', 'Le barre sono larghe perché ogni pista ha poche gare. Fra una pista e l\'altra le differenze sicure sono poche.', 'Accanto alla percentuale c\'è il conto: in quante gare è uscita, su quante corse.'], L[0].sc[1] === L[0].sc[2] ? 'In ' + esc(gp(L[0].gp)) + ' è uscita ' + L[0].sc[1] + ' volte su ' + L[0].sc[2] + ', ma non diciamo 100%: con così poche gare la stima resta più prudente, ' + c(L[0].sc[0]) + '.' : '')
       + '<div class="bl scm">' + L.map(function (g) {
         return '<div class="row"><span class="lab">' + esc(gp(g.gp)) + '</span><span class="trk"><span class="iv" style="left:' + c(g.sc[3]) + ';right:' + c(1 - g.sc[4]) + '"></span><span class="pt" style="left:' + c(g.sc[0]) + '"></span></span><span class="val"><b>' + c(g.sc[0]) + '</b> · ' + g.sc[1] + '/' + g.sc[2] + '</span></div>';
       }).join('') + '</div><p class="note">Con poche gare la stima resta vicina alla media di tutte le piste. Il modello delle previsioni usa una tabella sua: nelle prove, con questa, il podio veniva un po\' peggio.</p>';
   }
+  function disegnaStoria(X) {                              // quanto vale la griglia, e chi sta davanti: conteggi dal 2018
+    var K = X.periodi, P = X.griglia[0], O = X.griglia[1], somma = function (g, k, da, a) { var s = 0; for (var i = da; i <= a; i++) s += (g[i] || [])[k] || 0; return s; }, tot = somma(P, 1, 1, 20), oggi = somma(O, 1, 1, 20);
+    $('a-vince-c').innerHTML = '<p class="lead">Chi parte primo vince circa una volta su due: ' + P[1][1] + ' su ' + tot + ' nel ' + K[0] + ', ' + O[1][1] + ' su ' + oggi + ' nel ' + K[1] + '.</p>'
+      + guida(['La barra dice quante vittorie su cento sono arrivate da quella casella, nel ' + K[0] + '.', 'La tacca è lo stesso conto per il ' + K[1] + '.', 'È il punto di partenza di ogni previsione: chi parte ventesimo può vincere, ma quasi mai succede.'])
+      + barList([[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 10], [11, 20]].map(function (z) { var v = somma(P, 1, z[0], z[1]); return { lab: z[0] === z[1] ? z[0] + '°' : 'dal ' + z[0] + '° al ' + z[1] + '°', v: v / tot, t: somma(O, 1, z[0], z[1]) / oggi, txt: per(v, tot) }; }), { max: 0.7 }) + '<div class="key"><span><i></i>' + K[0] + '</span><span><i class="tc"></i>' + K[1] + '</span></div>';
+    var T = X.testa[0], U = X.testa[1], Q = ['Dopo il primo giro', 'A un quarto', 'A metà gara', 'A tre quarti', 'A un decimo dalla fine'];
+    $('a-testa-c').innerHTML = '<p class="lead">A metà gara chi è in testa vince ' + T[2][1] + ' volte su ' + T[2][2] + '. Nel ' + K[1] + ' è successo solo ' + U[2][1] + ' volte su ' + U[2][2] + '.</p>'
+      + guida(['La barra dice quante volte su cento chi era in testa in quel momento ha poi vinto la gara, nel ' + K[0] + '.', 'La tacca è il ' + K[1] + ', con ' + U[2][2] + ' gare: sono poche, la differenza può essere anche un caso.', 'Chi è in testa a metà gara a volte deve ancora fermarsi: per questo il numero non è più alto.'])
+      + barList(T.map(function (z, i) { return { lab: Q[i], v: z[1] / z[2], t: U[i][1] / U[i][2], txt: per(z[1], z[2]) }; }), { max: 1 }) + '<div class="key"><span><i></i>' + K[0] + '</span><span><i class="tc"></i>' + K[1] + '</span></div>';
+    $('a-arriva-c').innerHTML = '<p class="lead">Chi parte decimo di solito arriva ' + P[10][5] + '°, e otto volte su dieci fra il ' + P[10][4] + '° e il ' + P[10][6] + '°.</p>'
+      + guida(['Una riga per casella di partenza. «Arriva» è l\'arrivo di mezzo, lo stesso del pallino; la barra dice dove si finisce otto volte su dieci, nel ' + K[0] + '.', 'Chi si ritira conta in fondo: per questo le barre vanno molto a destra anche per chi parte davanti.', 'È lo stesso disegno della «Fascia 80%» nelle previsioni: serve a capire quanto è incerta una gara qualunque.'])
+      + '<div class="tbl"><table class="t"><thead><tr><th>Parte</th><th class="num">Arriva</th><th>Otto volte su dieci fra</th></tr></thead><tbody>' + Object.keys(P).map(function (g) { return '<tr><td class="num" style="text-align:left">' + g + '°</td><td class="num"><b>' + P[g][5] + '°</b></td><td>' + rcell(P[g][4], P[g][6], P[g][5], 20) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  }
   function renderAnalisi() {
-    var h = '', indice = [], squadraDi = {};
+    var h = '', indice = [], schede = {}, squadraDi = {};
     (D.race_prediction || []).forEach(function (r) { squadraDi[r.driver] = r.team; });
     function pannello(id, titolo, corpo, wide) {
       indice.push([id, titolo]);
-      return '<article class="panel' + (wide ? ' wide' : '') + '" id="' + id + '"><h2 class="h3">' + titolo + '</h2>' + corpo + '</article>';
+      return schede[id] = '<article class="panel' + (wide ? ' wide' : '') + '" id="' + id + '"><h2 class="h3">' + titolo + '</h2>' + corpo + '</article>';
     }
 
     var pg = (D.race_pace_gare || []).filter(function (g) { return (g.drivers || []).length; });
     if (!pg.length && D.race_pace && (D.race_pace.drivers || []).length) pg = [D.race_pace];
     if (pg.length) {
-      h += pannello('a-passo', 'Passo gara', '<label class="note" for="pg-sel">Distacco medio al giro dal più veloce, sui giri validi, corretto per il carburante. I primi 12.</label>'
-        + '<select class="sel" id="pg-sel">' + pg.map(function (g, i) { return '<option value="' + i + '">' + esc(gp(g.race)) + '</option>'; }).join('') + '</select><div id="pg"></div>');
+      h += pannello('a-passo', 'Passo gara', '<p class="lead">Quanti secondi al giro ha perso ognuno dal più veloce, nel ritmo di gara. I primi 12.</p>'
+        + guida(['Contano solo i giri normali: niente soste, safety car o giri rovinati.', 'Il peso della benzina è già tolto: a inizio gara la macchina è più pesante, quindi più lenta.', 'Andare forte non basta: una sosta sbagliata costa più di qualche decimo al giro.'], 'Due decimi al giro sembrano pochi, ma in cinquanta giri sono dieci secondi.')
+        + '<label class="note" for="pg-sel">Scegli la gara</label><select class="sel" id="pg-sel">' + pg.map(function (g, i) { return '<option value="' + i + '">' + esc(gp(g.race)) + '</option>'; }).join('') + '</select><div id="pg"></div>');
     }
 
     var gf = (D.grid_finish || []).filter(function (r) { return r.race; }), gare = [];
@@ -596,9 +663,8 @@ const D = {};        // i dati della pagina, caricati all'avvio
     var gr = Object.keys(acc).filter(function (k) { return acc[k].n >= 5; }).map(function (k) { return { d: k, v: acc[k].s / acc[k].n, team: acc[k].team }; }).sort(function (a, b) { return b.v - a.v; });
     if (gare.length) {
       var mg = Math.max.apply(null, gr.map(function (g) { return Math.abs(g.v); }).concat([1]));
-      h += pannello('a-griglia', 'Griglia → Arrivo', '<label class="note" for="gf-sel">Casella di partenza e posizione d\'arrivo, gara per gara.</label>'
-        + '<select class="sel" id="gf-sel">' + gare.map(function (g, i) { return '<option value="' + i + '"' + (i === gare.length - 1 ? ' selected' : '') + '>' + esc(gp(g)) + '</option>'; }).join('') + '</select><div class="tbl" id="gf"></div>'
-        + (gr.length ? '<p class="note">Media della stagione, solo le gare finite, piloti con almeno 5 gare:</p><div class="key"><span><i></i>posizioni guadagnate</span><span><i class="b"></i>perse</span></div>'
+      h += pannello('a-griglia', 'Griglia → Arrivo', '<p class="lead">Da dove è partito ognuno e dove è arrivato: chi ha guadagnato posti e chi ne ha persi.</p><label class="note" for="gf-sel">Scegli la gara</label><select class="sel" id="gf-sel">' + gare.map(function (g, i) { return '<option value="' + i + '"' + (i === gare.length - 1 ? ' selected' : '') + '>' + esc(gp(g)) + '</option>'; }).join('') + '</select><div class="tbl" id="gf"></div>'
+        + (gr.length ? '<p class="note">La media della stagione, nelle gare finite, per chi ne ha corse almeno 5. Chi parte in fondo ha più posti da guadagnare, e chi si ritira davanti ne regala a tutti: per questo quasi tutti sono sopra lo zero.</p><div class="key"><span><i></i>posizioni guadagnate</span><span><i class="b"></i>perse</span></div>'
           + barList(gr.map(function (g) { return { lab: sw(g.team) + esc(nm(g.d)), v: g.v, txt: (g.v > 0 ? '+' : g.v < 0 ? '−' : '') + nf1.format(Math.abs(g.v)) }; }), { max: mg, div: true }) : ''));
     }
 
@@ -608,7 +674,8 @@ const D = {};        // i dati della pagina, caricati all'avvio
         var v = stt.drivers[c] || [];
         return { d: c, v: v, m: media(v), zero: v.filter(function (x) { return x === 0; }).length };
       }).filter(function (r) { return r.m != null; }).sort(function (a, b) { return a.m - b.m; });
-      h += pannello('a-supertimes', 'Super Times', '<p class="note">Distacco in percentuale dal tempo più veloce del weekend, in qualunque sessione, gara per gara. ★ è il più veloce del weekend; più la cella è scura, più è vicino.</p>'
+      h += pannello('a-supertimes', 'Super Times', '<p class="lead">Quanto è andato vicino ognuno al giro più veloce del weekend, in qualunque sessione. Il migliore è ' + esc(nm(su[0].d)) + ': in media è a ' + nf2.format(su[0].m) + '% dal tempo migliore, e ' + su[0].zero + ' volte il migliore è stato lui.</p>'
+        + guida(['Una riga per pilota, una colonna per gara. Più la casella è scura, più è vicino al tempo migliore.', '★ vuol dire che il giro più veloce del weekend è il suo.', 'I numeri sono percentuali: su un giro di 80 secondi, 0,50 sono quattro decimi.'])
         + '<div class="tbl"><table class="hm"><thead><tr><td></td><th>Media</th><th title="Volte più veloce del weekend">★</th>' + cir.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>'
         + su.map(function (r) {
           return '<tr><th class="r">' + esc(nm(r.d)) + '</th><td class="io"><b>' + nf2.format(r.m) + '</b></td><td class="io">' + (r.zero || '') + '</td>' + r.v.map(function (x, i) {
@@ -624,14 +691,15 @@ const D = {};        // i dati della pagina, caricati all'avvio
         var v = et.map(function (t) { return ers.data[t][j]; }).filter(function (x) { return x != null; });
         return [Math.min.apply(null, v), Math.max.apply(null, v)];
       });
-      et = et.slice().sort(function (a, b) { return (ers.avg[b] || 0) - (ers.avg[a] || 0); });
-      h += pannello('a-ers', 'ERS Deployment', '<p class="note">Velocità massima allo speed trap in qualifica, in km/h, squadra per squadra nelle ultime ' + es.length + ' gare. È un indizio, perché conta anche la resistenza dell\'aria. Dove ogni squadra usa la batteria, curva per curva, è in <a href="#telemetria/batteria">Telemetria, Batteria</a>. Il colore confronta le squadre nella stessa gara.</p>'
-        + '<div class="tbl"><table class="hm"><thead><tr><td></td><th>Media</th>' + es.map(function (s) { return '<th>' + esc(gp(s)) + '</th>'; }).join('') + '</tr></thead><tbody>'
+      var bagn = ers.bagnate || [], piu = function (x) { return x == null ? '–' : (x > 0 ? '+' : x < 0 ? '−' : '') + nf1.format(Math.abs(x)); };
+      h += pannello('a-ers', 'ERS Deployment', '<p class="lead">Quanto corre ogni macchina in rettilineo: la velocità massima in qualifica, in km/h, nelle ultime ' + es.length + ' gare. In media la più veloce è ' + esc(sq(et[0])) + ', ' + piu(ers.avg[et[0]]) + ' km/h sulla squadra di mezzo.</p>'
+        + guida(['È la velocità misurata allo speed trap, un punto fisso del rettilineo: vale la più alta delle due macchine.', '<b>Media</b>: quanti km/h in più o in meno della squadra di mezzo, gara per gara.' + (bagn.some(Boolean) ? ' Le qualifiche bagnate non contano: lì si va tutti più piano, e non allo stesso modo.' : ''), 'Il colore confronta le squadre nella stessa gara: più scuro, più veloce.', 'È solo un indizio su come usano la batteria (ERS): conta anche quanta aria frena la macchina. Dove ogni squadra la usa, curva per curva, è in <a href="#telemetria/batteria">Telemetria, Batteria</a>.'])
+        + '<div class="tbl"><table class="hm"><thead><tr><td></td><th>Media</th>' + es.map(function (s, j) { return '<th>' + esc(gp(s)) + (bagn[j] ? '<br>bagnata' : '') + '</th>'; }).join('') + '</tr></thead><tbody>'
         + et.map(function (t) {
-          return '<tr><th class="r">' + sw(t) + esc(sq(t)) + '</th><td class="io"><b>' + (ers.avg[t] != null ? nf1.format(ers.avg[t]) : '–') + '</b></td>' + ers.data[t].map(function (x, j) {
-            if (x == null) return '<td class="io">–</td>';
+          return '<tr><th class="r">' + sw(t) + esc(sq(t)) + '</th><td class="io"><b>' + piu(ers.avg[t]) + '</b></td>' + ers.data[t].map(function (x, j) {
+            if (x == null || bagn[j]) return '<td class="io">' + (x == null ? '–' : nf0.format(x)) + '</td>';
             var a = lim[j][0], b = lim[j][1];
-            return '<td style="' + calore(b > a ? (x - a) / (b - a) : 1) + '">' + nf1.format(x) + '</td>';
+            return '<td style="' + calore(b > a ? (x - a) / (b - a) : 1) + '">' + nf0.format(x) + '</td>';
           }).join('') + '</tr>';
         }).join('') + '</tbody></table></div>', true);
     }
@@ -640,7 +708,8 @@ const D = {};        // i dati della pagina, caricati all'avvio
     if (td.teams && Object.keys(td.teams).length) {
       var svil = Object.keys(td.teams).map(function (t) { var v = td.teams[t] || []; return { t: t, v: v, a: media(v.slice(0, 5)), b: media(v.slice(-5)) }; })
         .filter(function (r) { return r.a != null && r.b != null; }).sort(function (x, y) { return x.b - y.b; });
-      h += pannello('a-sviluppo', 'Sviluppo delle squadre', '<p class="note">Posizione media dei due piloti all\'arrivo, gara per gara (ritiri esclusi). Più la cella è scura, più la squadra è davanti. Accanto al nome le prime 5 gare contro le ultime 5.</p>'
+      h += pannello('a-sviluppo', 'Sviluppo delle squadre', '<p class="lead">' + (function () { var K = svil.slice().sort(function (x, y) { return (x.b - x.a) - (y.b - y.a); }), u = K[K.length - 1]; return 'Dalle prime 5 gare alle ultime 5: chi è cresciuto di più è ' + esc(sq(K[0].t)) + ', ' + nf1.format(K[0].a - K[0].b) + ' posti avanti. Chi ha perso di più è ' + esc(sq(u.t)) + ', ' + nf1.format(u.b - u.a) + ' indietro.'; })() + '</p>'
+        + guida(['Ogni casella è la posizione media dei due piloti all\'arrivo in quella gara. Più è scura, più la squadra è davanti.', 'La freccia verde dice che nelle ultime 5 gare è arrivata più avanti che nelle prime 5.', 'I ritiri non contano: una macchina che si rompe spesso qui sembra migliore di com\'è.', 'Non è solo lo sviluppo: contano anche le piste e la fortuna.'])
         + '<div class="tbl"><table class="hm"><thead><tr><td></td><th>Prime 5</th><th>Ultime 5</th><th>Cambio</th>' + tc.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>'
         + svil.map(function (r) {
           var dlt = r.b - r.a, sgn = Math.abs(dlt) < 0.05 ? '=' : (dlt < 0 ? '<span class="st ok">▲ ' + nf1.format(-dlt) + '</span>' : '<span class="st no">▼ ' + nf1.format(dlt) + '</span>');
@@ -657,7 +726,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
       .filter(function (r) { return r.m != null; }).sort(function (a, b) { return a.m - b.m; });
     if (forme.length) {
       var TR = { up: '<span class="st ok">▲ in crescita</span>', down: '<span class="st no">▼ in calo</span>', flat: '<span class="st ne">= stabile</span>' };
-      h += pannello('a-forma', 'Forma recente', '<p class="note">Le posizioni d\'arrivo nelle ultime gare' + (giro.length ? ' (' + esc(giro.join(', ')) + ')' : '') + ', in ordine di media. "rit." è un ritiro.</p>'
+      h += pannello('a-forma', 'Forma recente', '<p class="lead">Come sono arrivati nelle ultime gare' + (giro.length ? ' (' + esc(giro.join(', ')) + ')' : '') + ', dal migliore in media.</p><p class="note">"rit." è un ritiro. Tre gare sono poche: la tendenza racconta il momento, non la bravura.</p>'
         + '<div class="tbl"><table class="t"><thead><tr><th>Pilota</th><th>Ultime gare</th><th class="num">Media</th><th class="hide-s">Tendenza</th></tr></thead><tbody>'
         + forme.map(function (r) {
           return '<tr><td><div class="drv">' + sw(squadraDi[r.d]) + '<b>' + esc(nm(r.d)) + '</b></div></td><td><span class="forma">' + r.p.map(function (x) { return x == null ? '<span class="rit">rit.</span>' : '<span>' + x + '</span>'; }).join('') + '</span></td>'
@@ -668,7 +737,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
     var rel = (D.reliability || []).slice().sort(function (a, b) { return b.dnf_rate - a.dnf_rate; });
     if (rel.length) {
       var mr = Math.max(10, Math.ceil(Math.max.apply(null, rel.map(function (r) { return r.dnf_rate; })) / 10) * 10);
-      h += pannello('a-affidabilita', 'Affidabilità', '<p class="note">Quota di partenze finite con un ritiro, in questa stagione.</p>'
+      h += pannello('a-affidabilita', 'Affidabilità', '<p class="lead">Quante volte la macchina non è arrivata in fondo. ' + esc(sq(rel[0].team)) + ' si è fermata ' + rel[0].dnf_total + ' volte su ' + rel[0].races + ', ' + esc(sq(rel[rel.length - 1].team)) + ' ' + rel[rel.length - 1].dnf_total + ' su ' + rel[rel.length - 1].races + '.</p>'
         + '<div class="key"><span><i></i>guasti</span><span><i class="b"></i>incidenti</span></div>'
         + barList(rel.map(function (r) { return { lab: sw(r.team) + esc(sq(r.team)), parts: [{ v: r.dnf_mech / r.races * 100 }, { v: ((r.dnf_incident || 0) + (r.dnf_other || 0)) / r.races * 100, cls: 'b' }], txt: nf0.format(r.dnf_rate) + '% · ' + r.dnf_total + '/' + r.races }; }), { max: mr }));
     }
@@ -677,15 +746,19 @@ const D = {};        // i dati della pagina, caricati all'avvio
 
     var ff = (D.fantaf1 || []).slice().sort(function (a, b) { return b.exp_pts - a.exp_pts; }).slice(0, 12);
     if (ff.length) {
-      h += pannello('a-fantaf1', 'FantaF1, punti attesi', '<p class="note">Media dei punti nelle gare simulate di questo Gran Premio. I primi 12.</p>'
+      h += pannello('a-fantaf1', 'FantaF1, punti attesi', '<p class="lead">Quanti punti ci aspettiamo da ogni pilota in questo Gran Premio. I primi 12.</p><p class="note">È la media di tutte le gare simulate, dove a volte vince e a volte si ritira: per questo non sono mai punti tondi.</p>'
         + barList(ff.map(function (r) { return { lab: sw(r.team) + esc(nm(r.driver)), v: r.exp_pts, txt: nf1.format(r.exp_pts) }; }), { max: Math.max(1, ff[0].exp_pts) }));
     }
 
     var ts = D.tyre_strategy || {};
     if (ts.compounds && ts.total_laps && ts.base_lap) {
       var st = gomme(ts).slice(0, 6), dalleLibere = /^fp/i.test(ts.source || ''), daGare = ts.source === 'gare', ct = ts.controllo;
-      if (st.length) {
-        h += pannello('a-gomme', 'Strategia gomme', '<p class="note">Le strategie più veloci con i numeri sotto: ' + ts.total_laps + ' giri, ' + nf1.format(ts.pit_loss) + ' s persi a ogni sosta (' + (ts.pit_soste ? 'mediana di ' + ts.pit_soste + ' soste su questa pista, ' + esc(ts.pit_stagioni) : 'valore uguale per tutte le piste') + '), degrado lineare. Niente traffico né safety car: dice quale strategia conviene con questi numeri, non quale useranno.</p>'
+      var ferme = ['SOFT', 'MEDIUM', 'HARD'].filter(function (m) { return ts.compounds[m] && ts.compounds[m].deg_per_lap < 0.005; });
+      if (ferme.length > 1) {                              // due gomme che non calano mai: il conto direbbe di fermarsi al primo o all'ultimo giro
+        h += pannello('a-gomme', 'Strategia gomme', '<p class="lead">Per questa gara il conto non dice niente di utile.</p><p>Nelle prove libere ' + ferme.map(function (m) { return { SOFT: 'la morbida', MEDIUM: 'la media', HARD: 'la dura' }[m]; }).join(' e ') + ' non calavano: su così pochi giri di prova succede. Con quei numeri una sosta sola basta sempre, e un giro vale l\'altro.</p>'
+          + (ts.finestra ? '' : '<p class="note">Quando si fermano davvero, pista per pista, è in <a href="#telemetria/circuito">Telemetria, Circuito</a>.</p>'));
+      } else if (st.length) {
+        h += pannello('a-gomme', 'Strategia gomme', '<p class="lead">Se in pista non ci fosse nessun altro, la strategia più veloce sarebbe ' + esc(st[0].nome.toLowerCase()) + ', con ' + (st[0].soste === 1 ? 'una sosta' : st[0].soste + ' soste') + '.</p>' + guida(['È un conto semplice: ogni gomma perde lo stesso tempo a ogni giro, e ogni sosta costa ' + nf1.format(ts.pit_loss) + ' secondi (' + (ts.pit_soste ? 'mediana di ' + ts.pit_soste + ' soste su questa pista, ' + esc(ts.pit_stagioni) : 'lo stesso valore per tutte le piste') + ').', 'Non ci sono traffico né safety car: dice quale strategia conviene con questi numeri, non quale useranno.', 'L\'ultima colonna è quanto si perde rispetto alla migliore. Sotto i due o tre secondi è come dire «pari».'])
           + '<p>' + (daGare ? '<span class="st ok">Parametri misurati nelle gare</span>' : dalleLibere ? '<span class="st ok">Parametri dalle libere</span>' : '<span class="st ne">Parametri stimati, non dalle libere di questo weekend</span>') + '</p>'
           + '<div class="tbl"><table class="t"><thead><tr><th>Strategia</th><th class="num">Soste</th><th class="num">Giri delle soste</th><th class="num">Distacco</th></tr></thead><tbody>'
           + st.map(function (r, i) {
@@ -700,17 +773,17 @@ const D = {};        // i dati della pagina, caricati all'avvio
 
     var po = (D.pit_optimizer || []).filter(function (r) { return r.box != null; });      // il più veloce ai box per primo
     if (po.length) {
-      h += pannello('a-pit', 'Strategie e pit stop', '<p class="note">Tutte le gare della stagione. Ai box: secondi in pit lane in più (+) o in meno (−) della sosta mediana della stessa gara. Il resto viene dalle gare asciutte: a che punto della gara arriva di solito la prima sosta, quante soste si fanno e con che gomma si parte più spesso.</p>'
+      h += pannello('a-pit', 'Strategie e pit stop', '<p class="lead">Come gestisce le soste ogni squadra. Ai box la più veloce è ' + esc(sq(po[0].team)) + '.</p>' + guida(['<b>Ai box</b>: secondi guadagnati (+) o persi (−) a ogni sosta, rispetto alla sosta mediana della stessa gara.', '<b>1ª sosta</b>: a che punto della gara si fermano di solito la prima volta.', '<b>Soste</b>: quante ne fanno in media. <b>Al via</b>: la gomma con cui partono più spesso.', 'La prima colonna conta tutte le gare, le altre solo quelle asciutte.'])
         + '<div class="tbl"><table class="t"><thead><tr><th>Squadra</th><th class="num">Ai box</th><th class="num">1ª sosta</th><th class="num">Soste</th><th class="hide-s">Al via</th></tr></thead><tbody>'
         + po.map(function (r) {
-          return '<tr><td><div class="drv">' + sw(r.team) + '<b>' + esc(sq(r.team)) + '</b></div></td><td class="num">' + (r.box >= 0.05 ? '+' : r.box <= -0.05 ? '−' : '') + nf1.format(Math.abs(r.box)) + ' s</td><td class="num">al ' + pct(r.prima) + '</td><td class="num">' + nf1.format(r.soste) + '</td><td class="hide-s">' + ({ SOFT: 'morbida', MEDIUM: 'media', HARD: 'dura' }[r.via] || esc(r.via)) + ', ' + pct(r.via_quota) + '</td></tr>';
+          return '<tr><td><div class="drv">' + sw(r.team) + '<b>' + esc(sq(r.team)) + '</b></div></td><td class="num">' + (r.box <= -0.05 ? '+' : r.box >= 0.05 ? '−' : '') + nf1.format(Math.abs(r.box)) + ' s</td><td class="num">al ' + pct(r.prima) + '</td><td class="num">' + nf1.format(r.soste) + '</td><td class="hide-s">' + ({ SOFT: 'morbida', MEDIUM: 'media', HARD: 'dura' }[r.via] || esc(r.via)) + ', ' + pct(r.via_quota) + '</td></tr>';
         }).join('') + '</tbody></table></div>');
     }
 
     var hh = D.h2h || {};
     if ((hh.drivers || []).length && (hh.matrix || []).length) {
       var mat = {}; hh.matrix.forEach(function (r) { mat[r.driver] = r.vs || {}; });
-      h += pannello('a-h2h', 'H2H, testa a testa', '<p class="note">Probabilità che il pilota della riga arrivi davanti a quello della colonna. Sopra il 50% è favorito.</p><div class="tbl"><table class="hm"><thead><tr><td></td>'
+      h += pannello('a-h2h', 'H2H, testa a testa', '<p class="lead">Chi arriva davanti a chi? ' + (function () { var a = hh.drivers[0], b = hh.drivers[1], v = (mat[a] || {})[b]; return v == null ? '' : 'Su cento gare come questa ' + esc(nm(a)) + ' finirebbe davanti a ' + esc(nm(b)) + ' ' + Math.round(100 * v) + ' volte.'; })() + '</p>' + guida(['Scegli un pilota a sinistra e segui la sua riga: ogni numero è la probabilità che arrivi davanti al pilota della colonna.', 'Sopra 50 il favorito è lui, sotto è l\'altro. Più la casella è scura, più è probabile.']) + '<div class="tbl"><table class="hm"><thead><tr><td></td>'
         + hh.drivers.map(function (c) { return '<th title="' + esc(nm(c)) + '">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>'
         + hh.drivers.map(function (a) {
           return '<tr><th class="r">' + esc(nm(a)) + '</th>' + hh.drivers.map(function (b) {
@@ -720,14 +793,14 @@ const D = {};        // i dati della pagina, caricati all'avvio
             var pc = Math.round(v * 100);
             return '<td style="' + calore(v) + '" title="' + esc(nm(a)) + ' davanti a ' + esc(nm(b)) + ': ' + pc + '%">' + pc + '</td>';
           }).join('') + '</tr>';
-        }).join('') + '</tbody></table></div>', true);
+        }).join('') + '</tbody></table></div>');
     }
 
     var tr = (D.team_radar || []).slice().sort(function (a, b) { return b.race_pace - a.race_pace; });
     if (tr.length) {
       var voci = [['quali_pace', 'Qualifica'], ['race_pace', 'Arrivo'], ['reliability', 'Affidabilità'], ['pit_speed', 'Pit stop']]
         .filter(function (v) { var x = tr.map(function (r) { return r[v[0]]; }).filter(function (q) { return q != null; }); return x.length && Math.max.apply(null, x) > Math.min.apply(null, x); });
-      h += pannello('a-squadre', 'Squadre a confronto', '<p class="note">Punteggi da 0 a 100, sulle gare della stagione. Qualifica e arrivo: 100 è sempre primi, 0 sempre ultimi; all\'arrivo contano solo le macchine che finiscono. Affidabilità: le macchine arrivate in fondo su cento. Pit stop: 100 la squadra più veloce, 0 la più lenta.</p><div class="tbl"><table class="t"><thead><tr><th>Squadra</th>'
+      h += pannello('a-squadre', 'Squadre a confronto', '<p class="lead">Quattro voti da 0 a 100 per ogni squadra, sulle gare della stagione.</p>' + guida(['<b>Qualifica</b> e <b>Arrivo</b>: 100 vuol dire sempre primi, 0 sempre ultimi. All\'arrivo contano solo le macchine che finiscono.', '<b>Affidabilità</b>: quante macchine su cento arrivano in fondo.', '<b>Pit stop</b>: 100 è la squadra più veloce ai box, 0 la più lenta.']) + '<div class="tbl"><table class="t"><thead><tr><th>Squadra</th>'
         + voci.map(function (v, i) { return '<th class="' + (i > 2 ? 'hide-m' : '') + '">' + v[1] + '</th>'; }).join('') + '</tr></thead><tbody>'
         + tr.map(function (r) {
           return '<tr><td><div class="drv">' + sw(r.team) + '<b>' + esc(sq(r.team)) + '</b></div></td>' + voci.map(function (v, i) {
@@ -737,8 +810,13 @@ const D = {};        // i dati della pagina, caricati all'avvio
         }).join('') + '</tbody></table></div>', true);
     }
 
+    h += pannello('a-vince', 'Da dove si vince', '<div id="a-vince-c"><p class="stato">Carico i numeri…</p></div>') + pannello('a-testa', 'Chi è in testa vince?', '<div id="a-testa-c"></div>') + pannello('a-arriva', 'Da dove si parte, dove si arriva', '<div id="a-arriva-c"></div>');
+    j('data/storia.json').then(disegnaStoria).catch(function () { $('a-vince-c').innerHTML = '<p class="note">I numeri non si sono caricati.</p>'; });
     j('telemetria/indice.json').then(disegnaSC).catch(function () { $('a-sc-corpo').innerHTML = '<p class="note">I numeri della safety car non si sono caricati.</p>'; });
-    $('s-analisi').innerHTML = '<div class="intro"><p class="eyebrow">Analisi</p><h1>Dentro i numeri</h1><p class="lead">I dati che il modello usa, letti da vicino: passo, Super Times, ERS, sviluppo, sorpassi, ritiri, safety car e strategie.</p></div>'
+    var ORDINE = ['a-passo', 'a-affidabilita', 'a-fantaf1', 'a-gomme', 'a-griglia', 'a-supertimes', 'a-ers', 'a-sviluppo', 'a-forma', 'a-h2h', 'a-sc', 'a-pit', 'a-squadre', 'a-vince', 'a-testa', 'a-arriva'];
+    h = ORDINE.map(function (k) { return schede[k] || ''; }).join('');
+    indice.sort(function (a, b) { return ORDINE.indexOf(a[0]) - ORDINE.indexOf(b[0]); });
+    $('s-analisi').innerHTML = '<div class="intro"><p class="eyebrow">Analisi</p><h1>Dentro i numeri</h1><p class="lead">I dati che il modello usa, uno per scheda. Sotto ogni titolo c\'è cosa dicono; «Come si legge» spiega il grafico.</p></div>'
       + (indice.length ? chipsHtml('a-indice', indice, 'Vai a una scheda') : '') + '<div class="panels">' + h + '</div>';
     suClic('a-indice', function (k) { var el = $(k); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
@@ -781,9 +859,9 @@ const D = {};        // i dati della pagina, caricati all'avvio
     h += '<section><h2 class="h3">Quando si aggiorna</h2><p>Prima del weekend, dopo le libere e dopo la qualifica. Ogni versione viene congelata e pubblicata su GitHub prima della sessione che prevede, con la griglia ufficiale della FIA quando è già uscita. Le penalità annunciate dopo il congelamento non ci sono.</p></section>';
     h += '<section><h2 class="h3">Cosa non sa fare</h2><ul><li>Non conosce la bravura di ogni pilota sul bagnato: la prova sulle stagioni passate non l\'ha trovata.</li><li>Chi parte molto indietro a volte prende più probabilità di quante ne meriti: è uno dei problemi in prova per il 2027.</li><li>Gli aggiornamenti tecnici delle squadre entrano solo quando si vedono nei tempi.</li></ul></section>';
     h += '<section><h2 class="h3">Le regole che ci diamo</h2><ul><li>Ogni prova sul modello si scrive prima di vedere i numeri, nel registro dei protocolli, e dopo non si cambia.</li><li>Durante la stagione il modello non cambia: le idee nuove si provano a dicembre, per l\'anno dopo.</li><li>Il track record non si riscrive: gli errori si correggono con note pubbliche datate.</li></ul></section>';
-    h += '<section><h2 class="h3">I tempi sono quelli veri?</h2><p>Sì. I 26.279 giri di gara del 2026 usati nelle schermate della telemetria sono stati confrontati uno per uno con la cronologia ufficiale della FIA: sono tutti uguali, al millesimo. Sono quelle ufficiali anche le 26.817 posizioni a fine giro, i 1.088 tempi migliori di Q1, Q2 e Q3 e i 1.132 delle prove libere.</p><p>Penalità, tempi ai box, motori usati, gomme portate e giri cancellati vengono dai documenti che la FIA pubblica a ogni gara.</p></section>';
-    h += '<section><h2 class="h3">Chi siamo</h2><p>PoleLap è un progetto amatoriale e non commerciale: niente abbonamenti, niente pubblicità, niente link a operatori di gioco. I dati vengono da OpenF1, Jolpica, FastF1, TracingInsights e dai documenti pubblici della FIA; le previsioni congelate e le note sono pubbliche.</p></section>';
-    h += '</div>';
+    h += '<section><h2 class="h3">I tempi sono quelli veri?</h2><p>Sì. I 26.279 giri di gara del 2026 usati nelle schermate della telemetria sono stati confrontati uno per uno con la cronologia ufficiale della FIA: sono tutti uguali, al millesimo. Sono quelle ufficiali anche le 26.817 posizioni a fine giro, i 1.088 tempi migliori di Q1, Q2 e Q3 e i 1.132 delle prove libere.</p><p>Penalità, tempi ai box, motori usati, gomme portate e giri cancellati vengono dai documenti che la FIA pubblica a ogni gara.</p><p>Nelle stagioni prima, dal 2018 al 2025, quattro gare su 173 avevano giri o gomme sbagliati alla fonte: le abbiamo riparate coi tempi ufficiali.</p></section>';
+    h += '<section><h2 class="h3">Chi siamo</h2><p>PoleLap è un progetto amatoriale e non commerciale: niente abbonamenti, niente pubblicità, niente link a operatori di gioco. I dati vengono da OpenF1, Jolpica, FastF1, TracingInsights, f1db e dai documenti pubblici della FIA; le previsioni congelate e le note sono pubbliche.</p></section>';
+    h += '<section class="largo" id="parole"><h2 class="h3">Le parole del sito</h2><p>In ogni pagina le parole tecniche hanno una riga di puntini sotto: un tocco apre la spiegazione. Eccole tutte.</p><dl class="parole"></dl></section></div>';
     $('s-metodo').innerHTML = h;
   }
 
