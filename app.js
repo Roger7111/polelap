@@ -886,9 +886,21 @@ const D = {};        // i dati della pagina, caricati all'avvio
   }
   function niente() { return null; }
   window.PL = { $: $, esc: esc, nm: nm, sq: sq, gp: gp, sw: sw, nf0: nf0, nf1: nf1, nf2: nf2, dataBreve: dataBreve };   // per telemetria.js e studi.js
-  window.addEventListener('hashchange', function () { mostra(true); });
+  // Una pagina rimasta aperta, o ripresa dalla memoria del browser, ha il codice di allora e legge i dati di oggi: qualche
+  // schermata resta vuota (25/12, Punti forti). Se in index.html le versioni ?v= sono cambiate, la pagina si ricarica da sola.
+  function versioni(doc) { return [].map.call(doc.querySelectorAll('script[src*="?v="], link[href*="?v="]'), function (e) { return e.getAttribute('src') || e.getAttribute('href'); }).join(); }
+  function fresca() {
+    fetch(location.pathname, { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
+      var ora = versioni(new DOMParser().parseFromString(t, 'text/html'));
+      if (ora && ora !== versioni(document)) location.reload();
+    }).catch(niente);
+  }
+  window.addEventListener('hashchange', function () { mostra(true); fresca(); });
   var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(disegnaCampionato, 150); });
-  window.addEventListener('load', function () { mostra(false); });   // telemetria.js e studi.js arrivano dopo
+  window.addEventListener('load', function () {              // telemetria.js e studi.js arrivano dopo
+    mostra(false);
+    if ((performance.getEntriesByType('navigation')[0] || {}).type !== 'reload') fresca();   // appena ricaricata no: non deve girare a vuoto
+  });
   new MutationObserver(function () {                        // le tabelle che scorrono di lato si raggiungono anche con la tastiera
     document.querySelectorAll('.tbl').forEach(function (t) { if (t.scrollWidth > t.clientWidth) t.tabIndex = 0; });
   }).observe($('main'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
