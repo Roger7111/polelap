@@ -639,6 +639,48 @@
    "sha256": "b5442c387316a995a7444520112666ad56c78205ee3b73d0642ed150a293f97a",
    "registrato_utc": "2026-12-25T11:33:22Z",
    "commit_privato": "35d1f71a2d1ecf3a8e68532c19a5eb4b95282ae9"
+  },
+  {
+   "titolo": "Studio 26, il titolo: dopo quante gare si sa chi vince il mondiale, e le probabilita' che diamo sono giuste? Protocollo fissato il 25/12 alle 15:04, prima di qualunque conto sulle stagioni dal 1991",
+   "versione": 1,
+   "sha256": "a992d3be674f8c62f55a1fdc20aa0b3bc2ff815678d8775ec3e450363d839377",
+   "registrato_utc": "2026-12-25T14:33:24Z",
+   "commit_privato": "3073c255504b3987c69bace7576ad302ead4da58"
+  },
+  {
+   "titolo": "Studio 27, i ritiri: sono colpa della macchina, del pilota o del caso? Protocollo fissato il 25/12 alle 15:04, prima di qualunque conto sulle stagioni dal 1991",
+   "versione": 1,
+   "sha256": "c1c069599b80b9e4b52e5b972eb61b4193d749fa3c8c6385c3a540b06ecbc8a0",
+   "registrato_utc": "2026-12-25T14:33:24Z",
+   "commit_privato": "3073c255504b3987c69bace7576ad302ead4da58"
+  },
+  {
+   "titolo": "Studio 28, i nuovi arrivati: chi cambia squadra quante gare ci mette ad andare forte? Protocollo fissato il 25/12 alle 15:04, prima di qualunque conto sulle stagioni dal 1991",
+   "versione": 1,
+   "sha256": "225a771bf09aa6f370c4c790b2cb10276508681f8d6f3f97c499f5415f864145",
+   "registrato_utc": "2026-12-25T14:33:24Z",
+   "commit_privato": "3073c255504b3987c69bace7576ad302ead4da58"
+  },
+  {
+   "titolo": "Studio 29, le piste amiche: un pilota o una squadra vanno sempre meglio del solito sulla stessa pista? Protocollo fissato il 25/12 alle 15:04, prima di qualunque conto sulle stagioni dal 1991",
+   "versione": 1,
+   "sha256": "c2ffd85c894b2c2f66cb4e8644b1300d6b4d3f21b413e0e98e2ffeaf07a0d7d3",
+   "registrato_utc": "2026-12-25T14:33:24Z",
+   "commit_privato": "3073c255504b3987c69bace7576ad302ead4da58"
+  },
+  {
+   "titolo": "Studio 30, il giro che conta: c'e' chi in Q3 si esalta? Protocollo fissato il 25/12 alle 15:04, prima di qualunque conto sul 2013-25",
+   "versione": 1,
+   "sha256": "b680220d805f7f0a63decbc146e8558f34ab9d528144f7d0f6fe0a48dec83fcb",
+   "registrato_utc": "2026-12-25T14:33:24Z",
+   "commit_privato": "3073c255504b3987c69bace7576ad302ead4da58"
+  },
+  {
+   "titolo": "Studio 5, riverifica delle piste: dove stare dietro costa di piu', costava di piu' anche nel 2018-21? Protocollo fissato il 25/12 alle 15:04, prima di qualunque conto sul 2018-21",
+   "versione": 1,
+   "sha256": "74b65d5f3b9fb8648ed07ca07f27b51e1e1c2579ca8d2369edb84ddfbe0b6c1b",
+   "registrato_utc": "2026-12-25T14:33:24Z",
+   "commit_privato": "3073c255504b3987c69bace7576ad302ead4da58"
   }
  ]
 }
