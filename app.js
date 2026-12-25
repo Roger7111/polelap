@@ -488,7 +488,10 @@ const D = {};        // i dati della pagina, caricati all'avvio
       + barList(M.map(function (z, i) { return { lab: Q[i], v: z[1] / z[2], t: M2[i][1] / M2[i][2], txt: per(z[1], z[2]) }; }), { max: 1 }) + '<div class="key"><span><i></i>dal 1950</span><span><i class="tc"></i>dal 1991</span></div></section>'
       + '<section><h2>Quante macchine si fermano</h2><p class="lead">Negli anni Ottanta una su due non arrivava in fondo. Oggi circa una su sei.</p>'
       + guida(['Ogni punto è una stagione: più è in alto, più macchine si sono ritirate, su cento partite.', 'Contano guasti e incidenti. Chi si ferma negli ultimi giri conta come fermo, anche se resta in classifica.'])
-      + '<div class="chart" id="ritiri"></div></section></div><p class="note" style="margin-top:14px">Dal 1950, conteggi di PoleLap sui dati di <a href="https://github.com/f1db/f1db" target="_blank" rel="noopener">f1db</a> (licenza CC BY 4.0). La 500 Miglia di Indianapolis, che negli anni Cinquanta valeva per il mondiale, non conta per le vittorie da più indietro.</p>';
+      + '<div class="chart" id="ritiri"></div></section></div>'
+      + (X.punti_oggi ? '<section class="block"><h2>E se i punti fossero sempre stati quelli di oggi?</h2><p class="lead">Il mondiale sarebbe andato a un altro pilota ' + X.punti_oggi[0].length + ' volte su ' + X.punti_oggi[1] + '.</p><div class="tbl"><table class="t"><thead><tr><th>Anno</th><th>Campione</th><th>Coi punti di oggi</th><th class="num">Vantaggio</th></tr></thead><tbody>'
+        + X.punti_oggi[0].map(function (z) { return '<tr><td>' + z[0] + '</td><td>' + esc(z[1]) + '</td><td><b>' + esc(z[2]) + '</b></td><td class="num">' + z[3] + ' punti</td></tr>'; }).join('') + '</tbody></table></div><p class="note">25-18-15-12-10-8-6-4-2-1 in ogni gara e i punti della Sprint, senza scarti. Con altri punti si sarebbe corso in un altro modo: è una curiosità. Nel 1997 Schumacher fu tolto dalla classifica, e qui resta fuori.</p></section>' : '')
+      + '<p class="note" style="margin-top:14px">Dal 1950, conteggi di PoleLap sui dati di <a href="https://github.com/f1db/f1db" target="_blank" rel="noopener">f1db</a> (licenza CC BY 4.0). La 500 Miglia di Indianapolis, che negli anni Cinquanta valeva per il mondiale, non conta per le vittorie da più indietro.</p>';
     RITIRI = KO; disegnaRitiri();
   }
   var RITIRI = null;
