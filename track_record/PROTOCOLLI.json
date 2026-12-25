@@ -597,6 +597,48 @@
    "sha256": "986928e398d5b14efb4aae3c1dfe327f3a18192c34272f7d3d489c5f9166b471",
    "registrato_utc": "2026-12-24T22:42:33Z",
    "commit_privato": "00b2e360056b316055a6cb008667a34798ad1874"
+  },
+  {
+   "titolo": "Studio 22, il traffico in qualifica: quanto costa cominciare il giro con una macchina davanti, e quanto vale la scia? Protocollo fissato il 25/12 alle 03:14, prima di qualunque conto sul 2019-26",
+   "versione": 1,
+   "sha256": "05f193b3f36f311cf4c134115ed0b575872c9546bb6b78c5a502efa8c47a7d52",
+   "registrato_utc": "2026-12-25T11:33:22Z",
+   "commit_privato": "35d1f71a2d1ecf3a8e68532c19a5eb4b95282ae9"
+  },
+  {
+   "titolo": "Studio 23, il vento: quanti km/h toglie o regala in fondo al rettilineo? Protocollo fissato il 25/12 alle 03:14, prima di qualunque conto sul 2019-26",
+   "versione": 1,
+   "sha256": "fd665032a93c6ac1a0bb83fc486b5184b1a954a6885b76c2eaf164098f27257e",
+   "registrato_utc": "2026-12-25T11:33:22Z",
+   "commit_privato": "35d1f71a2d1ecf3a8e68532c19a5eb4b95282ae9"
+  },
+  {
+   "titolo": "Studio 24, i box: chi e' veloce lo e' per bravura o per caso? Protocollo fissato il 25/12 alle 03:14, prima di qualunque conto sul 2020-25",
+   "versione": 1,
+   "sha256": "5cb75a3240143ab6319ae18ab0bcbf91ae4d011ab1d94cff35ebee97d11a7516",
+   "registrato_utc": "2026-12-25T11:33:22Z",
+   "commit_privato": "35d1f71a2d1ecf3a8e68532c19a5eb4b95282ae9"
+  },
+  {
+   "titolo": "Studio 25, la scia in gara: quanti km/h regala la macchina davanti, e nel 2026 e' cambiata? Protocollo fissato il 25/12 alle 03:14, prima di qualunque conto sul 2019-26",
+   "versione": 1,
+   "sha256": "b692b25dc12f28a5da8e323f15b0cdbbb83915d24d8feb3df3c5ad8a71732cf2",
+   "registrato_utc": "2026-12-25T11:33:22Z",
+   "commit_privato": "35d1f71a2d1ecf3a8e68532c19a5eb4b95282ae9"
+  },
+  {
+   "titolo": "Studio 12, riverifica delle piste: anche nel 2018-21 le piste facili e quelle difficili erano le stesse? Protocollo fissato il 25/12 alle 03:14, prima di qualunque conto sul 2018-21",
+   "versione": 1,
+   "sha256": "dcc6f55d7d913562018fb36f7abfdaa2232ad78edf6c83b2be439523d2aada8b",
+   "registrato_utc": "2026-12-25T11:33:22Z",
+   "commit_privato": "35d1f71a2d1ecf3a8e68532c19a5eb4b95282ae9"
+  },
+  {
+   "titolo": "Studio 19, riverifica: il venerdi' si nascondono sempre le stesse squadre? Protocollo fissato il 25/12 alle 03:14, prima di questo conto sul 2019-25",
+   "versione": 1,
+   "sha256": "b5442c387316a995a7444520112666ad56c78205ee3b73d0642ed150a293f97a",
+   "registrato_utc": "2026-12-25T11:33:22Z",
+   "commit_privato": "35d1f71a2d1ecf3a8e68532c19a5eb4b95282ae9"
   }
  ]
 }
