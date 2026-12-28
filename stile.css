@@ -54,6 +54,9 @@ p, h1, h2, h3, ol, ul { margin: 0; }
 .tabs a { font: 500 15px/1 var(--f-text); text-decoration: none; color: var(--ink-2); padding: 21px 12px 19px; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s; }
 .tabs a:hover { color: var(--ink); }
 .tabs a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+/* 28/12: la stessa pagina nell'altra lingua (en.html, scritto da sito_en.py) */
+.lingua { font: 500 14px/1 var(--f-text); text-decoration: none; color: var(--ink); border: 1px solid var(--line-2); border-radius: 99px; padding: 9px 14px; white-space: nowrap; }
+.lingua:hover { border-color: var(--ink); }
 .proto { display: flex; align-items: center; gap: 10px; padding-block: 12px; font-size: 13px; color: var(--ink-2); }
 .proto::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
 
@@ -232,7 +235,8 @@ details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding
 }
 @media (max-width: 720px) {
   .top-in { flex-wrap: wrap; gap: 0; min-height: 0; padding-top: 12px; }
-  .tabs { margin-left: -12px; width: calc(100% + 12px); -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+  .lingua { margin-left: auto; padding: 8px 12px; font-size: 13px; }
+  .tabs { order: 1; margin-left: -12px; width: calc(100% + 12px); -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
   .tabs a { padding: 15px 12px 13px; }
   .hide-m { display: none; }
   .fig { font-size: 54px; }
