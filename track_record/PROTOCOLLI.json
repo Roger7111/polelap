@@ -695,6 +695,13 @@
    "sha256": "c5b9b6bd2e056f2a2ee962ad28a332b39738fa6736f18840d7a2365cec8e3bf9",
    "registrato_utc": "2026-12-28T12:00:56Z",
    "commit_privato": "15d169b1ea117a1f64c9339fdf5e07048a1528e9"
+  },
+  {
+   "titolo": "Candidati MO e GP per il 2027: il termine di momento serve? E la griglia incerta migliora anche la previsione prima del weekend? Protocollo fissato il 28/12 alle 13:08, prima di qualunque run",
+   "versione": 1,
+   "sha256": "95fe7b5e2a73530ecf8d217131397d631fa67c89bd269552138396975566f84d",
+   "registrato_utc": "2026-12-28T12:22:18Z",
+   "commit_privato": "7a48eac5e00f0c2eefae71fb348069cd72aed03f"
   }
  ]
 }
