@@ -730,6 +730,41 @@
    "sha256": "13b5ced5049253fc170924b32466f95bba62f297d2936510064a7de73be9c6f9",
    "registrato_utc": "2026-12-28T16:25:32Z",
    "commit_privato": "dedfc4bfbe4fbe3b36e177480f7e17bc0e648478"
+  },
+  {
+   "titolo": "Candidato RC, chi parte davanti si ritira meno: il rischio di ritiro deve dipendere dalla casella? Protocollo fissato il 28/12 alle 19:11, prima di qualunque run",
+   "versione": 1,
+   "sha256": "e86ab92534d16fe69c46e395fa89289dd5046718d557d879f54e44d5540efa7f",
+   "registrato_utc": "2026-12-28T18:53:40Z",
+   "commit_privato": "b2077dd030dafb5c470fc99170cb00cac4d08e3f"
+  },
+  {
+   "titolo": "Candidato QT, dopo le libere la qualifica in tre: la forma di prima del weekend aiuta ancora? Protocollo fissato il 28/12 alle 19:11, prima di qualunque run",
+   "versione": 1,
+   "sha256": "0f3a38a7f1dfff21c9b5055b9d9c7d4485daa32393cda3d543171906f0ec1238",
+   "registrato_utc": "2026-12-28T18:53:40Z",
+   "commit_privato": "b2077dd030dafb5c470fc99170cb00cac4d08e3f"
+  },
+  {
+   "titolo": "Candidato TT, i due ritocchi a mano sulla vittoria: il tetto del 50% e il minimo dello 0,2% servono ancora? Protocollo fissato il 28/12 alle 19:11, prima di qualunque run",
+   "versione": 1,
+   "sha256": "ee79f595c0963a22f728186e54dd5d0e19f5db00512b76bf10e1bb8a2880e9ab",
+   "registrato_utc": "2026-12-28T18:53:40Z",
+   "commit_privato": "b2077dd030dafb5c470fc99170cb00cac4d08e3f"
+  },
+  {
+   "titolo": "Candidato RVS, il rivale anche nella sprint: prevede meglio l'arrivo? E la tabella delle posizioni vale anche li'? Protocollo fissato il 28/12 alle 19:11, prima di qualunque run",
+   "versione": 1,
+   "sha256": "650df0aa57bc91f5f0c09f979405a72b64e13b3b4b412b4f3df69b0aa5bc1bb6",
+   "registrato_utc": "2026-12-28T18:53:40Z",
+   "commit_privato": "b2077dd030dafb5c470fc99170cb00cac4d08e3f"
+  },
+  {
+   "titolo": "Candidato FS, la fascia 80%: quella del sito contiene il 90%. Una piu' corta dice il vero? Protocollo fissato il 28/12 alle 19:11, prima di guardare qualifica e sprint",
+   "versione": 1,
+   "sha256": "ac5e2b05a7248e468a664b801739af9eacdbb9e2c28788fe4a3f84334e08aa47",
+   "registrato_utc": "2026-12-28T18:53:40Z",
+   "commit_privato": "b2077dd030dafb5c470fc99170cb00cac4d08e3f"
   }
  ]
 }
