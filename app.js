@@ -274,13 +274,13 @@ const D = {};        // i dati della pagina, caricati all'avvio
     }
   }
 
-  function tabellaArrivo() {     // 28/12, M2: ogni posto d'arrivo, dalle gare simulate accordate coi numeri della tabella qui sopra (gare_simulate.py)
+  function tabellaArrivo() {     // 28/12, M2: ogni posto d'arrivo, contato sulle gare simulate (gare_simulate.py)
     var el = $('b-arrivo'), sprint = stato.s === 'sprint', A = sprint ? D.arrivo_sprint : stato.s === 'gara' ? D.arrivo : null;
     el.hidden = !A;
     if (!A) return;
     var R = ((sprint ? D.sprint_prediction : D.race_prediction) || []).filter(function (r) { return A[r.driver]; }).sort(function (a, b) { return a.pos_exp - b.pos_exp; });
     var n = A[R[0].driver].length - 1, vero = {}, top = { p: 0 }, da = 1, dal = 0, al = 0;
-    if (!sprint) (D.arrivo_reale || []).forEach(function (a) { vero[a.driver] = a.dnf ? n : a.pos - 1; });
+    ((sprint ? D.sprint_reale : D.arrivo_reale) || []).forEach(function (a) { if (!a.dns) vero[a.driver] = a.dnf || a.dsq ? n : a.pos - 1; });
     R.forEach(function (r) { A[r.driver].slice(0, n).forEach(function (p, i) { if (p > top.p) top = { p: p, i: i, d: r.driver }; }); });
     for (var k = 1; k <= n + 1; k++) if (k > n || R.some(function (r) { return A[r.driver][k - 1] >= 0.2; })) {     // il tratto più lungo di posti dove nessuna casella arriva a 20 su cento
       if (k - da > al - dal + 1) { dal = da; al = k - 1; }
@@ -307,17 +307,18 @@ const D = {};        // i dati della pagina, caricati all'avvio
     var parte = {}; (D.griglia_partenza || []).forEach(function (r) { parte[r.driver] = r.pos; });
     var haParte = Object.keys(parte).length > 0;
     var finita = !!(D.gara_reale && (D.arrivo_reale || []).length);
+    var posto = function (a) { return a.dns || a.dsq || a.dnf ? '<span class="rit">' + (a.dns ? 'n.p.' : a.dsq ? 'squal.' : 'rit.') + '</span>' : '<span class="pos-v">' + a.pos + '</span>'; };
     scen.hidden = ord.hidden = true;
     if (stato.s === 'gara' && finita) {
       lead.textContent = 'Arrivo vero accanto alla previsione congelata prima del via.';
       t.innerHTML = '<thead><tr><th class="rk">Arrivo</th><th>Pilota</th>' + (haParte ? '<th class="num hide-s">Partenza</th>' : '') + '<th class="num">Vittoria</th><th class="num">Podio</th><th class="hide-m">Fascia 80%</th></tr></thead><tbody>'
         + D.arrivo_reale.map(function (a) {
           var r = base[a.driver] || {};
-          return '<tr><td class="rk">' + (a.dnf ? '<span class="rit">rit.</span>' : '<span class="pos-v">' + a.pos + '</span>') + '</td><td>' + drv(a.driver, a.team || r.team) + '</td>'
+          return '<tr><td class="rk">' + posto(a) + '</td><td>' + drv(a.driver, a.team || r.team) + '</td>'
             + (haParte ? '<td class="num hide-s">' + (parte[a.driver] ? 'P' + parte[a.driver] : '–') + '</td>' : '')
             + '<td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="hide-m">' + rcell(r.pos_p10, r.pos_p90, r.pos_exp, n) + '</td></tr>';
         }).join('') + '</tbody>';
-      nota.textContent = 'Le probabilità sono quelle della previsione congelata prima della gara. "rit." vuol dire ritirato.';
+      nota.textContent = 'Le probabilità sono quelle della previsione congelata prima della gara. "rit." vuol dire ritirato, "squal." squalificato, "n.p." non partito.';
     } else if (stato.s === 'gara') {
       var chiavi = ['asciutto', 'pioggia_gara', 'safety_car', 'pioggia_quali'].filter(function (k) { return D.scenarios && D.scenarios[k]; });
       if (chiavi.length > 1) {
@@ -354,11 +355,12 @@ const D = {};        // i dati della pagina, caricati all'avvio
       }
     } else if (stato.s === 'sprint') {
       var sp = (D.sprint_prediction || []).slice().sort(function (a, b) { return (a.pos || 99) - (b.pos || 99); });
-      lead.textContent = 'Previsione per la sprint, in ordine di posizione attesa.';
-      t.innerHTML = '<thead><tr><th class="rk">Pos.</th><th>Pilota</th><th class="num">Vittoria</th><th class="num">Podio</th><th class="hide-s">Fascia 80%</th><th class="num">Punti attesi</th></tr></thead><tbody>'
+      var vera = {}; (D.sprint_reale || []).forEach(function (a) { vera[a.driver] = a; });
+      lead.textContent = D.sprint_reale ? 'Previsione per la sprint, con l\'arrivo vero.' : 'Previsione per la sprint, in ordine di posizione attesa.';
+      t.innerHTML = '<thead><tr><th class="rk">Pos.</th><th>Pilota</th>' + (D.sprint_reale ? '<th class="num">Arrivo</th>' : '') + '<th class="num">Vittoria</th><th class="num">Podio</th><th class="hide-s">Fascia 80%</th><th class="num">Punti attesi</th></tr></thead><tbody>'
         + sp.map(function (r) {
           var f = fascia(r.fascia);
-          return '<tr><td class="rk">P' + r.pos + '</td><td>' + drv(r.driver, r.team) + '</td><td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="hide-s">'
+          return '<tr><td class="rk">P' + r.pos + '</td><td>' + drv(r.driver, r.team) + '</td>' + (D.sprint_reale ? '<td class="num">' + (vera[r.driver] ? posto(vera[r.driver]) : '–') + '</td>' : '') + '<td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="hide-s">'
             + rcell(f[0], f[1], null, sp.length) + '</td><td class="num">' + (r.exp_pts != null ? nf1.format(r.exp_pts) : '–') + '</td></tr>';
         }).join('') + '</tbody>';
       nota.textContent = '';
@@ -886,7 +888,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
     h += '<section><h2 class="h3">Cosa vuol dire 30%</h2><p>Che su dieci gare come questa l\'evento succede circa tre volte. Il modello è controllato su 92 gare delle stagioni 2022-25, senza dati dal futuro, e sulla stagione in corso: i numeri sono nella sezione Track record.</p><p>La fascia 80% dice dove finisce il pilota in 8 simulazioni su 10. È larga quando il modello è incerto: non è un difetto, è l\'informazione.</p></section>';
     h += '<section><h2 class="h3">Quando si aggiorna</h2><p>Prima del weekend, dopo le libere e dopo la qualifica. Ogni versione viene congelata e pubblicata su GitHub prima della sessione che prevede, con la griglia ufficiale della FIA quando è già uscita. Le penalità annunciate dopo il congelamento non ci sono.</p></section>';
     h += '<section><h2 class="h3">Cosa non sa fare</h2><ul><li>Non conosce la bravura di ogni pilota sul bagnato: la prova sulle stagioni passate non l\'ha trovata.</li><li>Gli aggiornamenti tecnici delle squadre entrano solo quando si vedono nei tempi.</li></ul></section>';
-    h += '<section><h2 class="h3">Cosa cambia nel 2027</h2><p>Dalla prima gara del 2027 il modello è un altro. Ogni cambio è stato provato sulle 92 gare del 2022-25 e ricontrollato sulle 81 del 2018-21, con la regola scritta prima.</p><ul><li>Gara e qualifica le giocano in due, metà per uno. Il primo modello guarda passo, prove libere, gomme e pista. Il secondo sa solo dove parte ogni pilota e dove sono arrivati di recente lui e la sua squadra. Insieme sbagliano meno di ciascuno da solo.</li><li>Anche chi parte davanti può avere una giornata storta: adesso le simulazioni lo sanno.</li><li>Prima della qualifica la gara si simula su 25 griglie possibili, non su una sola.</li><li>Chi parte molto indietro non prende più probabilità di vittoria che non merita.</li><li>Escono il termine di forma scritto a mano e le correzioni che non si potevano misurare.</li></ul><p>Le prove sono negli studi: <a href="#studi/rivale">Bastano tre numeri per prevedere una gara?</a> e <a href="#studi/storta">Quante volte va storta a chi parte davanti?</a></p></section>';
+    h += '<section><h2 class="h3">Cosa cambia nel 2027</h2><p>Dalla prima gara del 2027 il modello è un altro. Ogni cambio è stato provato sulle 92 gare del 2022-25 e ricontrollato sulle 81 del 2018-21, con la regola scritta prima.</p><ul><li>Gara, sprint e qualifica le giocano in due, metà per uno. Il primo modello guarda passo, prove libere, gomme e pista. Il secondo sa solo dove parte ogni pilota e dove sono arrivati di recente lui e la sua squadra. Insieme sbagliano meno di ciascuno da solo.</li><li>Anche chi parte davanti può avere una giornata storta: adesso le simulazioni lo sanno.</li><li>Il rischio di ritiro dipende anche dalla casella: chi parte davanti si ferma meno spesso.</li><li>Prima della qualifica la gara si simula su 25 griglie possibili, non su una sola.</li><li>La probabilità di vittoria non si lima più a mano. Prima chi superava il 50% veniva abbassato: un 70% diventava 62,5%. Nelle 64 gare del 2022-25 con un favorito così netto il modello gli dava in media il 64%, e ha vinto il 66% delle volte.</li><li>La fascia 80% della gara è più corta e dice il vero: nelle stesse stagioni il pilota ci è finito dentro 82 volte su cento. In quella di prima, più larga, 86.</li><li>Escono il termine di forma scritto a mano e le correzioni che non si potevano misurare.</li></ul><p>Le prove sono negli studi: <a href="#studi/rivale">Bastano tre numeri per prevedere una gara?</a> e <a href="#studi/storta">Quante volte va storta a chi parte davanti?</a></p></section>';
     h += '<section><h2 class="h3">Le regole che ci diamo</h2><ul><li>Ogni prova sul modello si scrive prima di vedere i numeri, nel registro dei protocolli, e dopo non si cambia.</li><li>Durante la stagione il modello non cambia: le idee nuove si provano a dicembre, per l\'anno dopo.</li><li>Il track record non si riscrive: gli errori si correggono con note pubbliche datate.</li></ul></section>';
     h += '<section><h2 class="h3">I tempi sono quelli veri?</h2><p>Sì. I 26.279 giri di gara del 2026 usati nelle schermate della telemetria sono stati confrontati uno per uno con la cronologia ufficiale della FIA: sono tutti uguali, al millesimo. Sono quelle ufficiali anche le 26.817 posizioni a fine giro, i 1.088 tempi migliori di Q1, Q2 e Q3 e i 1.132 delle prove libere.</p><p>Penalità, tempi ai box, motori usati, gomme portate e giri cancellati vengono dai documenti che la FIA pubblica a ogni gara.</p><p>Nelle stagioni prima, dal 2018 al 2025, quattro gare su 173 avevano giri o gomme sbagliati alla fonte: le abbiamo riparate coi tempi ufficiali.</p></section>';
     h += '<section><h2 class="h3">Chi siamo</h2><p>PoleLap è un progetto amatoriale e non commerciale: niente abbonamenti, niente pubblicità, niente link a operatori di gioco. I dati vengono da OpenF1, Jolpica, FastF1, TracingInsights, f1db e dai documenti pubblici della FIA; le previsioni congelate e le note sono pubbliche.</p></section>';
