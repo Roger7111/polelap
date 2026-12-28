@@ -681,6 +681,13 @@
    "sha256": "74b65d5f3b9fb8648ed07ca07f27b51e1e1c2579ca8d2369edb84ddfbe0b6c1b",
    "registrato_utc": "2026-12-25T14:33:24Z",
    "commit_privato": "3073c255504b3987c69bace7576ad302ead4da58"
+  },
+  {
+   "titolo": "M2, ogni posizione d'arrivo: la distribuzione accordata coi numeri pubblicati vale qualcosa? Protocollo fissato il 28/12 alle 12:21, prima di qualunque run",
+   "versione": 1,
+   "sha256": "26860bc54fae530b5038a15e01fb0aef0a356fac716242b12ac004aaf196375a",
+   "registrato_utc": "2026-12-28T11:55:58Z",
+   "commit_privato": "f1f382c9e2bd9093402b783f130ad67831802e0c"
   }
  ]
 }
