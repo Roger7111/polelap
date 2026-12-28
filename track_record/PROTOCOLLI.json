@@ -786,6 +786,13 @@
    "sha256": "fc0f36bdf794de0f9d91f81ee7a9ceae3e96aed94acf0d1c5821b12b432ec1d5",
    "registrato_utc": "2026-12-28T20:42:47Z",
    "commit_privato": "4aff1e89b01b0797b7a8d05e9e40cb3e5d36d2e3"
+  },
+  {
+   "titolo": "L'indice del fanta da 1 a 5: vuol dire quello che dice? Protocollo fissato il 28/12 alle 22:45, prima di qualunque run",
+   "versione": 1,
+   "sha256": "1fb3b34e565f676b3e5a989fb295ebf44c1fa136a4ba29b89765e95a626951a6",
+   "registrato_utc": "2026-12-28T21:57:23Z",
+   "commit_privato": "d955fb027e44a4ddc12a9bbc19e2c1546541d1be"
   }
  ]
 }
