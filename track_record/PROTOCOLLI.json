@@ -765,6 +765,20 @@
    "sha256": "ac5e2b05a7248e468a664b801739af9eacdbb9e2c28788fe4a3f84334e08aa47",
    "registrato_utc": "2026-12-28T18:53:40Z",
    "commit_privato": "b2077dd030dafb5c470fc99170cb00cac4d08e3f"
+  },
+  {
+   "titolo": "Candidato QS, dopo le libere la qualifica simulata e' troppo incerta: meno rumore? Protocollo fissato il 28/12 alle 20:30, prima di qualunque run sulle gare che decidono",
+   "versione": 1,
+   "sha256": "337ccaaf39b92673a4005f04183f7db818d46b2fecc21005d608132ea88bd778",
+   "registrato_utc": "2026-12-28T19:49:23Z",
+   "commit_privato": "fc6cdc296924ad665cd575bad8647a03c310a223"
+  },
+  {
+   "titolo": "PO, l'ordine previsto in qualifica: dal tempo del motore o dal posto medio? Protocollo fissato il 28/12 alle 20:30, prima di qualunque conto",
+   "versione": 1,
+   "sha256": "50455dda60be8f6bd0a5644d553aa7a8205d9a2c3e48a1c155b127392b273251",
+   "registrato_utc": "2026-12-28T19:49:23Z",
+   "commit_privato": "fc6cdc296924ad665cd575bad8647a03c310a223"
   }
  ]
 }
