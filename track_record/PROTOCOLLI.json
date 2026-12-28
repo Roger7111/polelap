@@ -779,6 +779,13 @@
    "sha256": "50455dda60be8f6bd0a5644d553aa7a8205d9a2c3e48a1c155b127392b273251",
    "registrato_utc": "2026-12-28T19:49:23Z",
    "commit_privato": "fc6cdc296924ad665cd575bad8647a03c310a223"
+  },
+  {
+   "titolo": "Candidato PD, chi debutta porta il passo di un'altra pista: si corregge? Protocollo fissato il 28/12 alle 21:16, prima di qualunque run",
+   "versione": 1,
+   "sha256": "fc0f36bdf794de0f9d91f81ee7a9ceae3e96aed94acf0d1c5821b12b432ec1d5",
+   "registrato_utc": "2026-12-28T20:42:47Z",
+   "commit_privato": "4aff1e89b01b0797b7a8d05e9e40cb3e5d36d2e3"
   }
  ]
 }
