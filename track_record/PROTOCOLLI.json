@@ -688,6 +688,13 @@
    "sha256": "26860bc54fae530b5038a15e01fb0aef0a356fac716242b12ac004aaf196375a",
    "registrato_utc": "2026-12-28T11:55:58Z",
    "commit_privato": "f1f382c9e2bd9093402b783f130ad67831802e0c"
+  },
+  {
+   "titolo": "C1, lo strumento del fanta: i punti che si aspetta sono piu' vicini a quelli veri delle medie che ognuno puo' farsi da solo? Protocollo fissato il 28/12 alle 12:53, prima di qualunque run",
+   "versione": 1,
+   "sha256": "c5b9b6bd2e056f2a2ee962ad28a332b39738fa6736f18840d7a2365cec8e3bf9",
+   "registrato_utc": "2026-12-28T12:00:56Z",
+   "commit_privato": "15d169b1ea117a1f64c9339fdf5e07048a1528e9"
   }
  ]
 }
