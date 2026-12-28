@@ -184,7 +184,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
     h += '<div class="chips" id="scen" role="group" aria-label="Scenario della gara"></div>';
     h += '<div class="chips" id="ord" role="group" aria-label="Ordine della tabella" hidden><span class="note" style="align-self:center">Ordina per</span>'
       + '<button type="button" class="chip" data-k="arrivo">Arrivo medio</button><button type="button" class="chip" data-k="vittoria">Vittoria</button></div>';
-    h += '<div class="tbl"><table class="t" id="tpred"></table></div><p class="note" id="pred-note"></p></div>';
+    h += '<div class="tbl"><table class="t" id="tpred"></table></div><p class="note" id="pred-note"></p></div><div class="block" id="b-arrivo" hidden></div>';
     h += '<div class="block" id="b-quali"><div class="block-head"><div><h2>La qualifica</h2><p class="lead" id="quali-lead"></p></div></div>'
       + '<div class="tbl"><table class="t" id="tquali"></table></div><p class="note" id="quali-note"></p></div>';
 
@@ -274,7 +274,32 @@ const D = {};        // i dati della pagina, caricati all'avvio
     }
   }
 
+  function tabellaArrivo() {     // 28/12, M2: ogni posto d'arrivo, dalle gare simulate accordate coi numeri della tabella qui sopra (gare_simulate.py)
+    var el = $('b-arrivo'), sprint = stato.s === 'sprint', A = sprint ? D.arrivo_sprint : stato.s === 'gara' ? D.arrivo : null;
+    el.hidden = !A;
+    if (!A) return;
+    var R = ((sprint ? D.sprint_prediction : D.race_prediction) || []).filter(function (r) { return A[r.driver]; }).sort(function (a, b) { return a.pos_exp - b.pos_exp; });
+    var n = A[R[0].driver].length - 1, vero = {}, top = { p: 0 }, da = 1, dal = 0, al = 0;
+    if (!sprint) (D.arrivo_reale || []).forEach(function (a) { vero[a.driver] = a.dnf ? n : a.pos - 1; });
+    R.forEach(function (r) { A[r.driver].slice(0, n).forEach(function (p, i) { if (p > top.p) top = { p: p, i: i, d: r.driver }; }); });
+    for (var k = 1; k <= n + 1; k++) if (k > n || R.some(function (r) { return A[r.driver][k - 1] >= 0.2; })) {     // il tratto più lungo di posti dove nessuna casella arriva a 20 su cento
+      if (k - da > al - dal + 1) { dal = da; al = k - 1; }
+      da = k + 1;
+    }
+    el.innerHTML = '<div class="block-head"><div><h2>Dove può arrivare ogni pilota</h2><p class="lead">Su cento gare come questa, quante volte ogni pilota arriva in ogni posto. La casella più probabile è <b>' + esc(nm(top.d)) + ' P' + (top.i + 1) + '</b>: ' + Math.round(100 * top.p) + ' volte.'
+      + (al - dal > 3 ? ' Da P' + dal + ' a P' + al + ' nessuna casella arriva a 20: lì si può dire la zona, non il posto esatto.' : '') + '</p></div></div>'
+      + guida(['Ogni riga è un pilota, ogni colonna un posto d\'arrivo. Più la casella è scura, più è probabile.', '<b>Rit.</b>: quante volte su cento non finisce la gara.', 'Casella vuota: meno di una volta su duecento.', Object.keys(vero).length ? 'Il riquadro segna dove è arrivato davvero.' : ''])
+      + '<div class="tbl"><table class="hm"><thead><tr><td></td>' + A[R[0].driver].map(function (_, i) { return '<th>' + (i < n ? i + 1 : 'Rit.') + '</th>'; }).join('') + '</tr></thead><tbody>'
+      + R.map(function (r) {
+        return '<tr><th class="r">' + sw(r.team) + esc(nm(r.driver)) + '</th>' + A[r.driver].map(function (p, i) {
+          var v = Math.round(100 * p), cl = [i === n ? 'io' : '', vero[r.driver] === i ? 'vero' : ''].join(' ').trim();
+          return '<td' + (cl ? ' class="' + cl + '"' : '') + (i < n && v ? ' style="' + calore(Math.sqrt(p)) + '"' : '') + '>' + (v || '') + '</td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
   function tabellaWeekend() {
+    tabellaArrivo();
     premuto('seg-sess', stato.s);
     var scen = $('scen'), ord = $('ord'), t = $('tpred'), lead = $('pred-lead'), nota = $('pred-note');
     var rpred = D.race_prediction || [], n = rpred.length || 20;
@@ -856,7 +881,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
 
   /* ── Metodo ─────────────────────────────────────────────────────────────── */
   function renderMetodo() {
-    var h = '<div class="intro"><p class="eyebrow">Metodo</p><h1>Come nascono le probabilità</h1><p class="lead">Un modello statistico simula ogni gara ' + nf0.format(D.n_sim || 0) + ' volte con i dati pubblici disponibili in quel momento, e conta quante volte succede ogni cosa.</p></div><div class="prose">';
+    var h = '<div class="intro"><p class="eyebrow">Metodo</p><h1>Come nascono le probabilità</h1><p class="lead">Un modello statistico simula ogni gara decine di migliaia di volte con i dati pubblici disponibili in quel momento, e conta quante volte succede ogni cosa.</p></div><div class="prose">';
     h += '<section><h2 class="h3">Cosa entra nel modello</h2><ul><li>La griglia di partenza, o quella prevista se la qualifica non c\'è ancora.</li><li>Il passo di gara delle gare precedenti della stagione e delle libere del weekend.</li><li>L\'affidabilità di macchine e piloti: quanto spesso si ritirano.</li><li>Il tipo di pista e quanto è facile sorpassare.</li><li>La pioggia prevista nelle ore della gara, come più caos e più safety car.</li></ul></section>';
     h += '<section><h2 class="h3">Cosa vuol dire 30%</h2><p>Che su dieci gare come questa l\'evento succede circa tre volte. Il modello è controllato su 92 gare delle stagioni 2022-25, senza dati dal futuro, e sulla stagione in corso: i numeri sono nella sezione Track record.</p><p>La fascia 80% dice dove finisce il pilota in 8 simulazioni su 10. È larga quando il modello è incerto: non è un difetto, è l\'informazione.</p></section>';
     h += '<section><h2 class="h3">Quando si aggiorna</h2><p>Prima del weekend, dopo le libere e dopo la qualifica. Ogni versione viene congelata e pubblicata su GitHub prima della sessione che prevede, con la griglia ufficiale della FIA quando è già uscita. Le penalità annunciate dopo il congelamento non ci sono.</p></section>';
