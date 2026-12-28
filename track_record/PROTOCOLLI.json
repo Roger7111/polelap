@@ -716,6 +716,20 @@
    "sha256": "2b1dc78bdaf33e2e6b53a0dd482eddd3ead7edd292a030abda0dab715bf4960b",
    "registrato_utc": "2026-12-28T14:11:19Z",
    "commit_privato": "2e9210d8b4e44ca6c9d953e70d7958cec0665f73"
+  },
+  {
+   "titolo": "Candidato RQ per il 2027, il rivale della qualifica: anche la qualifica si prevede meglio con due modelli? Protocollo fissato il 28/12 alle 16:09, prima di qualunque run",
+   "versione": 1,
+   "sha256": "08b09c1588f1243917d0ff6d3caca2fff889dea5f0c2b674619dd240b8f04307",
+   "registrato_utc": "2026-12-28T16:25:32Z",
+   "commit_privato": "dedfc4bfbe4fbe3b36e177480f7e17bc0e648478"
+  },
+  {
+   "titolo": "Il modello del 2027, finito: tiene tutto insieme? E la tabella delle posizioni e lo strumento del fanta passano, su questo modello? Protocollo fissato il 28/12 alle 16:09, prima di qualunque run",
+   "versione": 1,
+   "sha256": "13b5ced5049253fc170924b32466f95bba62f297d2936510064a7de73be9c6f9",
+   "registrato_utc": "2026-12-28T16:25:32Z",
+   "commit_privato": "dedfc4bfbe4fbe3b36e177480f7e17bc0e648478"
   }
  ]
 }
