@@ -896,6 +896,8 @@ const D = {};        // i dati della pagina, caricati all'avvio
     }).catch(niente);
   }
   window.addEventListener('hashchange', function () { mostra(true); fresca(); });
+  // il collegamento all'altra lingua si porta dietro la sezione che si sta guardando
+  ['pointerdown', 'click'].forEach(function (e) { $('lingua').addEventListener(e, function () { this.hash = location.hash; }); });
   var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(disegnaCampionato, 150); });
   window.addEventListener('load', function () {              // telemetria.js e studi.js arrivano dopo
     mostra(false);
