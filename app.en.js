@@ -265,7 +265,7 @@ const D = {};
     if (!A) return;
     var R = ((sprint ? D.sprint_prediction : D.race_prediction) || []).filter(function (r) { return A[r.driver]; }).sort(function (a, b) { return a.pos_exp - b.pos_exp; });
     var n = A[R[0].driver].length - 1, vero = {}, top = { p: 0 }, da = 1, dal = 0, al = 0;
-    if (!sprint) (D.arrivo_reale || []).forEach(function (a) { vero[a.driver] = a.dnf ? n : a.pos - 1; });
+    ((sprint ? D.sprint_reale : D.arrivo_reale) || []).forEach(function (a) { if (!a.dns) vero[a.driver] = a.dnf || a.dsq ? n : a.pos - 1; });
     R.forEach(function (r) { A[r.driver].slice(0, n).forEach(function (p, i) { if (p > top.p) top = { p: p, i: i, d: r.driver }; }); });
     for (var k = 1; k <= n + 1; k++) if (k > n || R.some(function (r) { return A[r.driver][k - 1] >= 0.2; })) {
       if (k - da > al - dal + 1) { dal = da; al = k - 1; }
@@ -291,17 +291,18 @@ const D = {};
     var parte = {}; (D.griglia_partenza || []).forEach(function (r) { parte[r.driver] = r.pos; });
     var haParte = Object.keys(parte).length > 0;
     var finita = !!(D.gara_reale && (D.arrivo_reale || []).length);
+    var posto = function (a) { return a.dns || a.dsq || a.dnf ? '<span class="rit">' + (a.dns ? 'DNS' : a.dsq ? 'DSQ' : 'ret.') + '</span>' : '<span class="pos-v">' + a.pos + '</span>'; };
     scen.hidden = ord.hidden = true;
     if (stato.s === 'gara' && finita) {
       lead.textContent = 'Real finish next to the prediction frozen before the start.';
       t.innerHTML = '<thead><tr><th class="rk">Finish</th><th>Driver</th>' + (haParte ? '<th class="num hide-s">Start</th>' : '') + '<th class="num">Win</th><th class="num">Podium</th><th class="hide-m">80% range</th></tr></thead><tbody>'
         + D.arrivo_reale.map(function (a) {
           var r = base[a.driver] || {};
-          return '<tr><td class="rk">' + (a.dnf ? '<span class="rit">ret.</span>' : '<span class="pos-v">' + a.pos + '</span>') + '</td><td>' + drv(a.driver, a.team || r.team) + '</td>'
+          return '<tr><td class="rk">' + posto(a) + '</td><td>' + drv(a.driver, a.team || r.team) + '</td>'
             + (haParte ? '<td class="num hide-s">' + (parte[a.driver] ? 'P' + parte[a.driver] : '–') + '</td>' : '')
             + '<td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="hide-m">' + rcell(r.pos_p10, r.pos_p90, r.pos_exp, n) + '</td></tr>';
         }).join('') + '</tbody>';
-      nota.textContent = 'The probabilities are those of the prediction frozen before the race. “ret.” means retired.';
+      nota.textContent = 'The probabilities are those of the prediction frozen before the race. “ret.” means retired, “DSQ” disqualified, “DNS” did not start.';
     } else if (stato.s === 'gara') {
       var chiavi = ['asciutto', 'pioggia_gara', 'safety_car', 'pioggia_quali'].filter(function (k) { return D.scenarios && D.scenarios[k]; });
       if (chiavi.length > 1) {
@@ -338,11 +339,12 @@ const D = {};
       }
     } else if (stato.s === 'sprint') {
       var sp = (D.sprint_prediction || []).slice().sort(function (a, b) { return (a.pos || 99) - (b.pos || 99); });
-      lead.textContent = 'Prediction for the sprint, sorted by expected position.';
-      t.innerHTML = '<thead><tr><th class="rk">Pos.</th><th>Driver</th><th class="num">Win</th><th class="num">Podium</th><th class="hide-s">80% range</th><th class="num">Expected points</th></tr></thead><tbody>'
+      var vera = {}; (D.sprint_reale || []).forEach(function (a) { vera[a.driver] = a; });
+      lead.textContent = D.sprint_reale ? 'Sprint prediction, with the actual result.' : 'Prediction for the sprint, sorted by expected position.';
+      t.innerHTML = '<thead><tr><th class="rk">Pos.</th><th>Driver</th>' + (D.sprint_reale ? '<th class="num">Finish</th>' : '') + '<th class="num">Win</th><th class="num">Podium</th><th class="hide-s">80% range</th><th class="num">Expected points</th></tr></thead><tbody>'
         + sp.map(function (r) {
           var f = fascia(r.fascia);
-          return '<tr><td class="rk">P' + r.pos + '</td><td>' + drv(r.driver, r.team) + '</td><td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="hide-s">'
+          return '<tr><td class="rk">P' + r.pos + '</td><td>' + drv(r.driver, r.team) + '</td>' + (D.sprint_reale ? '<td class="num">' + (vera[r.driver] ? posto(vera[r.driver]) : '–') + '</td>' : '') + '<td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="hide-s">'
             + rcell(f[0], f[1], null, sp.length) + '</td><td class="num">' + (r.exp_pts != null ? nf1.format(r.exp_pts) : '–') + '</td></tr>';
         }).join('') + '</tbody>';
       nota.textContent = '';
@@ -834,7 +836,7 @@ const D = {};
     h += '<section><h2 class="h3">What 30% means</h2><p>It means that in ten races like this one the event happens about three times. The model is checked on 92 races of the 2022-25 seasons, without data from the future, and on the current season: the numbers are in the Track record section.</p><p>The 80% range shows where the driver finishes in 8 of 10 simulations. It is wide when the model is uncertain: that is not a defect, it is the information.</p></section>';
     h += '<section><h2 class="h3">When it updates</h2><p>Before the weekend, after practice and after qualifying. Every version is frozen and published on GitHub before the session it predicts, with the official FIA grid when it is already out. Penalties announced after the freeze are not included.</p></section>';
     h += '<section><h2 class="h3">What it cannot do</h2><ul><li>It does not know how good each driver is in the wet: the test on past seasons did not find it.</li><li>The teams\' technical upgrades enter only when they show in the lap times.</li></ul></section>';
-    h += '<section><h2 class="h3">What changes in 2027</h2><p>From the first race of 2027 the model is a different one. Every change was tested on the 92 races of 2022-25 and checked again on the 81 of 2018-21, with the rule written first.</p><ul><li>Two models share the race and qualifying, half each. The first looks at pace, practice, tyres and the track. The second only knows where each driver starts and where he and his team have finished recently. Together they make fewer mistakes than either one alone.</li><li>Even a driver who starts at the front can have a bad day: now the simulations know it.</li><li>Before qualifying, the race is simulated on 25 possible grids, not just one.</li><li>Drivers who start far back no longer get chances of winning they do not deserve.</li><li>The hand-written form term is gone, and so are the corrections that could not be measured.</li></ul><p>The tests are in the studies: <a href="#studi/rivale">Are three numbers enough to predict a race?</a> and <a href="#studi/storta">How often does it go wrong for those who start at the front?</a></p></section>';
+    h += '<section><h2 class="h3">What changes in 2027</h2><p>From the first race of 2027 the model is a different one. Every change was tested on the 92 races of 2022-25 and checked again on the 81 of 2018-21, with the rule written first.</p><ul><li>Two models share the race, the sprint and qualifying, half each. The first looks at pace, practice, tyres and the track. The second only knows where each driver starts and where he and his team have finished recently. Together they make fewer mistakes than either one alone.</li><li>Even a driver who starts at the front can have a bad day: now the simulations know it.</li><li>The risk of retiring now depends on the grid slot too: drivers who start at the front stop less often.</li><li>Before qualifying, the race is simulated on 25 possible grids, not just one.</li><li>The chance of winning is no longer trimmed by hand. Until now anyone above 50% was pulled down: 70% became 62.5%. In the 64 races of 2022-25 with such a clear favourite, the model gave them 64% on average, and they won 66% of the time.</li><li>The 80% range of the race is shorter and tells the truth: in the same seasons the driver finished inside it 82 times out of a hundred. In the old, wider one, 86.</li><li>The hand-written form term is gone, and so are the corrections that could not be measured.</li></ul><p>The tests are in the studies: <a href="#studi/rivale">Are three numbers enough to predict a race?</a> and <a href="#studi/storta">How often does it go wrong for those who start at the front?</a></p></section>';
     h += '<section><h2 class="h3">The rules we set for ourselves</h2><ul><li>Every test on the model is written in the protocol register before we see the numbers, and it is not changed afterwards.</li><li>During the season the model does not change: new ideas are tested in December, for the next year.</li><li>The track record is never rewritten: errors are corrected with dated public notes.</li></ul></section>';
     h += '<section><h2 class="h3">Are the times the real ones?</h2><p>Yes. We compared the 26,279 race laps of 2026 used in the telemetry screens one by one with the FIA\'s official lap history: they are all identical, to the thousandth. The 26,817 positions at the end of each lap, the 1,088 best times of Q1, Q2 and Q3 and the 1,132 of practice are also the official ones.</p><p>Penalties, pit stop times, engines used, tyres available and deleted laps come from the documents that the FIA publishes at every race.</p><p>In the earlier seasons, from 2018 to 2025, four races out of 173 had wrong laps or tyres at the source: we repaired them with the official times.</p></section>';
     h += '<section><h2 class="h3">Who we are</h2><p>PoleLap is an amateur, non-commercial project: no subscriptions, no advertising, no links to gambling operators. The data come from OpenF1, Jolpica, FastF1, TracingInsights, f1db and the FIA\'s public documents; the frozen predictions and the notes are public.</p></section>';
