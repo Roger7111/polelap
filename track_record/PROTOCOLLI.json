@@ -793,6 +793,13 @@
    "sha256": "1fb3b34e565f676b3e5a989fb295ebf44c1fa136a4ba29b89765e95a626951a6",
    "registrato_utc": "2026-12-28T21:57:23Z",
    "commit_privato": "d955fb027e44a4ddc12a9bbc19e2c1546541d1be"
+  },
+  {
+   "titolo": "Le domande si' o no del fanta: le probabilita' sono giuste? Protocollo fissato il 28/12 alle 23:09, prima di qualunque run",
+   "versione": 1,
+   "sha256": "17f665724ad971b1b2086ebdf6f01025e262e7380efcd03a9ff32e979a122776",
+   "registrato_utc": "2026-12-28T22:46:59Z",
+   "commit_privato": "f62650d3e14b8a002a1bc02cc85c4a5a60a64723"
   }
  ]
 }
