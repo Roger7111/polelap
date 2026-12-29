@@ -357,11 +357,11 @@ const D = {};        // i dati della pagina, caricati all'avvio
       var sp = (D.sprint_prediction || []).slice().sort(function (a, b) { return (a.pos || 99) - (b.pos || 99); });
       var vera = {}; (D.sprint_reale || []).forEach(function (a) { vera[a.driver] = a; });
       lead.textContent = D.sprint_reale ? 'Previsione per la sprint, con l\'arrivo vero.' : 'Previsione per la sprint, in ordine di posizione attesa.';
-      t.innerHTML = '<thead><tr><th class="rk">Pos.</th><th>Pilota</th>' + (D.sprint_reale ? '<th class="num">Arrivo</th>' : '') + '<th class="num">Vittoria</th><th class="num">Podio</th><th class="hide-s">Fascia 80%</th><th class="num">Punti attesi</th></tr></thead><tbody>'
+      t.innerHTML = '<thead><tr><th class="rk">Pos.</th><th>Pilota</th>' + (D.sprint_reale ? '<th class="num">Arrivo</th>' : '') + '<th class="num">Vittoria</th><th class="num">Podio</th><th class="hide-s">Fascia 80%</th></tr></thead><tbody>'
         + sp.map(function (r) {
           var f = fascia(r.fascia);
           return '<tr><td class="rk">P' + r.pos + '</td><td>' + drv(r.driver, r.team) + '</td>' + (D.sprint_reale ? '<td class="num">' + (vera[r.driver] ? posto(vera[r.driver]) : '–') + '</td>' : '') + '<td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="hide-s">'
-            + rcell(f[0], f[1], null, sp.length) + '</td><td class="num">' + (r.exp_pts != null ? nf1.format(r.exp_pts) : '–') + '</td></tr>';
+            + rcell(f[0], f[1], null, sp.length) + '</td></tr>';
         }).join('') + '</tbody>';
       nota.textContent = '';
     } else {
@@ -774,12 +774,6 @@ const D = {};        // i dati della pagina, caricati all'avvio
 
     h += pannello('a-sc', 'Safety car', '<div id="a-sc-corpo"><p class="stato">Carico i numeri…</p></div>');
 
-    var ff = (D.fantaf1 || []).slice().sort(function (a, b) { return b.exp_pts - a.exp_pts; }).slice(0, 12);
-    if (ff.length) {
-      h += pannello('a-fantaf1', 'FantaF1, punti attesi', '<p class="lead">Quanti punti ci aspettiamo da ogni pilota in questo Gran Premio. I primi 12.</p><p class="note">È la media di tutte le gare simulate, dove a volte vince e a volte si ritira: per questo non sono mai punti tondi.</p>'
-        + barList(ff.map(function (r) { return { lab: sw(r.team) + esc(nm(r.driver)), v: r.exp_pts, txt: nf1.format(r.exp_pts) }; }), { max: Math.max(1, ff[0].exp_pts) }));
-    }
-
     var ts = D.tyre_strategy || {};
     if (ts.compounds && ts.total_laps && ts.base_lap) {
       var st = gomme(ts).slice(0, 6), dalleLibere = /^fp/i.test(ts.source || ''), daGare = ts.source === 'gare', ct = ts.controllo;
@@ -843,7 +837,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
     h += pannello('a-vince', 'Da dove si vince', '<div id="a-vince-c"><p class="stato">Carico i numeri…</p></div>') + pannello('a-testa', 'Chi è in testa vince?', '<div id="a-testa-c"></div>') + pannello('a-arriva', 'Da dove si parte, dove si arriva', '<div id="a-arriva-c"></div>');
     j('data/storia.json').then(disegnaStoria).catch(function () { $('a-vince-c').innerHTML = '<p class="note">I numeri non si sono caricati.</p>'; });
     j('telemetria/indice.json').then(disegnaSC).catch(function () { $('a-sc-corpo').innerHTML = '<p class="note">I numeri della safety car non si sono caricati.</p>'; });
-    var ORDINE = ['a-passo', 'a-affidabilita', 'a-fantaf1', 'a-gomme', 'a-griglia', 'a-supertimes', 'a-ers', 'a-sviluppo', 'a-forma', 'a-h2h', 'a-sc', 'a-pit', 'a-squadre', 'a-vince', 'a-testa', 'a-arriva'];
+    var ORDINE = ['a-passo', 'a-affidabilita', 'a-gomme', 'a-griglia', 'a-supertimes', 'a-ers', 'a-sviluppo', 'a-forma', 'a-h2h', 'a-sc', 'a-pit', 'a-squadre', 'a-vince', 'a-testa', 'a-arriva'];
     h = ORDINE.map(function (k) { return schede[k] || ''; }).join('');
     indice.sort(function (a, b) { return ORDINE.indexOf(a[0]) - ORDINE.indexOf(b[0]); });
     $('s-analisi').innerHTML = '<div class="intro"><p class="eyebrow">Analisi</p><h1>Dentro i numeri</h1><p class="lead">I dati che il modello usa, uno per scheda. Sotto ogni titolo c\'è cosa dicono; «Come si legge» spiega il grafico.</p></div>'
@@ -897,7 +891,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
   }
 
   /* ── Avvio e navigazione ────────────────────────────────────────────────── */
-  var VISTE = ['weekend', 'campionato', 'trackrecord', 'telemetria', 'analisi', 'studi', 'metodo'];   // telemetria: telemetria.js, con #telemetria/schermata/gara
+  var VISTE = ['weekend', 'fanta', 'campionato', 'trackrecord', 'telemetria', 'analisi', 'studi', 'metodo'];   // telemetria: telemetria.js, con #telemetria/schermata/gara
   var PANNELLI = { weekend: renderWeekend, campionato: renderCampionato, trackrecord: renderTrack, analisi: renderAnalisi, metodo: renderMetodo };
   function mostra(scorri) {
     var v = location.hash.slice(1).split('/')[0];
@@ -907,13 +901,14 @@ const D = {};        // i dati della pagina, caricati all'avvio
     if (v === 'campionato') disegnaCampionato();
     if (v === 'telemetria' && window.TELEMETRIA) window.TELEMETRIA.apri();
     if (v === 'studi' && window.STUDI) window.STUDI.apri();
+    if (v === 'fanta' && window.FANTAPAGINA) window.FANTAPAGINA.apri();
     if (scorri) window.scrollTo(0, 0);
   }
   function j(url) {
     return fetch(url + '?_=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(url + ': ' + r.status); return r.json(); });
   }
   function niente() { return null; }
-  window.PL = { $: $, esc: esc, nm: nm, sq: sq, gp: gp, sw: sw, nf0: nf0, nf1: nf1, nf2: nf2, dataBreve: dataBreve };   // per telemetria.js e studi.js
+  window.PL = { $: $, esc: esc, nm: nm, sq: sq, gp: gp, sw: sw, nf0: nf0, nf1: nf1, nf2: nf2, dataBreve: dataBreve, dati: function () { return D; } };   // per telemetria.js, studi.js e fantapagina.js
   // Una pagina rimasta aperta, o ripresa dalla memoria del browser, ha il codice di allora e legge i dati di oggi: qualche
   // schermata resta vuota (25/12, Punti forti). Se in index.html le versioni ?v= sono cambiate, la pagina si ricarica da sola.
   function versioni(doc) { return [].map.call(doc.querySelectorAll('script[src*="?v="], link[href*="?v="]'), function (e) { return e.getAttribute('src') || e.getAttribute('href'); }).join(); }
