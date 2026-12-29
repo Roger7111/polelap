@@ -800,6 +800,13 @@
    "sha256": "17f665724ad971b1b2086ebdf6f01025e262e7380efcd03a9ff32e979a122776",
    "registrato_utc": "2026-12-28T22:46:59Z",
    "commit_privato": "f62650d3e14b8a002a1bc02cc85c4a5a60a64723"
+  },
+  {
+   "titolo": "Candidato VS, nei weekend con la sprint: la qualifica sprint del venerdi' serve a prevedere quella del sabato? Protocollo fissato il 29/12 alle 17:45, prima di qualunque run sui weekend mai visti",
+   "versione": 1,
+   "sha256": "b211ee33e1c273f16ea28e0caf313896b86d142d053535501cd1b9dd47715ac0",
+   "registrato_utc": "2026-12-29T17:04:51Z",
+   "commit_privato": "1ebdc9b52fe789a2dbd536fb341138217d59c4f0"
   }
  ]
 }
