@@ -83,8 +83,9 @@
       .media.forEach(function (v, i) { out[p.piloti[i]] = v; });
     return out;
   }
+  function corsa() { var D = P.dati() || {}; return D.nome === DATI.nome ? D : (D.ultima || {}).nome === DATI.nome ? D.ultima : {}; }
   function andata(R) {
-    var D = P.dati() || {}, U = D.nome === DATI.nome ? D : (D.ultima || {}).nome === DATI.nome ? D.ultima : {}, g = veri(U.arrivo_reale, L.regole.gara), s = veri(U.sprint_reale, L.regole.sprint, 1);
+    var U = corsa(), g = veri(U.arrivo_reale, L.regole.gara), s = veri(U.sprint_reale, L.regole.sprint, 1);
     var C = R.filter(function (r) { return r.d in g; }).map(function (r) { var v = g[r.d] + (s[r.d] || 0); return { r: r, v: v, scarto: Math.abs(v - r.v), dentro: v >= r.basso && v <= r.alto }; }).sort(function (a, b) { return b.v - a.v; });
     if (!C.length) return '';
     return '<section class="block"><div class="block-head"><div><h2>How it went</h2><p class="lead">The actual points under your league\'s rules, next to the expected ones. On average they differ by ' + n1(C.reduce(function (t, c) { return t + c.scarto; }, 0) / C.length)
@@ -94,13 +95,18 @@
       }).join('') + '</tbody></table></div></section>';
   }
   var FASCE = { 5: 'at least 6 times out of 10', 4: '4 to 6 times out of 10', 3: '2 to 4 times out of 10', 2: 'from 1 time in 20 to 2 in 10', 1: 'less than 1 time in 20' };
-  function indici(I, squadre) {
+  function migliori() {
+    var M = window.FANTA.MODELLO, U = corsa(), g = veri(U.arrivo_reale, M.gara), s = veri(U.sprint_reale, M.sprint, 1);
+    var T = Object.keys(g).map(function (d) { return { d: d, v: g[d] + (s[d] || 0) }; }).sort(function (a, b) { return b.v - a.v; });
+    return T.length < 5 || !DATI.indice ? '' : '<p>The top five scorers in the end, with the index we gave them: ' + T.filter(function (x) { return x.v >= T[4].v; }).map(function (x) { return '<b>' + esc(nm(x.d)) + ' ' + DATI.indice[x.d] + '</b>'; }).join(', ') + '.</p>';
+  }
+  function indici(I, squadre, dopo) {
     if (!I) return '';
     return '<section class="block"><div class="block-head"><div><h2>The driver index</h2><p class="lead">From 1 to 5: how often a driver ends the weekend among the five top fantasy scorers.</p></div></div>'
       + [5, 4, 3, 2, 1].map(function (k) {
         var chi = Object.keys(I).filter(function (d) { return I[d] === k; }).sort(function (a, b) { return nm(a).localeCompare(nm(b)); });
         return chi.length ? '<div class="squadra"><p class="tit"><b class="voto">' + k + '</b> ' + FASCE[k] + '</p><p class="scelti">' + chi.map(function (d) { return '<span class="drv">' + sw(squadre[d]) + '<b>' + esc(nm(d)) + '</b></span>'; }).join('') + '</p></div>' : '';
-      }).join('') + '<p class="note">Counted over 5,000 simulated weekends, with the rules of the “' + LEGHE.quattro.nome + '” league. It is an estimate, not advice. Tested on 173 races from 2018 to 2025: drivers rated 5 made the top five 8 times out of 10, drivers rated 1 less than 2 times in 100.</p></section>';
+      }).join('') + (dopo || '') + '<p class="note">Counted over 5,000 simulated weekends, with the rules of the “' + LEGHE.quattro.nome + '” league. It is an estimate, not advice. Tested on 173 races from 2018 to 2025: drivers rated 5 made the top five 8 times out of 10, drivers rated 1 less than 2 times in 100.</p></section>';
   }
   var ULTIMI = [];
   function solaSquadra() {
@@ -121,7 +127,7 @@
     var passata = DATI === ULTIMA && (P.dati() || {}).nome !== DATI.nome;
     $('s-fanta').innerHTML = '<div class="intro"><p class="eyebrow">Fantasy</p><h1>How many points to expect</h1><p class="lead">' + esc(P.gp(DATI.nome)) + ', prediction ' + (QUANDO[DATI.momento] || '') + '.</p>'
       + (passata ? '<p><button class="chip" id="f-torna">Back to the next Grand Prix</button></p>' : '') + (DATI.prova ? '<p class="note">This is a trial, on a race already run: simulations redone in December with the 2027 model, without any qualifying or race laps. They are not the prediction published before the weekend.</p>' : '')
-      + '</div><div id="f-veri"></div>' + indici(DATI.indice, DATI.squadre)
+      + '</div><div id="f-veri"></div>' + indici(DATI.indice, DATI.squadre, migliori())
       + '<section class="block"><div class="block-head"><div><h2>Your league</h2><p class="lead">Start from a template, then change what you need. The rules stay in this browser.</p></div></div>'
       + '<div class="chips">' + Object.keys(LEGHE).map(function (id) { return '<button class="chip" data-l="' + id + '" aria-pressed="' + (L.lega === id) + '">' + LEGHE[id].nome + '</button>'; }).join('') + '</div>'
       + '<div class="voci"><label><span>Drivers</span>' + numero('', 'piloti', L.piloti, 'Drivers', 1) + '</label><label><span>Credits</span>' + numero('', 'credits', L.crediti, 'Credits', 1) + '</label>'
