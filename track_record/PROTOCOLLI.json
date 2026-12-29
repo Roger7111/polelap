@@ -835,6 +835,13 @@
    "sha256": "ebc57ad4d09f3775e13e0a9b84e8bf5226d2f0e57299f9c08b7dca2ec3dc72cd",
    "registrato_utc": "2026-12-29T19:33:37Z",
    "commit_privato": "01da066064669705f7cb1a6bab34410c4422ef36"
+  },
+  {
+   "titolo": "Candidato FPF, dopo le sole FP1: la forma di prima del weekend serve ancora? Protocollo fissato il 29/12 alle 22:31, prima di qualunque run sulle gare mai viste",
+   "versione": 1,
+   "sha256": "80823aca5caa18c32052bced4a07755884ba5be8ab0c4b9e78eacec8b7104cab",
+   "registrato_utc": "2026-12-29T22:03:09Z",
+   "commit_privato": "d6c38ae9f626b0537f8e55b3de4c1b9f788c4888"
   }
  ]
 }
