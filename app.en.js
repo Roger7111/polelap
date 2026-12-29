@@ -21,7 +21,7 @@ const D = {};
   var fGiorno = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var DATI = {"Sereno": "Clear sky", "Prevalentemente sereno": "Mostly clear", "Parzialmente nuvoloso": "Partly cloudy", "Coperto": "Overcast", "Nebbia": "Fog", "Nebbia con brina": "Rime fog", "Pioggerella leggera": "Light drizzle", "Pioggerella moderata": "Moderate drizzle", "Pioggerella intensa": "Heavy drizzle", "Pioggia leggera": "Light rain", "Pioggia moderata": "Moderate rain", "Pioggia intensa": "Heavy rain", "Neve leggera": "Light snow", "Neve moderata": "Moderate snow", "Neve intensa": "Heavy snow", "Rovesci leggeri": "Light showers", "Rovesci moderati": "Moderate showers", "Rovesci violenti": "Violent showers", "Temporale": "Thunderstorm", "Temporale con grandine": "Thunderstorm with hail", "Temporale con grandine intensa": "Thunderstorm with heavy hail", "N/D": "n/a", "Asciutto": "Dry", "Pioggia in gara": "Rain in the race", "Safety Car prolungata": "Long safety car", "Pioggia in qualifica": "Rain in qualifying", "Scenario nominale — condizioni secche standard.": "Normal scenario: standard dry conditions.", "Alta variabilità: il campo si comprime, i risultati diventano imprevedibili.": "High variability: the field closes up and the results become unpredictable.", "Campo compresso: svantaggio per chi ha già sorpassato, vantaggio per chi è in attacco.": "The field is closed up: bad for drivers who have already passed, good for drivers on the attack.", "Griglia mescolata: partenze anomale amplificano l'incertezza in gara.": "Mixed grid: unusual starting positions make the race more uncertain.", "Barcellona-Catalunya": "Barcelona-Catalunya", "Montecarlo": "Monte Carlo", "Per il 2027 Pirelli ha annunciato gomme che calano di più: a inizio stagione questi numeri possono essere bassi.": "For 2027 Pirelli has announced tyres that drop off more: at the start of the season these numbers can be too low.", "guasto": "failure", "incidente": "accident", "non partito": "did not start", "penalità non scontata": "penalty not served", "velocità in pit lane": "pit lane speeding", "bandiere gialle": "yellow flags", "bandiere blu": "blue flags", "vantaggio fuori pista": "off-track advantage", "rientro pericoloso": "unsafe return to the track", "limiti della pista": "track limits", "collisione": "collision", "guida scorretta": "improper driving", "ostacolo": "impeding", "safety car": "safety car", "partenza": "start", "uscita dai box": "pit exit", "motore": "engine", "parco chiuso": "parc fermé", "tecnica": "technical", "istruzioni della direzione gara": "race director's instructions", "altro": "other"};
+  var DATI = {"Sereno": "Clear sky", "Prevalentemente sereno": "Mostly clear", "Parzialmente nuvoloso": "Partly cloudy", "Coperto": "Overcast", "Nebbia": "Fog", "Nebbia con brina": "Rime fog", "Pioggerella leggera": "Light drizzle", "Pioggerella moderata": "Moderate drizzle", "Pioggerella intensa": "Heavy drizzle", "Pioggia leggera": "Light rain", "Pioggia moderata": "Moderate rain", "Pioggia intensa": "Heavy rain", "Neve leggera": "Light snow", "Neve moderata": "Moderate snow", "Neve intensa": "Heavy snow", "Rovesci leggeri": "Light showers", "Rovesci moderati": "Moderate showers", "Rovesci violenti": "Violent showers", "Temporale": "Thunderstorm", "Temporale con grandine": "Thunderstorm with hail", "Temporale con grandine intensa": "Thunderstorm with heavy hail", "N/D": "n/a", "Asciutto": "Dry", "Barcellona-Catalunya": "Barcelona-Catalunya", "Montecarlo": "Monte Carlo", "Per il 2027 Pirelli ha annunciato gomme che calano di più: a inizio stagione questi numeri possono essere bassi.": "For 2027 Pirelli has announced tyres that drop off more: at the start of the season these numbers can be too low.", "guasto": "failure", "incidente": "accident", "non partito": "did not start", "penalità non scontata": "penalty not served", "velocità in pit lane": "pit lane speeding", "bandiere gialle": "yellow flags", "bandiere blu": "blue flags", "vantaggio fuori pista": "off-track advantage", "rientro pericoloso": "unsafe return to the track", "limiti della pista": "track limits", "collisione": "collision", "guida scorretta": "improper driving", "ostacolo": "impeding", "safety car": "safety car", "partenza": "start", "uscita dai box": "pit exit", "motore": "engine", "parco chiuso": "parc fermé", "tecnica": "technical", "istruzioni della direzione gara": "race director's instructions", "altro": "other"};
   function dato(s) { return DATI[s] || s; }
   function nm(c) { return NOMI[c] || c; }
   function sq(t) { return SQ[t] || t || ''; }
@@ -35,12 +35,6 @@ const D = {};
     if (v > 99.9 && v < 100) return '>99.9%';
     if (v > 99 && v < 100) return nf1.format(v) + '%';
     return (v >= 10 ? nf0.format(v) : nf1.format(v)) + '%';
-  }
-  function dpp(d) {
-    if (d == null || isNaN(d)) return '';
-    var v = d * 100;
-    if (Math.abs(v) < 0.05) return 'unchanged';
-    return (v > 0 ? '+' : '−') + nf1.format(Math.abs(v)) + ' points';
   }
   function itDT(d) { return fDay.format(d) + ', ' + fTime.format(d); }
   function dataBreve(iso) { return fData.format(new Date(String(iso).slice(0, 10) + 'T12:00:00Z')); }
@@ -65,9 +59,9 @@ const D = {};
     return '<div class="drv"><span class="sw" style="--c:' + col(team) + '"></span><span><b>' + esc(nm(code)) + '</b><small>' + esc(sq(team)) + (extra || '') + '</small></span></div>';
   }
   function sw(team) { return '<span class="sw" style="--c:' + col(team) + '"></span>'; }
-  function pcell(p, delta) {
+  function pcell(p) {
     var w = Math.max(0, Math.min(100, (p || 0) * 100));
-    return '<div class="pc"><span class="bar"><i style="width:' + w + '%"></i></span><span class="v">' + pct(p) + (delta != null ? '<span class="dl">' + dpp(delta) + '</span>' : '') + '</span></div>';
+    return '<div class="pc"><span class="bar"><i style="width:' + w + '%"></i></span><span class="v">' + pct(p) + '</span></div>';
   }
   function rcell(lo, hi, mid, n) {
     if (!lo || !hi) return '<span class="note">–</span>';
@@ -114,7 +108,7 @@ const D = {};
       renderCampionato(); renderTrack(); disegnaCampionato();
     }).catch(niente);
   }
-  var stato = { s: 'gara', sc: 'asciutto', ord: 'arrivo' };
+  var stato = { s: 'gara', ord: 'arrivo' };
   function renderWeekend() {
     var wi = D.weather_info || {}, tz = wi.tz || TZ;
     var sess = (wi.sessions || []).map(function (s) { return { name: s.name, d: zonedToUtc(s.dt, tz) }; });
@@ -172,7 +166,6 @@ const D = {};
     h += (bottoni.length > 1 ? '<div class="seg" role="group" aria-label="Session" id="seg-sess">' + bottoni.map(function (b) { return '<button type="button" data-k="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div>' : '') + '</div>';
     var fav = rp[0] || {}, cento = Math.round(100 * (fav.p_win || 0));
     h += guida(['<b>Win</b> and <b>Podium</b>: how likely it is, out of a hundred.', '<b>80% range</b>: the positions where the driver finishes eight times out of ten. The dot is the average position.', 'A wide range means an uncertain race. A retirement counts as last place, so the risk of stopping also has a weight.'], cento > 5 ? esc(nm(fav.driver)) + ' at ' + pct(fav.p_win) + ' means that in a hundred races like this one he wins about ' + cento + ', and someone else wins the other ' + (100 - cento) + '.' : '');
-    h += '<div class="chips" id="scen" role="group" aria-label="Race scenario"></div>';
     h += '<div class="chips" id="ord" role="group" aria-label="Table order" hidden><span class="note" style="align-self:center">Sort by</span>'
       + '<button type="button" class="chip" data-k="arrivo">Average finish</button><button type="button" class="chip" data-k="vittoria">Win</button></div>';
     h += '<div class="tbl"><table class="t" id="tpred"></table></div><p class="note" id="pred-note"></p></div><div class="block" id="b-arrivo" hidden></div>';
@@ -285,14 +278,14 @@ const D = {};
   function tabellaWeekend() {
     tabellaArrivo();
     premuto('seg-sess', stato.s);
-    var scen = $('scen'), ord = $('ord'), t = $('tpred'), lead = $('pred-lead'), nota = $('pred-note');
+    var ord = $('ord'), t = $('tpred'), lead = $('pred-lead'), nota = $('pred-note');
     var rpred = D.race_prediction || [], n = rpred.length || 20;
     var base = {}; rpred.forEach(function (r) { base[r.driver] = r; });
     var parte = {}; (D.griglia_partenza || []).forEach(function (r) { parte[r.driver] = r.pos; });
     var haParte = Object.keys(parte).length > 0;
     var finita = !!(D.gara_reale && (D.arrivo_reale || []).length);
     var posto = function (a) { return a.dns || a.dsq || a.dnf ? '<span class="rit">' + (a.dns ? 'DNS' : a.dsq ? 'DSQ' : 'ret.') + '</span>' : '<span class="pos-v">' + a.pos + '</span>'; };
-    scen.hidden = ord.hidden = true;
+    ord.hidden = true;
     if (stato.s === 'gara' && finita) {
       lead.textContent = 'Real finish next to the prediction frozen before the start.';
       t.innerHTML = '<thead><tr><th class="rk">Finish</th><th>Driver</th>' + (haParte ? '<th class="num hide-s">Start</th>' : '') + '<th class="num">Win</th><th class="num">Podium</th><th class="hide-m">80% range</th></tr></thead><tbody>'
@@ -304,39 +297,20 @@ const D = {};
         }).join('') + '</tbody>';
       nota.textContent = 'The probabilities are those of the prediction frozen before the race. “ret.” means retired, “DSQ” disqualified, “DNS” did not start.';
     } else if (stato.s === 'gara') {
-      var chiavi = ['asciutto', 'pioggia_gara', 'safety_car', 'pioggia_quali'].filter(function (k) { return D.scenarios && D.scenarios[k]; });
-      if (chiavi.length > 1) {
-        scen.hidden = false;
-        scen.innerHTML = chiavi.map(function (k) { return '<button type="button" class="chip" data-k="' + k + '">' + esc(dato(D.scenarios[k].label)) + '</button>'; }).join('');
-        premuto('scen', stato.sc);
-        suClic('scen', function (k) { stato.sc = k; tabellaWeekend(); });
-      }
-      if (stato.sc === 'asciutto' || !D.scenarios || !D.scenarios[stato.sc]) {
-        ord.hidden = false;
-        premuto('ord', stato.ord);
-        var perArrivo = stato.ord === 'arrivo';
-        var rows = rpred.slice().sort(perArrivo ? function (a, b) { return (a.pos_exp || 99) - (b.pos_exp || 99) || b.p_win - a.p_win; }
-          : function (a, b) { return b.p_win - a.p_win || b.p_podio - a.p_podio; });
-        lead.textContent = 'Prediction for a dry race, sorted by ' + (perArrivo ? 'average finish' : 'win probability') + '.' + (haParte ? ' Starting grid: ' + (D.griglia_partenza_fonte === 'reale' || D.griglia_partenza_fonte === 'ufficiale FIA' ? 'official.' : 'predicted.') : '');
-        t.innerHTML = '<thead><tr><th>Driver</th>' + (haParte ? '<th class="num hide-s">Start</th>' : '') + '<th class="num hide-s">Average finish</th><th class="num">Win</th><th class="num">Podium</th><th class="num hide-s">In the points</th><th>80% range</th><th class="num hide-m">Retirement</th></tr></thead><tbody>'
-          + rows.map(function (r) {
-            return '<tr><td>' + drv(r.driver, r.team) + '</td>' + (haParte ? '<td class="num hide-s">' + (parte[r.driver] ? 'P' + parte[r.driver] : '–') + '</td>' : '')
-              + '<td class="num hide-s">' + (r.pos_exp ? nf1.format(r.pos_exp) : '–') + '</td>'
-              + '<td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="num hide-s">' + pct(r.p_points) + '</td><td>'
-              + rcell(r.pos_p10, r.pos_p90, r.pos_exp, n) + '</td><td class="num hide-m">' + pct(r.p_dnf) + '</td></tr>';
-          }).join('') + '</tbody>';
-        nota.textContent = 'Average finish: the average position in the simulated races. 80% range: in 8 of 10 simulations the driver finishes inside this range; the dot is the average position. A retirement counts as last place.';
-      } else {
-        var sc = D.scenarios[stato.sc];
-        var rs = (sc.prediction || []).slice().sort(function (a, b) { return b.p_win - a.p_win || b.p_podio - a.p_podio; });
-        lead.textContent = dato(sc.desc || '');
-        t.innerHTML = '<thead><tr><th>Driver</th><th class="num">Win</th><th class="num">Podium</th><th class="num hide-s">In the points</th></tr></thead><tbody>'
-          + rs.map(function (r) {
-            var b = base[r.driver] || {};
-            return '<tr><td>' + drv(r.driver, r.team || b.team) + '</td><td>' + pcell(r.p_win, r.delta_win) + '</td><td>' + pcell(r.p_podio, r.delta_podio) + '</td><td class="num hide-s">' + pct(r.p_points) + '</td></tr>';
-          }).join('') + '</tbody>';
-        nota.textContent = 'Below each probability, the difference from the dry race, in percentage points.';
-      }
+      ord.hidden = false;
+      premuto('ord', stato.ord);
+      var perArrivo = stato.ord === 'arrivo';
+      var rows = rpred.slice().sort(perArrivo ? function (a, b) { return (a.pos_exp || 99) - (b.pos_exp || 99) || b.p_win - a.p_win; }
+        : function (a, b) { return b.p_win - a.p_win || b.p_podio - a.p_podio; });
+      lead.textContent = 'Race prediction, sorted by ' + (perArrivo ? 'average finish' : 'win probability') + '.' + (haParte ? ' Starting grid: ' + (D.griglia_partenza_fonte === 'reale' || D.griglia_partenza_fonte === 'ufficiale FIA' ? 'official.' : 'predicted.') : '');
+      t.innerHTML = '<thead><tr><th>Driver</th>' + (haParte ? '<th class="num hide-s">Start</th>' : '') + '<th class="num hide-s">Average finish</th><th class="num">Win</th><th class="num">Podium</th><th class="num hide-s">In the points</th><th>80% range</th><th class="num hide-m">Retirement</th></tr></thead><tbody>'
+        + rows.map(function (r) {
+          return '<tr><td>' + drv(r.driver, r.team) + '</td>' + (haParte ? '<td class="num hide-s">' + (parte[r.driver] ? 'P' + parte[r.driver] : '–') + '</td>' : '')
+            + '<td class="num hide-s">' + (r.pos_exp ? nf1.format(r.pos_exp) : '–') + '</td>'
+            + '<td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="num hide-s">' + pct(r.p_points) + '</td><td>'
+            + rcell(r.pos_p10, r.pos_p90, r.pos_exp, n) + '</td><td class="num hide-m">' + pct(r.p_dnf) + '</td></tr>';
+        }).join('') + '</tbody>';
+      nota.textContent = 'Average finish: the average position in the simulated races. 80% range: in 8 of 10 simulations the driver finishes inside this range; the dot is the average position. A retirement counts as last place.';
     } else if (stato.s === 'sprint') {
       var sp = (D.sprint_prediction || []).slice().sort(function (a, b) { return (a.pos || 99) - (b.pos || 99); });
       var vera = {}; (D.sprint_reale || []).forEach(function (a) { vera[a.driver] = a; });
@@ -831,7 +805,7 @@ const D = {};
     h += '<section><h2 class="h3">What 30% means</h2><p>It means that in ten races like this one the event happens about three times. The model is checked on 92 races of the 2022-25 seasons, without data from the future, and on the current season: the numbers are in the Track record section.</p><p>The 80% range shows where the driver finishes in 8 of 10 simulations. It is wide when the model is uncertain: that is not a defect, it is the information.</p></section>';
     h += '<section><h2 class="h3">When it updates</h2><p>Before the weekend, after practice and after qualifying. Every version is frozen and published on GitHub before the session it predicts, with the official FIA grid when it is already out. Penalties announced after the freeze are not included.</p></section>';
     h += '<section><h2 class="h3">What it cannot do</h2><ul><li>It does not know how good each driver is in the wet: the test on past seasons did not find it.</li><li>The teams\' technical upgrades enter only when they show in the lap times.</li></ul></section>';
-    h += '<section><h2 class="h3">What changes in 2027</h2><p>From the first race of 2027 the model is a different one. Every change was tested on the 92 races of 2022-25 and checked again on the 81 of 2018-21, with the rule written first.</p><ul><li>Two models share the race, the sprint and qualifying, half each. The first looks at pace, practice, tyres and the track. The second only knows where each driver starts and where he and his team have finished recently. Together they make fewer mistakes than either one alone.</li><li>Even a driver who starts at the front can have a bad day: now the simulations know it.</li><li>The risk of retiring now depends on the grid slot too: drivers who start at the front stop less often.</li><li>Before qualifying, the race is simulated on 2,000 possible grids, not just one.</li><li>The chance of winning is no longer trimmed by hand. Until now anyone above 50% was pulled down: 70% became 62.5%. In the 64 races of 2022-25 with such a clear favourite, the model gave them 64% on average, and they won 66% of the time.</li><li>The 80% range of the race is shorter and tells the truth: in the same seasons the driver finished inside it 82 times out of a hundred. In the old, wider one, 86.</li><li>The hand-written form term is gone, and so are the corrections that could not be measured.</li></ul><p>The tests are in the studies: <a href="#studi/rivale">Are three numbers enough to predict a race?</a> and <a href="#studi/storta">How often does it go wrong for those who start at the front?</a></p></section>';
+    h += '<section><h2 class="h3">What changes in 2027</h2><p>From the first race of 2027 the model is a different one. Every change was tested on the 92 races of 2022-25 and checked again on the 81 of 2018-21, with the rule written first. For sprint weekends, which did not exist in 2018-20, the check is on the sprint weekends of 2025-26.</p><ul><li>Two models share the race, the sprint and qualifying, half each. The first looks at pace, practice, tyres and the track. The second only knows where each driver starts and where he and his team have finished recently. Together they make fewer mistakes than either one alone.</li><li>Even a driver who starts at the front can have a bad day: now the simulations know it.</li><li>The risk of retiring now depends on the grid slot too: drivers who start at the front stop less often.</li><li>Before qualifying, the race is simulated on 2,000 possible grids, not just one.</li><li>On sprint weekends the Saturday qualifying prediction also looks at Friday\'s sprint qualifying, which did not count before. Tested on the 24 weekends since 2023 with two qualifying sessions in two days: the error drops by 8%.</li><li>The chance of winning is no longer trimmed by hand. Until now anyone above 50% was pulled down: 70% became 62.5%. In the 64 races of 2022-25 with such a clear favourite, the model gave them 64% on average, and they won 66% of the time.</li><li>The 80% range of the race is shorter and tells the truth: in the same seasons the driver finished inside it 82 times out of a hundred. In the old, wider one, 86.</li><li>The hand-written form term is gone, and so are the corrections that could not be measured.</li></ul><p>The tests are in the studies: <a href="#studi/rivale">Are three numbers enough to predict a race?</a> and <a href="#studi/storta">How often does it go wrong for those who start at the front?</a></p></section>';
     h += '<section><h2 class="h3">The rules we set for ourselves</h2><ul><li>Every test on the model is written in the protocol register before we see the numbers, and it is not changed afterwards.</li><li>During the season the model does not change: new ideas are tested in December, for the next year.</li><li>The track record is never rewritten: errors are corrected with dated public notes.</li></ul></section>';
     h += '<section><h2 class="h3">Are the times the real ones?</h2><p>Yes. We compared the 26,279 race laps of 2026 used in the telemetry screens one by one with the FIA\'s official lap history: they are all identical, to the thousandth. The 26,817 positions at the end of each lap, the 1,088 best times of Q1, Q2 and Q3 and the 1,132 of practice are also the official ones.</p><p>Penalties, pit stop times, engines used, tyres available and deleted laps come from the documents that the FIA publishes at every race.</p><p>In the earlier seasons, from 2018 to 2025, four races out of 173 had wrong laps or tyres at the source: we repaired them with the official times.</p></section>';
     h += '<section><h2 class="h3">Who we are</h2><p>PoleLap is an amateur, non-commercial project: no subscriptions, no advertising, no links to gambling operators. The data come from OpenF1, Jolpica, FastF1, TracingInsights, f1db and the FIA\'s public documents; the frozen predictions and the notes are public.</p></section>';
