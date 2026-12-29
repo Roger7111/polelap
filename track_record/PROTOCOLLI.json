@@ -828,6 +828,13 @@
    "sha256": "97af40d02d48503d1c26563813f391850a6edf3f6218d9527a54d1a07dc650ac",
    "registrato_utc": "2026-12-29T18:47:16Z",
    "commit_privato": "586becd4f79beff81f6487bd0a853f8be29a08bc"
+  },
+  {
+   "titolo": "Candidato SPQ, la gara sprint prevista prima della qualifica sprint. Protocollo fissato il 29/12 alle 20:14, prima di qualunque run",
+   "versione": 1,
+   "sha256": "ebc57ad4d09f3775e13e0a9b84e8bf5226d2f0e57299f9c08b7dca2ec3dc72cd",
+   "registrato_utc": "2026-12-29T19:33:37Z",
+   "commit_privato": "01da066064669705f7cb1a6bab34410c4422ef36"
   }
  ]
 }
