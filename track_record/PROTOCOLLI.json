@@ -807,6 +807,27 @@
    "sha256": "b211ee33e1c273f16ea28e0caf313896b86d142d053535501cd1b9dd47715ac0",
    "registrato_utc": "2026-12-29T17:04:51Z",
    "commit_privato": "1ebdc9b52fe789a2dbd536fb341138217d59c4f0"
+  },
+  {
+   "titolo": "Candidato PM, i pezzi scritti a mano rimasti nel motore della gara: servono ancora? Protocollo fissato il 29/12 alle 19:25, prima di qualunque run",
+   "versione": 1,
+   "sha256": "79c5434823ffd9b1759447451de204531408ca583b3e939fa16822eed85d6b28",
+   "registrato_utc": "2026-12-29T18:47:16Z",
+   "commit_privato": "586becd4f79beff81f6487bd0a853f8be29a08bc"
+  },
+  {
+   "titolo": "Candidato RSQ, la qualifica sprint si prevede come la qualifica? Protocollo fissato il 29/12 alle 19:25, prima di qualunque run sui weekend mai visti",
+   "versione": 1,
+   "sha256": "351865072246e3fb9b1c145e00de8846c9337253d42c1647a7e9249241626d41",
+   "registrato_utc": "2026-12-29T18:47:16Z",
+   "commit_privato": "586becd4f79beff81f6487bd0a853f8be29a08bc"
+  },
+  {
+   "titolo": "Candidato RS, la gara sprint del sito. Protocollo fissato il 29/12 alle 19:25, prima di qualunque run ufficiale",
+   "versione": 1,
+   "sha256": "97af40d02d48503d1c26563813f391850a6edf3f6218d9527a54d1a07dc650ac",
+   "registrato_utc": "2026-12-29T18:47:16Z",
+   "commit_privato": "586becd4f79beff81f6487bd0a853f8be29a08bc"
   }
  ]
 }
