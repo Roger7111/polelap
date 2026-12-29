@@ -32,7 +32,7 @@ function tabella(rows) {
 
   // La query e' identica per tutti: e' il database a decidere cosa torna.
   const { data, error } = await sb.from('predictions')
-    .select('race_id,stage,computed_at,payload')
+    .select('race_id,stage,computed_at,race:payload->>race,frozen_at_utc:payload->>frozen_at_utc,git_commit:payload->>git_commit,drivers:payload->drivers')   // senza le gare simulate del fanta: pesano
     .eq('audience', 'pro').eq('prediction_type', 'race')
     .order('computed_at', { ascending: false });
 
@@ -56,11 +56,11 @@ function tabella(rows) {
   }
 
   const sel = data.map((r, i) =>
-    `<option value="${i}">${(r.payload && r.payload.race) || r.race_id} — ${r.stage}</option>`).join('');
+    `<option value="${i}">${r.race || r.race_id} — ${r.stage}</option>`).join('');
   $('#bar').innerHTML = `<select id="pick">${sel}</select> <span id="prov" class="k"></span>`;
 
   const render = i => {
-    const r = data[i], p = r.payload || {};
+    const p = data[i];
     $('#prov').textContent = (p.frozen_at_utc ? 'freeze ' + p.frozen_at_utc : '') +
                              (p.git_commit ? '  ·  commit ' + p.git_commit.slice(0, 9) : '');
     const drv = p.drivers || [];
