@@ -92,8 +92,10 @@
       .media.forEach(function (v, i) { out[p.piloti[i]] = v; });
     return out;
   }
+  /* Gli arrivi veri della gara che si sta guardando, se è già corsa. */
+  function corsa() { var D = P.dati() || {}; return D.nome === DATI.nome ? D : (D.ultima || {}).nome === DATI.nome ? D.ultima : {}; }
   function andata(R) {
-    var D = P.dati() || {}, U = D.nome === DATI.nome ? D : (D.ultima || {}).nome === DATI.nome ? D.ultima : {}, g = veri(U.arrivo_reale, L.regole.gara), s = veri(U.sprint_reale, L.regole.sprint, 1);
+    var U = corsa(), g = veri(U.arrivo_reale, L.regole.gara), s = veri(U.sprint_reale, L.regole.sprint, 1);
     var C = R.filter(function (r) { return r.d in g; }).map(function (r) { var v = g[r.d] + (s[r.d] || 0); return { r: r, v: v, scarto: Math.abs(v - r.v), dentro: v >= r.basso && v <= r.alto }; }).sort(function (a, b) { return b.v - a.v; });
     if (!C.length) return '';
     return '<section class="block"><div class="block-head"><div><h2>Com\'è andata</h2><p class="lead">I punti veri con le regole della tua lega, accanto a quelli attesi. In media lo scarto è di ' + n1(C.reduce(function (t, c) { return t + c.scarto; }, 0) / C.length)
@@ -104,13 +106,18 @@
   }
   /* L'indice: lo conta gare_simulate.py sulle stesse gare simulate. Dentro una fascia l'ordine è alfabetico, non dice chi è davanti. */
   var FASCE = { 5: 'almeno 6 volte su 10', 4: 'da 4 a 6 volte su 10', 3: 'da 2 a 4 volte su 10', 2: 'da 1 volta su 20 a 2 su 10', 1: 'meno di 1 volta su 20' };
-  function indici(I, squadre) {
+  function migliori() {
+    var M = window.FANTA.MODELLO, U = corsa(), g = veri(U.arrivo_reale, M.gara), s = veri(U.sprint_reale, M.sprint, 1);
+    var T = Object.keys(g).map(function (d) { return { d: d, v: g[d] + (s[d] || 0) }; }).sort(function (a, b) { return b.v - a.v; });
+    return T.length < 5 || !DATI.indice ? '' : '<p>I cinque con più punti alla fine, con l\'indice che gli davamo: ' + T.filter(function (x) { return x.v >= T[4].v; }).map(function (x) { return '<b>' + esc(nm(x.d)) + ' ' + DATI.indice[x.d] + '</b>'; }).join(', ') + '.</p>';
+  }
+  function indici(I, squadre, dopo) {
     if (!I) return '';
     return '<section class="block"><div class="block-head"><div><h2>L\'indice dei piloti</h2><p class="lead">Da 1 a 5: quanto spesso un pilota chiude il weekend fra i cinque che prendono più punti al fanta.</p></div></div>'
       + [5, 4, 3, 2, 1].map(function (k) {
         var chi = Object.keys(I).filter(function (d) { return I[d] === k; }).sort(function (a, b) { return nm(a).localeCompare(nm(b)); });
         return chi.length ? '<div class="squadra"><p class="tit"><b class="voto">' + k + '</b> ' + FASCE[k] + '</p><p class="scelti">' + chi.map(function (d) { return '<span class="drv">' + sw(squadre[d]) + '<b>' + esc(nm(d)) + '</b></span>'; }).join('') + '</p></div>' : '';
-      }).join('') + '<p class="note">Contato su 5.000 weekend simulati, con le regole della lega «' + LEGHE.quattro.nome + '». È una stima, non un consiglio. Provato su 173 gare dal 2018 al 2025: chi aveva 5 è finito fra i cinque 8 volte su 10, chi aveva 1 meno di 2 volte su 100.</p></section>';
+      }).join('') + (dopo || '') + '<p class="note">Contato su 5.000 weekend simulati, con le regole della lega «' + LEGHE.quattro.nome + '». È una stima, non un consiglio. Provato su 173 gare dal 2018 al 2025: chi aveva 5 è finito fra i cinque 8 volte su 10, chi aveva 1 meno di 2 volte su 100.</p></section>';
   }
   var ULTIMI = [];
   function solaSquadra() {
@@ -131,7 +138,7 @@
     var passata = DATI === ULTIMA && (P.dati() || {}).nome !== DATI.nome;
     $('s-fanta').innerHTML = '<div class="intro"><p class="eyebrow">Fanta</p><h1>Quanti punti aspettarsi</h1><p class="lead">' + esc(P.gp(DATI.nome)) + ', previsione ' + (QUANDO[DATI.momento] || '') + '.</p>'
       + (passata ? '<p><button class="chip" id="f-torna">Torna al prossimo Gran Premio</button></p>' : '') + (DATI.prova ? '<p class="note">È una prova, su una gara già corsa: simulazioni rifatte a dicembre col modello del 2027, senza i giri della qualifica e della gara. Non sono la previsione pubblicata prima del weekend.</p>' : '')
-      + '</div><div id="f-veri"></div>' + indici(DATI.indice, DATI.squadre)
+      + '</div><div id="f-veri"></div>' + indici(DATI.indice, DATI.squadre, migliori())
       + '<section class="block"><div class="block-head"><div><h2>La tua lega</h2><p class="lead">Parti da un modello, poi cambia quello che serve. Le regole restano in questo browser.</p></div></div>'
       + '<div class="chips">' + Object.keys(LEGHE).map(function (id) { return '<button class="chip" data-l="' + id + '" aria-pressed="' + (L.lega === id) + '">' + LEGHE[id].nome + '</button>'; }).join('') + '</div>'
       + '<div class="voci"><label><span>Piloti</span>' + numero('', 'piloti', L.piloti, 'Piloti', 1) + '</label><label><span>Crediti</span>' + numero('', 'crediti', L.crediti, 'Crediti', 1) + '</label>'
