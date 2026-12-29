@@ -24,7 +24,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stile.css?v=f8bf3e28">
+<link rel="stylesheet" href="stile.css?v=a7f3d139">
 <script src="gl-analytics.en.js"></script>
 </head>
 <body>
@@ -34,6 +34,7 @@
     <a class="brand" href="#weekend" aria-label="PoleLap, back to the weekend">Pole<span class="lap">Lap</span></a>
     <nav class="tabs" aria-label="Sections">
       <a href="#weekend" data-v="weekend">Weekend</a>
+      <a href="#fanta" data-v="fanta">Fantasy</a>
       <a href="#campionato" data-v="campionato">Championship</a>
       <a href="#trackrecord" data-v="trackrecord">Track record</a>
       <a href="#telemetria" data-v="telemetria">Telemetry</a>
@@ -47,6 +48,7 @@
 
 <main id="main">
   <section class="view wrap" data-view="weekend" id="s-weekend"><p class="stato">Loading the prediction…</p></section>
+  <section class="view wrap" data-view="fanta" id="s-fanta" hidden></section>
   <section class="view wrap" data-view="campionato" id="s-campionato" hidden></section>
   <section class="view wrap" data-view="trackrecord" id="s-trackrecord" hidden></section>
   <section class="view wrap" data-view="telemetria" id="s-telemetria" hidden></section>
@@ -66,8 +68,10 @@
   </div>
 </footer>
 <script src="parole.en.js?v=4e20daa2"></script>
-<script src="app.en.js?v=a5486161"></script>
+<script src="app.en.js?v=2ff36927"></script>
 <script src="telemetria.en.js?v=32e4cb9a"></script>
 <script src="studi.en.js?v=134dbf77"></script>
+<script src="fanta.js?v=de0d25c8"></script>
+<script src="fantapagina.en.js?v=0042c8fe"></script>
 </body>
 </html>
