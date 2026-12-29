@@ -109,7 +109,7 @@
   function migliori() {
     var M = window.FANTA.MODELLO, U = corsa(), g = veri(U.arrivo_reale, M.gara), s = veri(U.sprint_reale, M.sprint, 1);
     var T = Object.keys(g).map(function (d) { return { d: d, v: g[d] + (s[d] || 0) }; }).sort(function (a, b) { return b.v - a.v; });
-    return T.length < 5 || !DATI.indice ? '' : '<p>I cinque con più punti alla fine, con l\'indice che gli davamo: ' + T.filter(function (x) { return x.v >= T[4].v; }).map(function (x) { return '<b>' + esc(nm(x.d)) + ' ' + DATI.indice[x.d] + '</b>'; }).join(', ') + '.</p>';
+    return T.length < 5 || !DATI.indice ? '' : '<p>I cinque con più punti alla fine, con l\'indice che gli davamo: ' + T.filter(function (x) { return x.v >= T[4].v; }).map(function (x) { return '<b>' + esc(nm(x.d)) + (DATI.indice[x.d] ? ' ' + DATI.indice[x.d] : '') + '</b>'; }).join(', ') + '.</p>';
   }
   function indici(I, squadre, dopo) {
     if (!I) return '';
