@@ -425,3 +425,22 @@ details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding
 @media (min-width: 861px) { .panels { display: block; columns: 2; column-gap: 16px; } .panel { break-inside: avoid; margin-bottom: 16px; } .panel.wide { column-span: all; } .panel:not(.wide) + .panel.wide { margin-top: 16px; } }
 @media (max-width: 560px) { .tara .row { grid-template-columns: 128px minmax(0, 1fr) 62px; } }
 .key i.tondo { width: 10px; height: 10px; border-radius: 50%; }
+
+/* Fanta (C1) */
+#f-copiato { overflow-wrap: anywhere; }
+#s-fanta .tiles + .note { margin-top: 12px; }
+#s-fanta input[type="number"] { width: 76px; font: 500 15px/1 var(--f-text); font-variant-numeric: tabular-nums; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; padding: 9px 8px; min-height: 40px; text-align: right; }
+#s-fanta input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--ink); vertical-align: middle; }
+.voci { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px 28px; }
+.voci label { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.voci label > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.posti { border: 0; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.posti legend { font-weight: 600; font-size: 14px; padding: 0 0 8px; }
+.posti label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.squadra { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 6px; }
+.squadra + .squadra { margin-top: 8px; } .squadra:first-child { border-color: var(--ink); }
+.voto { display: inline-block; min-width: 1.6em; font: 700 20px/1 var(--f-titolo, var(--f-text)); }
+.t.fanta tr.fuori { opacity: .45; } .t.fanta td { padding-block: 6px; }
+.riga { display: block; width: 100%; min-width: 90px; height: 8px; border-radius: 4px; background: var(--track); } .riga i { display: block; height: 100%; border-radius: 4px; background: var(--s1); }
+.scelti { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+@media (max-width: 560px) { .t.fanta th, .t.fanta td { padding-inline: 4px; } #s-fanta input[type="number"] { width: 62px; } .t.fanta th { white-space: normal; } }
