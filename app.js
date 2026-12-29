@@ -39,12 +39,6 @@ const D = {};        // i dati della pagina, caricati all'avvio
     if (v > 99 && v < 100) return nf1.format(v) + '%';
     return (v >= 10 ? nf0.format(v) : nf1.format(v)) + '%';
   }
-  function dpp(d) {
-    if (d == null || isNaN(d)) return '';
-    var v = d * 100;
-    if (Math.abs(v) < 0.05) return 'invariato';
-    return (v > 0 ? '+' : '−') + nf1.format(Math.abs(v)) + ' punti';
-  }
   function itDT(d) { return fDay.format(d) + ', ' + fTime.format(d); }
   function dataBreve(iso) { return fData.format(new Date(String(iso).slice(0, 10) + 'T12:00:00Z')); }
   function oraLocale(s) {        // generato_at: ora italiana senza fuso, 'AAAA-MM-GGTHH:MM:SS'
@@ -68,9 +62,9 @@ const D = {};        // i dati della pagina, caricati all'avvio
     return '<div class="drv"><span class="sw" style="--c:' + col(team) + '"></span><span><b>' + esc(nm(code)) + '</b><small>' + esc(sq(team)) + (extra || '') + '</small></span></div>';
   }
   function sw(team) { return '<span class="sw" style="--c:' + col(team) + '"></span>'; }
-  function pcell(p, delta) {
+  function pcell(p) {
     var w = Math.max(0, Math.min(100, (p || 0) * 100));
-    return '<div class="pc"><span class="bar"><i style="width:' + w + '%"></i></span><span class="v">' + pct(p) + (delta != null ? '<span class="dl">' + dpp(delta) + '</span>' : '') + '</span></div>';
+    return '<div class="pc"><span class="bar"><i style="width:' + w + '%"></i></span><span class="v">' + pct(p) + '</span></div>';
   }
   function rcell(lo, hi, mid, n) {
     if (!lo || !hi) return '<span class="note">–</span>';
@@ -122,7 +116,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
   }
 
   /* ── Weekend ─────────────────────────────────────────────────────────────── */
-  var stato = { s: 'gara', sc: 'asciutto', ord: 'arrivo' };
+  var stato = { s: 'gara', ord: 'arrivo' };
   function renderWeekend() {
     var wi = D.weather_info || {}, tz = wi.tz || TZ;
     var sess = (wi.sessions || []).map(function (s) { return { name: s.name, d: zonedToUtc(s.dt, tz) }; });
@@ -181,7 +175,6 @@ const D = {};        // i dati della pagina, caricati all'avvio
     h += (bottoni.length > 1 ? '<div class="seg" role="group" aria-label="Sessione" id="seg-sess">' + bottoni.map(function (b) { return '<button type="button" data-k="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div>' : '') + '</div>';
     var fav = rp[0] || {}, cento = Math.round(100 * (fav.p_win || 0));
     h += guida(['<b>Vittoria</b> e <b>Podio</b>: quanto è probabile, su cento.', '<b>Fascia 80%</b>: i posti dove il pilota finisce otto volte su dieci. Il punto è la posizione media.', 'Una fascia larga vuol dire gara incerta. Chi si ritira conta in fondo, quindi pesa anche il rischio di fermarsi.'], cento > 5 ? esc(nm(fav.driver)) + ' al ' + pct(fav.p_win) + ' vuol dire che su cento gare come questa ne vince circa ' + cento + ', e le altre ' + (100 - cento) + ' le vince qualcun altro.' : '');
-    h += '<div class="chips" id="scen" role="group" aria-label="Scenario della gara"></div>';
     h += '<div class="chips" id="ord" role="group" aria-label="Ordine della tabella" hidden><span class="note" style="align-self:center">Ordina per</span>'
       + '<button type="button" class="chip" data-k="arrivo">Arrivo medio</button><button type="button" class="chip" data-k="vittoria">Vittoria</button></div>';
     h += '<div class="tbl"><table class="t" id="tpred"></table></div><p class="note" id="pred-note"></p></div><div class="block" id="b-arrivo" hidden></div>';
@@ -301,14 +294,14 @@ const D = {};        // i dati della pagina, caricati all'avvio
   function tabellaWeekend() {
     tabellaArrivo();
     premuto('seg-sess', stato.s);
-    var scen = $('scen'), ord = $('ord'), t = $('tpred'), lead = $('pred-lead'), nota = $('pred-note');
+    var ord = $('ord'), t = $('tpred'), lead = $('pred-lead'), nota = $('pred-note');
     var rpred = D.race_prediction || [], n = rpred.length || 20;
     var base = {}; rpred.forEach(function (r) { base[r.driver] = r; });
     var parte = {}; (D.griglia_partenza || []).forEach(function (r) { parte[r.driver] = r.pos; });
     var haParte = Object.keys(parte).length > 0;
     var finita = !!(D.gara_reale && (D.arrivo_reale || []).length);
     var posto = function (a) { return a.dns || a.dsq || a.dnf ? '<span class="rit">' + (a.dns ? 'n.p.' : a.dsq ? 'squal.' : 'rit.') + '</span>' : '<span class="pos-v">' + a.pos + '</span>'; };
-    scen.hidden = ord.hidden = true;
+    ord.hidden = true;
     if (stato.s === 'gara' && finita) {
       lead.textContent = 'Arrivo vero accanto alla previsione congelata prima del via.';
       t.innerHTML = '<thead><tr><th class="rk">Arrivo</th><th>Pilota</th>' + (haParte ? '<th class="num hide-s">Partenza</th>' : '') + '<th class="num">Vittoria</th><th class="num">Podio</th><th class="hide-m">Fascia 80%</th></tr></thead><tbody>'
@@ -320,39 +313,20 @@ const D = {};        // i dati della pagina, caricati all'avvio
         }).join('') + '</tbody>';
       nota.textContent = 'Le probabilità sono quelle della previsione congelata prima della gara. "rit." vuol dire ritirato, "squal." squalificato, "n.p." non partito.';
     } else if (stato.s === 'gara') {
-      var chiavi = ['asciutto', 'pioggia_gara', 'safety_car', 'pioggia_quali'].filter(function (k) { return D.scenarios && D.scenarios[k]; });
-      if (chiavi.length > 1) {
-        scen.hidden = false;
-        scen.innerHTML = chiavi.map(function (k) { return '<button type="button" class="chip" data-k="' + k + '">' + esc(D.scenarios[k].label) + '</button>'; }).join('');
-        premuto('scen', stato.sc);
-        suClic('scen', function (k) { stato.sc = k; tabellaWeekend(); });
-      }
-      if (stato.sc === 'asciutto' || !D.scenarios || !D.scenarios[stato.sc]) {
-        ord.hidden = false;
-        premuto('ord', stato.ord);
-        var perArrivo = stato.ord === 'arrivo';     // 29/11, richiesta dell'owner: due ordinamenti, arrivo medio e vittoria
-        var rows = rpred.slice().sort(perArrivo ? function (a, b) { return (a.pos_exp || 99) - (b.pos_exp || 99) || b.p_win - a.p_win; }
-          : function (a, b) { return b.p_win - a.p_win || b.p_podio - a.p_podio; });
-        lead.textContent = 'Previsione per la gara con pista asciutta, in ordine di ' + (perArrivo ? 'arrivo medio' : 'probabilità di vittoria') + '.' + (haParte ? ' Con la griglia di partenza ' + (D.griglia_partenza_fonte === 'reale' || D.griglia_partenza_fonte === 'ufficiale FIA' ? 'ufficiale.' : 'prevista.') : '');
-        t.innerHTML = '<thead><tr><th>Pilota</th>' + (haParte ? '<th class="num hide-s">Partenza</th>' : '') + '<th class="num hide-s">Arrivo medio</th><th class="num">Vittoria</th><th class="num">Podio</th><th class="num hide-s">A punti</th><th>Fascia 80%</th><th class="num hide-m">Ritiro</th></tr></thead><tbody>'
-          + rows.map(function (r) {
-            return '<tr><td>' + drv(r.driver, r.team) + '</td>' + (haParte ? '<td class="num hide-s">' + (parte[r.driver] ? 'P' + parte[r.driver] : '–') + '</td>' : '')
-              + '<td class="num hide-s">' + (r.pos_exp ? nf1.format(r.pos_exp) : '–') + '</td>'
-              + '<td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="num hide-s">' + pct(r.p_points) + '</td><td>'
-              + rcell(r.pos_p10, r.pos_p90, r.pos_exp, n) + '</td><td class="num hide-m">' + pct(r.p_dnf) + '</td></tr>';
-          }).join('') + '</tbody>';
-        nota.textContent = 'Arrivo medio: la posizione media nelle gare simulate. Fascia 80%: in 8 simulazioni su 10 il pilota arriva dentro questa fascia; il punto è la posizione media. Chi si ritira conta in fondo.';
-      } else {
-        var sc = D.scenarios[stato.sc];
-        var rs = (sc.prediction || []).slice().sort(function (a, b) { return b.p_win - a.p_win || b.p_podio - a.p_podio; });
-        lead.textContent = sc.desc || '';
-        t.innerHTML = '<thead><tr><th>Pilota</th><th class="num">Vittoria</th><th class="num">Podio</th><th class="num hide-s">A punti</th></tr></thead><tbody>'
-          + rs.map(function (r) {
-            var b = base[r.driver] || {};
-            return '<tr><td>' + drv(r.driver, r.team || b.team) + '</td><td>' + pcell(r.p_win, r.delta_win) + '</td><td>' + pcell(r.p_podio, r.delta_podio) + '</td><td class="num hide-s">' + pct(r.p_points) + '</td></tr>';
-          }).join('') + '</tbody>';
-        nota.textContent = 'Sotto ogni probabilità, la differenza rispetto alla gara asciutta, in punti percentuali.';
-      }
+      ord.hidden = false;
+      premuto('ord', stato.ord);
+      var perArrivo = stato.ord === 'arrivo';     // 29/11, richiesta dell'owner: due ordinamenti, arrivo medio e vittoria
+      var rows = rpred.slice().sort(perArrivo ? function (a, b) { return (a.pos_exp || 99) - (b.pos_exp || 99) || b.p_win - a.p_win; }
+        : function (a, b) { return b.p_win - a.p_win || b.p_podio - a.p_podio; });
+      lead.textContent = 'Previsione per la gara, in ordine di ' + (perArrivo ? 'arrivo medio' : 'probabilità di vittoria') + '.' + (haParte ? ' Con la griglia di partenza ' + (D.griglia_partenza_fonte === 'reale' || D.griglia_partenza_fonte === 'ufficiale FIA' ? 'ufficiale.' : 'prevista.') : '');
+      t.innerHTML = '<thead><tr><th>Pilota</th>' + (haParte ? '<th class="num hide-s">Partenza</th>' : '') + '<th class="num hide-s">Arrivo medio</th><th class="num">Vittoria</th><th class="num">Podio</th><th class="num hide-s">A punti</th><th>Fascia 80%</th><th class="num hide-m">Ritiro</th></tr></thead><tbody>'
+        + rows.map(function (r) {
+          return '<tr><td>' + drv(r.driver, r.team) + '</td>' + (haParte ? '<td class="num hide-s">' + (parte[r.driver] ? 'P' + parte[r.driver] : '–') + '</td>' : '')
+            + '<td class="num hide-s">' + (r.pos_exp ? nf1.format(r.pos_exp) : '–') + '</td>'
+            + '<td>' + pcell(r.p_win) + '</td><td>' + pcell(r.p_podio) + '</td><td class="num hide-s">' + pct(r.p_points) + '</td><td>'
+            + rcell(r.pos_p10, r.pos_p90, r.pos_exp, n) + '</td><td class="num hide-m">' + pct(r.p_dnf) + '</td></tr>';
+        }).join('') + '</tbody>';
+      nota.textContent = 'Arrivo medio: la posizione media nelle gare simulate. Fascia 80%: in 8 simulazioni su 10 il pilota arriva dentro questa fascia; il punto è la posizione media. Chi si ritira conta in fondo.';
     } else if (stato.s === 'sprint') {
       var sp = (D.sprint_prediction || []).slice().sort(function (a, b) { return (a.pos || 99) - (b.pos || 99); });
       var vera = {}; (D.sprint_reale || []).forEach(function (a) { vera[a.driver] = a; });
@@ -882,7 +856,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
     h += '<section><h2 class="h3">Cosa vuol dire 30%</h2><p>Che su dieci gare come questa l\'evento succede circa tre volte. Il modello è controllato su 92 gare delle stagioni 2022-25, senza dati dal futuro, e sulla stagione in corso: i numeri sono nella sezione Track record.</p><p>La fascia 80% dice dove finisce il pilota in 8 simulazioni su 10. È larga quando il modello è incerto: non è un difetto, è l\'informazione.</p></section>';
     h += '<section><h2 class="h3">Quando si aggiorna</h2><p>Prima del weekend, dopo le libere e dopo la qualifica. Ogni versione viene congelata e pubblicata su GitHub prima della sessione che prevede, con la griglia ufficiale della FIA quando è già uscita. Le penalità annunciate dopo il congelamento non ci sono.</p></section>';
     h += '<section><h2 class="h3">Cosa non sa fare</h2><ul><li>Non conosce la bravura di ogni pilota sul bagnato: la prova sulle stagioni passate non l\'ha trovata.</li><li>Gli aggiornamenti tecnici delle squadre entrano solo quando si vedono nei tempi.</li></ul></section>';
-    h += '<section><h2 class="h3">Cosa cambia nel 2027</h2><p>Dalla prima gara del 2027 il modello è un altro. Ogni cambio è stato provato sulle 92 gare del 2022-25 e ricontrollato sulle 81 del 2018-21, con la regola scritta prima.</p><ul><li>Gara, sprint e qualifica le giocano in due, metà per uno. Il primo modello guarda passo, prove libere, gomme e pista. Il secondo sa solo dove parte ogni pilota e dove sono arrivati di recente lui e la sua squadra. Insieme sbagliano meno di ciascuno da solo.</li><li>Anche chi parte davanti può avere una giornata storta: adesso le simulazioni lo sanno.</li><li>Il rischio di ritiro dipende anche dalla casella: chi parte davanti si ferma meno spesso.</li><li>Prima della qualifica la gara si simula su 2.000 griglie possibili, non su una sola.</li><li>La probabilità di vittoria non si lima più a mano. Prima chi superava il 50% veniva abbassato: un 70% diventava 62,5%. Nelle 64 gare del 2022-25 con un favorito così netto il modello gli dava in media il 64%, e ha vinto il 66% delle volte.</li><li>La fascia 80% della gara è più corta e dice il vero: nelle stesse stagioni il pilota ci è finito dentro 82 volte su cento. In quella di prima, più larga, 86.</li><li>Escono il termine di forma scritto a mano e le correzioni che non si potevano misurare.</li></ul><p>Le prove sono negli studi: <a href="#studi/rivale">Bastano tre numeri per prevedere una gara?</a> e <a href="#studi/storta">Quante volte va storta a chi parte davanti?</a></p></section>';
+    h += '<section><h2 class="h3">Cosa cambia nel 2027</h2><p>Dalla prima gara del 2027 il modello è un altro. Ogni cambio è stato provato sulle 92 gare del 2022-25 e ricontrollato sulle 81 del 2018-21, con la regola scritta prima. Per la sprint, che nel 2018-20 non c\'era, si ricontrolla sui weekend sprint del 2025-26.</p><ul><li>Gara, sprint e qualifica le giocano in due, metà per uno. Il primo modello guarda passo, prove libere, gomme e pista. Il secondo sa solo dove parte ogni pilota e dove sono arrivati di recente lui e la sua squadra. Insieme sbagliano meno di ciascuno da solo.</li><li>Anche chi parte davanti può avere una giornata storta: adesso le simulazioni lo sanno.</li><li>Il rischio di ritiro dipende anche dalla casella: chi parte davanti si ferma meno spesso.</li><li>Prima della qualifica la gara si simula su 2.000 griglie possibili, non su una sola.</li><li>Nei weekend con la sprint la qualifica del sabato si prevede guardando anche quella sprint del venerdì, che prima non contava. Provato sui 24 weekend dal 2023 con due qualifiche in due giorni: l\'errore scende dell\'8%.</li><li>La probabilità di vittoria non si lima più a mano. Prima chi superava il 50% veniva abbassato: un 70% diventava 62,5%. Nelle 64 gare del 2022-25 con un favorito così netto il modello gli dava in media il 64%, e ha vinto il 66% delle volte.</li><li>La fascia 80% della gara è più corta e dice il vero: nelle stesse stagioni il pilota ci è finito dentro 82 volte su cento. In quella di prima, più larga, 86.</li><li>Escono il termine di forma scritto a mano e le correzioni che non si potevano misurare.</li></ul><p>Le prove sono negli studi: <a href="#studi/rivale">Bastano tre numeri per prevedere una gara?</a> e <a href="#studi/storta">Quante volte va storta a chi parte davanti?</a></p></section>';
     h += '<section><h2 class="h3">Le regole che ci diamo</h2><ul><li>Ogni prova sul modello si scrive prima di vedere i numeri, nel registro dei protocolli, e dopo non si cambia.</li><li>Durante la stagione il modello non cambia: le idee nuove si provano a dicembre, per l\'anno dopo.</li><li>Il track record non si riscrive: gli errori si correggono con note pubbliche datate.</li></ul></section>';
     h += '<section><h2 class="h3">I tempi sono quelli veri?</h2><p>Sì. I 26.279 giri di gara del 2026 usati nelle schermate della telemetria sono stati confrontati uno per uno con la cronologia ufficiale della FIA: sono tutti uguali, al millesimo. Sono quelle ufficiali anche le 26.817 posizioni a fine giro, i 1.088 tempi migliori di Q1, Q2 e Q3 e i 1.132 delle prove libere.</p><p>Penalità, tempi ai box, motori usati, gomme portate e giri cancellati vengono dai documenti che la FIA pubblica a ogni gara.</p><p>Nelle stagioni prima, dal 2018 al 2025, quattro gare su 173 avevano giri o gomme sbagliati alla fonte: le abbiamo riparate coi tempi ufficiali.</p></section>';
     h += '<section><h2 class="h3">Chi siamo</h2><p>PoleLap è un progetto amatoriale e non commerciale: niente abbonamenti, niente pubblicità, niente link a operatori di gioco. I dati vengono da OpenF1, Jolpica, FastF1, TracingInsights, f1db e dai documenti pubblici della FIA; le previsioni congelate e le note sono pubbliche.</p></section>';
