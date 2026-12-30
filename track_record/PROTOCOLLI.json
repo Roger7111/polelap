@@ -842,6 +842,13 @@
    "sha256": "80823aca5caa18c32052bced4a07755884ba5be8ab0c4b9e78eacec8b7104cab",
    "registrato_utc": "2026-12-29T22:03:09Z",
    "commit_privato": "d6c38ae9f626b0537f8e55b3de4c1b9f788c4888"
+  },
+  {
+   "titolo": "Candidato GF, le griglie su cui si simula la gara: per meta' dalla forma. Protocollo fissato il 29/12 alle 23:43, prima di qualunque run sulle gare mai viste",
+   "versione": 1,
+   "sha256": "40905bf3afd36f1bf3f9b40f15044785718e934167541002cabdd034b21ae873",
+   "registrato_utc": "2026-12-30T10:05:29Z",
+   "commit_privato": "0ebf7248d504ccf9e5767aaff7f8cea35557ec1e"
   }
  ]
 }
