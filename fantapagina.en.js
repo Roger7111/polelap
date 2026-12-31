@@ -125,7 +125,7 @@
   }
   function pagina() {
     var passata = DATI === ULTIMA && (P.dati() || {}).nome !== DATI.nome;
-    $('s-fanta').innerHTML = '<div class="intro"><p class="eyebrow">Fantasy</p><h1>How many points to expect</h1><p class="lead">' + esc(P.gp(DATI.nome)) + ', prediction ' + (QUANDO[DATI.momento] || '') + '.</p>'
+    $('s-fanta').innerHTML = '<div class="intro"><p class="eyebrow">Fantasy</p><h1>How many points to expect</h1><p class="lead">' + esc(P.gp(DATI.nome)) + ', prediction ' + (QUANDO[DATI.momento] || '') + '.' + (DATI.momento === 'griglia' ? '' : ' Waiting for free practice changes little: <a href="#studi/attesa">here is how much</a>.') + '</p>'
       + (passata ? '<p><button class="chip" id="f-torna">Back to the next Grand Prix</button></p>' : '') + (DATI.prova ? '<p class="note">This is a trial, on a race already run: simulations redone in December with the 2027 model, without any qualifying or race laps. They are not the prediction published before the weekend.</p>' : '')
       + '</div><div id="f-veri"></div>' + indici(DATI.indice, DATI.squadre, migliori())
       + '<section class="block"><div class="block-head"><div><h2>Your league</h2><p class="lead">Start from a template, then change what you need. The rules stay in this browser.</p></div></div>'
