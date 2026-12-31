@@ -55,6 +55,7 @@ const D = {};
     return new Date(g);
   }
   function urlCartella(nomeGara, anno) { return REPO + '/tree/main/track_record/' + encodeURIComponent(String(nomeGara).replace(/ /g, '_') + '_' + anno); }
+  function nomeGp() { return esc(corsa ? corsa.name : D.gp); }
   function drv(code, team, extra) {
     return '<div class="drv"><span class="sw" style="--c:' + col(team) + '"></span><span><b>' + esc(nm(code)) + '</b><small>' + esc(sq(team)) + (extra || '') + '</small></span></div>';
   }
@@ -121,7 +122,7 @@ const D = {};
     var finita = !!(D.gara_reale && (D.arrivo_reale || []).length);
     var h = '<div class="hero"><div class="hero-main">';
     h += '<p class="eyebrow">' + (corsa ? 'Round ' + corsa.round + ' of ' + cal.length + ' · ' : '') + (finita ? 'race finished' : 'next Grand Prix') + '</p>';
-    h += '<h1>' + esc(corsa ? corsa.name : D.gp) + '</h1>';
+    h += '<h1>' + nomeGp() + '</h1>';
     h += '<p class="meta"><span>' + esc(dato(D.circuito)) + '</span><span>Track type: ' + (PISTA[D.tipo] || esc(D.tipo)) + '</span>' + (D.formato === 'sprint' ? '<span>Sprint weekend</span>' : '')
       + (gara ? '<span>Race ' + itDT(gara.d) + ', Italian time</span>' : '') + '</p>';
     if (nsd && nsd.getTime() > Date.now()) {
@@ -411,6 +412,10 @@ const D = {};
       h += '<div class="block"><div class="block-head"><div><h2>Teams\' points, race after race</h2><p class="lead">The same for the constructors.</p></div></div>';
       h += chipsHtml('sel-c', cs.slice(0, 8).map(function (r) { return [r.team, sq(r.team)]; }), 'Team to highlight') + '<div class="chart" id="pts-c"></div></div>';
     }
+    var T = D.in_testa || [];
+    if (T.length > 1 && T[0][1] < 0.95 && !D.gara_reale) h += '<div class="block"><div class="block-head"><div><h2>Which team will be leading after this race</h2><p class="lead">Out of a hundred simulations of the ' + nomeGp()
+      + ', how often each one leaves the race leading the constructors\' championship. For the drivers the same count did not pass our test: over 2022-25 it expected eight changes at the top, and there were three.</p></div></div>'
+      + barList(T.slice(0, 5).map(function (r) { return { lab: esc(sq(r[0])), v: 100 * r[1], txt: r[1] < 0.025 ? 'under 5' : String(5 * Math.round(20 * r[1])) }; }), { max: 100 }) + '</div>';
     h += '<div id="storia"></div>';
     if (!via && cal[0]) h = testa + '<p class="lead">The standings start after the first race: ' + esc(gp(cal[0].name)) + ', ' + dataBreve(cal[0].date) + '.</p>';
     var vinc = {}, spr = {};
