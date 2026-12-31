@@ -136,7 +136,7 @@
   }
   function pagina() {
     var passata = DATI === ULTIMA && (P.dati() || {}).nome !== DATI.nome;
-    $('s-fanta').innerHTML = '<div class="intro"><p class="eyebrow">Fanta</p><h1>Quanti punti aspettarsi</h1><p class="lead">' + esc(P.gp(DATI.nome)) + ', previsione ' + (QUANDO[DATI.momento] || '') + '.</p>'
+    $('s-fanta').innerHTML = '<div class="intro"><p class="eyebrow">Fanta</p><h1>Quanti punti aspettarsi</h1><p class="lead">' + esc(P.gp(DATI.nome)) + ', previsione ' + (QUANDO[DATI.momento] || '') + '.' + (DATI.momento === 'griglia' ? '' : ' Aspettare le prove libere cambia poco: <a href="#studi/attesa">ecco quanto</a>.') + '</p>'
       + (passata ? '<p><button class="chip" id="f-torna">Torna al prossimo Gran Premio</button></p>' : '') + (DATI.prova ? '<p class="note">È una prova, su una gara già corsa: simulazioni rifatte a dicembre col modello del 2027, senza i giri della qualifica e della gara. Non sono la previsione pubblicata prima del weekend.</p>' : '')
       + '</div><div id="f-veri"></div>' + indici(DATI.indice, DATI.squadre, migliori())
       + '<section class="block"><div class="block-head"><div><h2>La tua lega</h2><p class="lead">Parti da un modello, poi cambia quello che serve. Le regole restano in questo browser.</p></div></div>'
