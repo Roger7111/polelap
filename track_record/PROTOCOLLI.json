@@ -849,6 +849,20 @@
    "sha256": "40905bf3afd36f1bf3f9b40f15044785718e934167541002cabdd034b21ae873",
    "registrato_utc": "2026-12-30T10:05:29Z",
    "commit_privato": "0ebf7248d504ccf9e5767aaff7f8cea35557ec1e"
+  },
+  {
+   "titolo": "Controllo FG, la gara prevista finite le sole FP1: la forma resta nelle griglie? Protocollo fissato il 30/12 alle 13:46, prima di qualunque run",
+   "versione": 1,
+   "sha256": "596991aed4d3a45b560b53bdc718489f8955c3b3777783effbee246358d71eb9",
+   "registrato_utc": "2026-12-31T18:41:03Z",
+   "commit_privato": "8c0041e2e1493a554b6a8146a2510c407a9a4b14"
+  },
+  {
+   "titolo": "Candidato PP, la finestra della prima sosta pista per pista. Protocollo fissato il 30/12 alle 13:46, prima di qualunque conto sul 2012-19",
+   "versione": 1,
+   "sha256": "2b2376e2f29db931d65eacbd0b7cdd52a9908e5e4e5ccc19867d2629a3c0d733",
+   "registrato_utc": "2026-12-31T18:41:03Z",
+   "commit_privato": "8c0041e2e1493a554b6a8146a2510c407a9a4b14"
   }
  ]
 }
