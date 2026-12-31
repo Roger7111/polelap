@@ -58,6 +58,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
     return new Date(g);
   }
   function urlCartella(nomeGara, anno) { return REPO + '/tree/main/track_record/' + encodeURIComponent(String(nomeGara).replace(/ /g, '_') + '_' + anno); }
+  function nomeGp() { return esc(D.gp); }
   function drv(code, team, extra) {
     return '<div class="drv"><span class="sw" style="--c:' + col(team) + '"></span><span><b>' + esc(nm(code)) + '</b><small>' + esc(sq(team)) + (extra || '') + '</small></span></div>';
   }
@@ -129,7 +130,7 @@ const D = {};        // i dati della pagina, caricati all'avvio
     var finita = !!(D.gara_reale && (D.arrivo_reale || []).length);
     var h = '<div class="hero"><div class="hero-main">';
     h += '<p class="eyebrow">' + (corsa ? 'Round ' + corsa.round + ' di ' + cal.length + ' · ' : '') + (finita ? 'gara conclusa' : 'prossimo Gran Premio') + '</p>';
-    h += '<h1>' + esc(D.gp) + '</h1>';
+    h += '<h1>' + nomeGp() + '</h1>';
     h += '<p class="meta"><span>' + esc(D.circuito) + '</span><span>Pista ' + (PISTA[D.tipo] || esc(D.tipo)) + '</span>' + (D.formato === 'sprint' ? '<span>Weekend con la sprint</span>' : '')
       + (gara ? '<span>Gara ' + itDT(gara.d) + ', ora italiana</span>' : '') + '</p>';
     if (nsd && nsd.getTime() > Date.now()) {
@@ -434,6 +435,13 @@ const D = {};        // i dati della pagina, caricati all'avvio
       h += '<div class="block"><div class="block-head"><div><h2>Punti delle squadre, gara dopo gara</h2><p class="lead">La stessa cosa per i costruttori.</p></div></div>';
       h += chipsHtml('sel-c', cs.slice(0, 8).map(function (r) { return [r.team, sq(r.team)]; }), 'Squadra da evidenziare') + '<div class="chart" id="pts-c"></div></div>';
     }
+
+    // quale squadra guidera' il mondiale dopo questa gara, contato sulle gare simulate (stima LM), finche' il primo posto e' in gioco. Di cinque in cinque: i cambi in
+    // testa sono pochi, la prova non vede di piu'
+    var T = D.in_testa || [];
+    if (T.length > 1 && T[0][1] < 0.95 && !D.gara_reale) h += '<div class="block"><div class="block-head"><div><h2>Quale squadra sarà in testa dopo questa gara</h2><p class="lead">Su cento simulazioni del ' + nomeGp()
+      + ', quante volte ognuna finisce la gara in testa al mondiale costruttori. Coi piloti lo stesso conto non ha passato la prova: nel 2022-25 si aspettava otto cambi in testa, e ce ne sono stati tre.</p></div></div>'
+      + barList(T.slice(0, 5).map(function (r) { return { lab: esc(sq(r[0])), v: 100 * r[1], txt: r[1] < 0.025 ? 'meno di 5' : String(5 * Math.round(20 * r[1])) }; }), { max: 100 }) + '</div>';
 
     h += '<div id="storia"></div>';
     if (!via && cal[0]) h = testa + '<p class="lead">La classifica comincia dopo la prima gara: ' + esc(gp(cal[0].name)) + ', ' + dataBreve(cal[0].date) + '.</p>';
