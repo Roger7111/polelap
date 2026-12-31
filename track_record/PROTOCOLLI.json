@@ -863,6 +863,20 @@
    "sha256": "2b2376e2f29db931d65eacbd0b7cdd52a9908e5e4e5ccc19867d2629a3c0d733",
    "registrato_utc": "2026-12-31T18:41:03Z",
    "commit_privato": "8c0041e2e1493a554b6a8146a2510c407a9a4b14"
+  },
+  {
+   "titolo": "Studio 31, quanto migliora la previsione della gara durante il weekend. Protocollo fissato il 31/12 alle 20:41, prima dei conti",
+   "versione": 1,
+   "sha256": "245bcea13a6b3f955f04e59768e7e777b159290f9925b86be6132d9b56628261",
+   "registrato_utc": "2026-12-31T20:08:37Z",
+   "commit_privato": "3f9c21810867a2a4c2c973012032673da40d6995"
+  },
+  {
+   "titolo": "Stima LM, chi sara' in testa al mondiale dopo la gara. Protocollo fissato il 31/12 alle 20:41, prima dei conti",
+   "versione": 1,
+   "sha256": "3dae3417087cea01f925372b72adf9f22e62d0437fb42b5ee676be190c89c4da",
+   "registrato_utc": "2026-12-31T20:08:37Z",
+   "commit_privato": "3f9c21810867a2a4c2c973012032673da40d6995"
   }
  ]
 }
