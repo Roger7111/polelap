@@ -884,6 +884,13 @@
    "sha256": "b74309e0ca111a3d92b910d614a525c389d880f168f7ed342f20e069d6159b47",
    "registrato_utc": "2027-01-02T12:49:14Z",
    "commit_privato": "9d3edb420e8ac8f79bb3576fe69c17d90f7c05a1"
+  },
+  {
+   "titolo": "Candidato GSQ, la giornata storta in qualifica: ogni tanto chi e' davanti resta fuori presto. Dirlo migliora la previsione? Protocollo fissato il 2/01/2027 alle 14:22, prima di qualunque conto col candidato sul 2018-26",
+   "versione": 1,
+   "sha256": "f79ea75d7d8a2f2860cabb3bd3c8c12bf69033c4786937b0328f933f6757809f",
+   "registrato_utc": "2027-01-02T18:58:29Z",
+   "commit_privato": "222db60af8fbcf619709fdc9fc36ceb50a2ce94b"
   }
  ]
 }
